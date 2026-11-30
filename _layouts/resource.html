@@ -22,7 +22,9 @@ layout: learning
     <article class="allen-reader-content">
       {% if page.vocabulary %}
       <div class="allen-glossary-search" data-glossary-search hidden><label for="allen-term-search">查找本主题词汇</label><div class="allen-term-input"><input type="search" id="allen-term-search" placeholder="输入英文或中文关键词" autocomplete="off" aria-controls="allen-glossary-content"><button type="button" data-clear-glossary hidden>清空</button></div><span role="status" aria-live="polite" data-glossary-count></span></div>
-      <div id="allen-glossary-content">{{ content }}</div>
+      <p class="allen-pronunciation-status" data-pronunciation-status role="status" hidden></p>
+      <div id="allen-glossary-content" data-pronunciation-base="{{ '/assets/audio/glossary/' | relative_url }}" data-pronunciation-topic="{{ page.url | escape }}">{{ content }}</div>
+      <audio data-pronunciation-player preload="none" hidden></audio>
       <p class="allen-empty-state" data-glossary-empty hidden>本主题中没有匹配的词条。可以清空关键词，或切换其他主题。</p>
       {% endif %}
       {% if page.course %}<div class="allen-prose allen-course-body" id="course-introduction">{{ content }}</div>{% endif %}

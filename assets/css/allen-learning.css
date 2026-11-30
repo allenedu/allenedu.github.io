@@ -38,6 +38,13 @@
 .allen-glossary tbody tr + tr { border-top: 1px solid var(--allen-line); }
 .allen-glossary tbody tr:hover { background: var(--allen-soft); }
 .allen-glossary tbody th { width: 48%; font-weight: 550; letter-spacing: .005em; }
+.allen-pronunciation-status { margin: -8px 0 12px; color: var(--allen-muted); font-size: .875rem; }
+.allen-pronounce { display: inline-grid; place-items: center; vertical-align: middle; width: 36px; height: 36px; margin-inline-start: .4em; padding: 0; color: var(--allen-primary); background: var(--allen-surface); border: 1px solid var(--allen-line); border-radius: 8px; cursor: pointer; }
+.allen-pronounce svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.allen-pronounce:hover { background: var(--allen-hero); border-color: var(--allen-primary); }
+.allen-pronounce[aria-pressed="true"] { color: var(--allen-surface); background: var(--allen-primary); border-color: var(--allen-primary); }
+.allen-pronounce .allen-pronounce-stop, .allen-pronounce[aria-pressed="true"] .allen-pronounce-speaker { display: none; }
+.allen-pronounce[aria-pressed="true"] .allen-pronounce-stop { display: block; fill: currentColor; }
 .allen-word-type { display: inline-block; color: var(--allen-muted); font-size: .875rem; margin-right: 6px; }
 .allen-prose { font-size: 1rem; line-height: 1.9; overflow-wrap: anywhere; }
 .allen-prose p { margin: 0 0 18px; }
@@ -91,6 +98,7 @@
   .allen-glossary-search { padding: 17px; margin-bottom: 20px; }
   .allen-glossary th, .allen-glossary td { padding: 14px 12px; }
   .allen-glossary tbody th { width: 46%; }
+  .allen-pronounce { width: 44px; height: 44px; }
   .allen-word-type { display: block; }
   .allen-reader-nav nav { grid-template-columns: 1fr; }
   .allen-directory-grid { grid-template-columns: 1fr; }
@@ -99,7 +107,7 @@
 }
 @media print {
   :root, html[data-theme="dark"] { --allen-page: #fff; --allen-surface: #fff; --allen-ink: #111; --allen-muted: #444; --allen-soft: #f5f5f5; --allen-line: #ccc; --allen-primary: #174c44; color-scheme: light; }
-  .allen-header, .allen-footer, .allen-breadcrumbs, .allen-reader-sidebar, .allen-reader-end, .allen-print, .allen-dialog, .allen-skip, .allen-glossary-search, [data-glossary-empty] { display: none !important; }
+  .allen-header, .allen-footer, .allen-breadcrumbs, .allen-reader-sidebar, .allen-reader-end, .allen-print, .allen-dialog, .allen-skip, .allen-glossary-search, .allen-pronunciation-status, .allen-pronounce, [data-glossary-empty] { display: none !important; }
   .allen-container { width: 100%; }
   .allen-reader-page { padding: 0; }
   .allen-reader-grid { display: block; }
