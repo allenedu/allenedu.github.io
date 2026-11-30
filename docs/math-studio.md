@@ -1,7 +1,7 @@
 # Mathematics studio
 
 The studio is published at `/year-archive/`, with `/math-lab/` as an alias.
-It contains 62 adjustable experiments across eight topic groups, from fractions
+It contains 69 adjustable experiments across eight topic groups, from fractions
 and geometry to calculus, differential equations, and probability.
 Each experiment has a stable fragment, such as `#unit-circle` or
 `#riemann?n=20&theta=0.5`. Links include nondefault parameter values.

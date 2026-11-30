@@ -36,6 +36,12 @@
 .ms-starters > span { color: var(--allen-muted); font-size: .875rem; margin-right: 5px; }
 .ms-starters button, .ms-clear, .ms-visual-tools button { cursor: pointer; border: 1px solid var(--allen-line); background: var(--allen-soft); color: var(--allen-primary); border-radius: 8px; padding: 8px 12px; font-size: .875rem; line-height: 1.5; }
 .ms-starters button:hover, .ms-clear:hover, .ms-visual-tools button:hover { border-color: var(--allen-primary); }
+.ms-challenges { margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--allen-line); border-radius: 12px; background: var(--allen-hero); }
+.ms-challenges h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 10px; }
+.ms-challenges > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.ms-challenges button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--allen-line); border-radius: 8px; background: var(--allen-surface); color: var(--allen-primary); cursor: pointer; font-size: .875rem; line-height: 1.5; }
+.ms-challenges button:hover, .ms-challenges button[aria-pressed="true"] { border-color: var(--allen-primary); }
+.ms-challenges button[aria-pressed="true"] { font-weight: 650; }
 .ms-playback { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
 .ms-playback .ms-reset { margin-top: 0; }
 .ms-playback [data-studio-play] { cursor: pointer; background: #f0f7eb; color: #184137; border: 1px solid #d5eabf; padding: 9px 14px; border-radius: 7px; font-size: .875rem; font-weight: 600; }
@@ -60,7 +66,7 @@
 .ms-select-wrap::after { content: ""; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; border-right: 1.5px solid var(--allen-muted); border-bottom: 1.5px solid var(--allen-muted); transform: translateY(-75%) rotate(45deg); pointer-events: none; }
 .ms-select-wrap select { appearance: none; -webkit-appearance: none; padding: 11px 36px 11px 13px; border: 1px solid var(--allen-line); border-radius: 8px; color: var(--allen-ink); background: var(--allen-surface); font-size: .9rem; line-height: 1.6; cursor: pointer; }
 .ms-search .ms-clear { background: transparent; }
-body.ms-focus-mode > .allen-header, body.ms-focus-mode > .allen-footer, body.ms-focus-mode .ms-intro, body.ms-focus-mode .ms-starters, body.ms-focus-mode .ms-catalog, body.ms-focus-mode .allen-desmos-guide { display: none; }
+body.ms-focus-mode > .allen-header, body.ms-focus-mode > .allen-footer, body.ms-focus-mode .ms-intro, body.ms-focus-mode .ms-starters, body.ms-focus-mode .ms-challenges, body.ms-focus-mode .ms-catalog, body.ms-focus-mode .allen-desmos-guide { display: none; }
 body.ms-focus-mode .ms-page { width: calc(100% - 32px); max-width: 1500px; padding-top: 20px; padding-bottom: 20px; }
 .ms-workbench { display: grid; grid-template-columns: 286px minmax(0, 1fr); }
 .ms-adjustments { background: #153f38; color: #e9f5ef; padding: 29px 25px 24px; }

@@ -33,25 +33,64 @@ export default [
     }
   },
   {
-    id:"inscribed-angle",title:"圆周角定理：同一段弧的两个角",category:"几何与三角",level:"初等数学",symbolTex:"\\angle ACB=\\tfrac12\\angle AOB",
-    summary:"固定弧的两端，把圆上的观察点移来移去，对照圆周角与圆心角。",
-    question:"观察点沿同一条大弧移动时，圆周角的大小为什么不变？",
-    keywords:"圆周角 圆心角 同弧 圆周角定理 inscribed angle circle theorem",animate:"phi",
-    controls:[control("theta","小弧对应的圆心角 θ",20,160,1,80,{unit:"°"}),control("phi","观察点的圆周位置 φ",100,260,1,180,{unit:"°"})],
-    presets:[{label:"观察点在左侧",values:{theta:80,phi:180}},{label:"沿大弧移动",values:{theta:80,phi:115}},{label:"改变对应的弧",values:{theta:140,phi:180}}],
-    tex:()=>"\\angle ACB=\\frac12\\angle AOB\\quad\\text{（两角对应同一段小弧）}",
+    id:"inscribed-angle",title:"圆周角定理：弦的两侧有什么不同？",category:"几何与三角",level:"初等数学",symbolTex:"\\angle ACB=\\tfrac12\\,m(\\widehat{AB})",
+    summary:"绕圆移动观察点，比较弦两侧的圆周角，并找出每个角实际对应的弧。",
+    question:"保持弦不动，观察点跨过端点时，圆周角为什么会从锐角变成钝角？两侧的角加起来是多少？",
+    keywords:"圆周角 圆心角 同弧 补角 圆周角定理 inscribed angle circle theorem",animate:"phi",
+    controls:[control("theta","小弧的度数 θ",20,160,1,80,{unit:"°"}),control("phi","观察点的圆周位置 φ",0,360,1,180,{unit:"°"})],
+    presets:[
+      {label:"在大弧上",values:{theta:80,phi:180}},
+      {label:"在小弧上",values:{theta:80,phi:0}},
+      {label:"到达弧的端点",values:{theta:80,phi:40}},
+      {label:"改变弦的长度",values:{theta:140,phi:180}}
+    ],
+    tex:p=>{
+      const relativeAngle = Math.min(p.phi, 360 - p.phi);
+      if (relativeAngle === p.theta / 2) return "C=A\\;\\text{或}\\;C=B\\quad\\Longrightarrow\\quad\\angle ACB\\;\\text{未定义}";
+      const arc = relativeAngle < p.theta / 2 ? 360 - p.theta : p.theta;
+      return "\\angle ACB=\\frac12\\times" + arc + "^\\circ=" + arc / 2 + "^\\circ";
+    },
     render(p){
-      const t=radians(p.theta)/2,A=[Math.cos(t),-Math.sin(t)],B=[Math.cos(t),Math.sin(t)],C=[Math.cos(radians(p.phi)),Math.sin(radians(p.phi))],O=[0,0];
-      const central=degrees(angleAt(A,O,B)),inscribed=degrees(angleAt(A,C,B));
-      const g=new Graph({xmin:-1.65,xmax:1.65,ymin:-1.45,ymax:1.45,equal:true,id:"inscribed-angle-plot",xticks:[],yticks:[]});
-      const centerArc=corner(g,O,A,B,.24,"gold"),pointArc=corner(g,C,A,B,.2,"blue");
-      let body=g.ellipse(0,0,1,1,"muted")+g.segment(...O,...A,"gold")+g.segment(...O,...B,"gold")+g.segment(...C,...A,"blue")+g.segment(...C,...B,"blue")+centerArc.wedge+pointArc.wedge;
-      for(const [point,label] of [[A,"A"],[B,"B"],[C,"C"],[O,"O"]])body+=g.point(...point,5,label==="C"?"blue":"green")+g.label(point[0]*1.14+(label==="O"?-.15:0),point[1]*1.14+(label==="O"?-.2:0),label,{"text-anchor":"middle"});
-      const arcPoints=Array.from({length:81},(_,j)=>{const q=-t+2*t*j/80;return [Math.cos(q),Math.sin(q)];});
-      for(let j=1;j<arcPoints.length;j++)body+=g.segment(...arcPoints[j-1],...arcPoints[j],"green",{"stroke-width":5});
-      return finish(g.render(body),[stat("圆心角",fmt(central,4)+"°"),stat("圆周角",fmt(inscribed,4)+"°"),stat("圆心角与圆周角之比",fmt(central/inscribed,6)),stat("圆周角对应的弧", "高亮的绿色小弧")],
-        ["金色两条半径夹出圆心角，蓝色两条弦夹出圆周角；它们对应同一段绿色小弧。","观察点始终位于另一条大弧上，不经过弧的两个端点。这样的圆周角始终等于圆心角的一半。"],
-        {A,B,C,central,inscribed,ratio:central/inscribed},legend(["green","两角共同对应的小弧"],["gold","圆心角"],["blue","圆周角"]));
+      const halfAngle = p.theta / 2;
+      const relativeAngle = Math.min(p.phi, 360 - p.phi);
+      const atEndpoint = relativeAngle === halfAngle;
+      const onSmallArc = relativeAngle < halfAngle;
+      const t = radians(halfAngle);
+      const A = [Math.cos(t), -Math.sin(t)], B = [Math.cos(t), Math.sin(t)], O = [0, 0];
+      const C = [Math.cos(radians(p.phi)), Math.sin(radians(p.phi))];
+      const arcAngle = atEndpoint ? null : onSmallArc ? 360 - p.theta : p.theta;
+      const inscribed = atEndpoint ? null : degrees(angleAt(A, C, B));
+      const g = new Graph({xmin:-1.65,xmax:1.65,ymin:-1.45,ymax:1.45,equal:true,id:"inscribed-angle-plot",xticks:[],yticks:[]});
+      let body = g.ellipse(0,0,1,1,"muted") +
+        g.segment(...A,...B,"muted",{"stroke-width":1.7,"stroke-dasharray":"5 5"}) +
+        g.segment(...O,...A,"gold",{"stroke-opacity":.55}) + g.segment(...O,...B,"gold",{"stroke-opacity":.55});
+      if (!atEndpoint) {
+        const start = onSmallArc ? t : -t;
+        body += g.parametric(angle => [Math.cos(angle), Math.sin(angle)], start, start + radians(arcAngle),
+          "green", {samples: 140, "stroke-width": 5});
+        body += g.segment(...C,...A,"blue") + g.segment(...C,...B,"blue") + corner(g,C,A,B,.23,"blue").wedge;
+      }
+      const mergedLabel = p.phi < 180 ? "B" : "A";
+      for (const [point, label] of [[A,"A"], [B,"B"], [O,"O"], [C,"C"]]) {
+        if (atEndpoint && label === mergedLabel) continue;
+        const caption = atEndpoint && label === "C" ? "C = " + mergedLabel : label;
+        const name = label === "C" ? "blue" : label === "O" ? "gold" : "green";
+        body += g.point(...point, 5.5, name);
+        body += g.label(point[0] * 1.19 - (label === "O" ? .12 : 0), point[1] * 1.2 + (label === "O" ? -.2 : .05),
+          caption, {"text-anchor": "middle", fill: color(name)});
+      }
+      const position = atEndpoint ? "弧的端点" : onSmallArc ? "小弧上" : "大弧上";
+      return finish(g.render(body), [
+        stat("小弧的度数", p.theta + "°"),
+        stat("观察点位置", position),
+        stat("所对弧的度数", arcAngle === null ? "未定义" : arcAngle + "°"),
+        stat("圆周角 ∠ACB", inscribed === null ? "未定义" : fmt(inscribed, 3) + "°")
+      ], [
+        atEndpoint ? "观察点和一个端点重合，一条弦缩成了一个点，圆周角未定义。" :
+          "圆周角对应的是没有经过观察点的那段弧。绿色高亮段随观察点所在的弧切换。",
+        "固定弦时，观察点只在同一侧移动，角度保持不变。换到另一侧，两个圆周角之和为 180°。"
+      ], {A,B,C,central:p.theta,arcAngle,inscribed,ratio:inscribed === null ? null : arcAngle / inscribed},
+      legend(["green","圆周角实际对应的弧"],["blue","圆周角"],["gold","半径"]));
     }
   },
   {

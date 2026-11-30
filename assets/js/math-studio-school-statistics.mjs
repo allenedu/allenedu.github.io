@@ -43,19 +43,41 @@ export default [
   },
   {
     id:"mean-median",title:"平均数与中位数：一个大数的影响",category:"概率与统计",level:"初等数学",symbolTex:"\\bar x\\;\\text{与中位数}",
-    summary:"只移动七个观测值中的一个，观察平均数、中位数和分散程度怎样回应。",
+    summary:"改变一个数，同时观察点图、排序后的数据，以及平均数和中位数的位置。",
     question:"把一个数从普通范围推得很远时，平均数和中位数哪一个变化更明显？",
     keywords:"平均数 中位数 离群值 标准差 描述统计 mean median outlier",animate:"x",
     controls:[control("x","可变的第七个观测值",0,30,1,8)],
     presets:[{label:"普通的一组数",values:{x:8}},{label:"一个很大的数",values:{x:30}},{label:"一个较小的数",values:{x:0}}],
     tex:()=>"\\bar x=\\frac17\\sum_{i=1}^{7}x_i,\\qquad\\text{中位数为排序后的第 4 个数}",
     render(p){
-      const data=[2,3,4,5,6,7,p.x],summary=describeData(data),g=new Graph({xmin:0,xmax:32,ymin:0,ymax:3.3,id:"mean-median-plot",xticks:[0,5,10,15,20,25,30].map(x=>[x,x]),yticks:[]});
-      let body=g.segment(summary.mean,.25,summary.mean,2.8,"blue",{"stroke-width":3})+g.segment(summary.median,.25,summary.median,2.8,"gold",{"stroke-dasharray":"7 5","stroke-width":2.4});
-      const levels=new Map();data.forEach((x,j)=>{const level=levels.get(x)||0;levels.set(x,level+1);body+=g.point(x,1.8+.35*level,8,j===6?"pink":"green");});
-      const svg=text(380,35,"固定的六个数：2，3，4，5，6，7；粉点由你来调节",{"text-anchor":"middle","font-size":17})+g.render(body)+text(380,461,"重叠的观测值上下叠放，表示同一位置有多个数据",{"text-anchor":"middle",fill:color("muted")});
+      const data = [2,3,4,5,6,7,p.x], summary = describeData(data);
+      const g = new Graph({xmin:-.5,xmax:31.5,ymin:0,ymax:3.1,id:"mean-median-plot",
+        area:{x:67,y:66,w:638,h:253},xticks:[0,5,10,15,20,25,30].map(x=>[x,x]),yticks:[]});
+      let body = g.segment(summary.mean,.25,summary.mean,2.8,"blue",{"stroke-width":3}) +
+        g.segment(summary.median,.25,summary.median,2.8,"gold",{"stroke-dasharray":"6 5","stroke-width":2.8});
+      const levels = new Map();
+      data.forEach((x,j) => {
+        const level = levels.get(x) || 0;
+        levels.set(x,level+1);
+        body += g.point(x,1.65+.39*level,7.5,j===6?"pink":"green");
+      });
+      body += g.point(summary.mean,2.8,5,"blue") + g.point(summary.median,.25,5,"gold");
+      const ranks = data.map((value,index)=>({value,index})).sort((a,b)=>a.value-b.value);
+      let sorted = text(68,415,"从小到大",{"font-size":16,fill:color("muted")});
+      ranks.forEach(({value,index},rank)=>{
+        const x = 154 + rank * 77;
+        const middle = rank === 3;
+        const changed = index === data.length - 1;
+        const fill = changed ? "pink" : middle ? "gold" : "green";
+        sorted += rect(x,386,63,43,fill,{rx:7,"fill-opacity":.13,stroke:color(middle?"gold":"grid"),"stroke-width":middle?2.4:1});
+        sorted += text(x+31.5,413,value,{"text-anchor":"middle","font-size":19,fill:color(changed?"pink":"ink")});
+        if (middle) sorted += text(x+31.5,452,"中位数",{"text-anchor":"middle","font-size":15,fill:color("gold")});
+      });
+      const svg = text(380,34,"粉色观测点可以移动，相同的数据上下叠放",{"text-anchor":"middle","font-size":17}) +
+        g.render(body) + sorted;
       return finish(svg,[stat("平均数",fmt(summary.mean,6)),stat("中位数",fmt(summary.median)),stat("极差",fmt(summary.range)),stat("总体标准差",fmt(summary.standardDeviation,6))],
-        ["平均数用到了所有数据的大小；中位数关注排序后中间的那个位置。本实验只改变第七个数，其余六个保持不变。","很大的观测值会明显拉动平均数，但中位数往往变化较小。这里按整组七个数据计算总体标准差，分母使用 7。"],
+        ["下方七格把数据重新排序，金框始终圈住第 4 个数，它就是中位数。粉色数字是可变的观测值。",
+          "把粉点推向右侧，平均数跟着向右移动。只要它仍是最大的数，中位数就不会变化。"],
         {data,...summary},legend(["green","固定观测值"],["pink","可变观测值"],["blue","平均数位置"],["gold","中位数位置"]));
     }
   }

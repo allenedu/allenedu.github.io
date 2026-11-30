@@ -37,18 +37,35 @@ export default [
   },
   {
     id:"secant-tangent",title:"割线怎样变成切线",category,level:"微积分",symbol:"Δy/Δx",
-    summary:"让两点的间距逐渐缩小，比较平均变化率与瞬时变化率。",
+    summary:"看清割线斜率里的水平位移和高度差，再把两点逐渐合到一起。",
     question:"让 h 分别从正数和负数靠近 0，两侧的割线斜率会靠近同一个值吗？",
     keywords:"导数 割线 切线 差商 derivative secant tangent",
     controls:[control("t","切点横坐标 x₀",-1.5,1.5,.1,1),control("h","另一点的位移 h",-1.5,1.5,.05,1)],
     presets:[{label:"从右侧靠近",values:{t:1,h:.05}},{label:"从左侧靠近",values:{t:1,h:-.05}},{label:"h = 0 的极限",values:{t:1,h:0}}],
     render(p){
-      const g=new Graph({xmin:-3.3,xmax:3.3,ymin:-1,ymax:10,id:"secant-plot"}),slope=2*p.t+p.h,derivative=2*p.t;
-      const body=g.curve(x=>x*x)+g.curve(x=>p.t*p.t+derivative*(x-p.t),"gold",{"stroke-dasharray":"7 5","stroke-width":2.2})+g.curve(x=>p.t*p.t+slope*(x-p.t),"blue",{"stroke-width":2})+g.point(p.t,p.t*p.t,7)+g.point(p.t+p.h,(p.t+p.h)**2,6,"blue");
+      const g = new Graph({xmin:-3.3,xmax:3.3,ymin:-1,ymax:10,id:"secant-plot"});
+      const x0 = p.t, y0 = x0 ** 2, x1 = x0 + p.h, y1 = x1 ** 2;
+      const derivative = 2 * x0, slope = derivative + p.h, rise = p.h * slope;
+      const tangent = g.segment(g.xmin, y0 + derivative * (g.xmin - x0), g.xmax, y0 + derivative * (g.xmax - x0),
+        "gold", {"stroke-dasharray":"7 5","stroke-width":2.3});
+      let body = g.curve(x => x * x) + tangent;
+      if (p.h !== 0) {
+        const dashed = {"stroke-width": 2, "stroke-dasharray":"5 4"};
+        body += g.polygon([[x0,y0],[x1,y0],[x1,y1]],"pink",{"fill-opacity":.15}) +
+          g.segment(x0,y0,x1,y0,"pink",dashed) + g.segment(x1,y0,x1,y1,"pink",dashed) +
+          g.segment(g.xmin, y0 + slope * (g.xmin - x0), g.xmax, y0 + slope * (g.xmax - x0), "blue");
+        body += g.point(x1,y1,6,"blue");
+      }
+      body += g.point(x0,y0,7);
       return result(g.render(body),"f(x) = x²;   [f(x₀+h) − f(x₀)] / h = 2x₀ + h (h ≠ 0)",
-        [stat(p.h===0?"差商的极限":"割线斜率",fmt(slope)),stat("切线斜率 f′(x₀)",fmt(derivative)),stat("两种斜率之差",fmt(Math.abs(p.h)))],
-        [p.h===0?"h = 0 时原差商不能直接代入；此处显示它的极限值，即切线斜率。":"h 越靠近 0，平均变化率越靠近瞬时变化率。","蓝色割线与金色切线在极限中重合；导数描述的是切点附近的局部变化。"],
-        {secantSlope:slope,derivative,slopeError:Math.abs(p.h)},legend(["green","原函数"],["blue",p.h===0?"差商极限":"割线"],["gold","切线"]));
+        [stat(p.h===0?"差商的极限":"割线斜率",fmt(slope)),stat("切线斜率 f′(x₀)",fmt(derivative)),
+          stat("两种斜率的误差",fmt(Math.abs(p.h))),stat("位移与高度差 (Δx, Δy)","("+fmt(p.h)+", "+fmt(rise)+")")],
+        [p.h===0?"两点重合时，原差商不能直接代入。此时图中只画金色切线，显示的是差商的极限。":
+          "粉色的两条直角边分别对应有方向的位移和高度差。用高度差除以位移，得到蓝色割线斜率。",
+        "从左侧或右侧缩小两点间距，割线斜率都趋近切线斜率。"],
+        {secantSlope:slope,derivative,slopeError:Math.abs(p.h),rise,run:p.h},
+        p.h===0?legend(["green","原函数"],["gold","切线"]):
+          legend(["green","原函数"],["blue","割线"],["gold","切线"],["pink","位移与高度差"]));
     }
   },
   {

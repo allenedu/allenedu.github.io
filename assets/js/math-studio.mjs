@@ -1,4 +1,4 @@
-import {experiments,categories,getExperiment,renderExperiment,animationControl} from "./math-studio-models.mjs?v=school3";
+import {experiments,getExperiment,renderExperiment,animationControl} from "./math-studio-models.mjs?v=play4";
 import {escape,fmt,stateFor} from "./math-studio-core.mjs?v=school3";
 import {mixedHTML} from "./math-notation.mjs?v=school3";
 import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=school3";
@@ -13,6 +13,7 @@ if(studio){
   const numeric=$("[data-studio-numeric]"),playButton=$("[data-studio-play]"),playInfo=$("[data-studio-play-info]"),focusButton=$("[data-studio-focus]");
   const enlargeButton=$("[data-studio-enlarge]"),plotScroll=$("[data-studio-plot-scroll]");
   const cards=Array.from(document.querySelectorAll("[data-experiment-id]"));
+  const shortcuts=Array.from(document.querySelectorAll("[data-start-experiment]"));
   const cache=new Map();
   let current=null,state={},categoryFilter="全部",searchTerm="",levelFilter="全部",animationId=0,focusScroll=0;
 
@@ -130,6 +131,7 @@ if(studio){
     presets.innerHTML=current.presets.map((p,i)=>'<button type="button" data-ms-preset="'+i+'">'+mixedHTML(p.label)+'</button>').join("");
     presets.querySelectorAll("[data-ms-preset]").forEach(button=>button.addEventListener("click",()=>setState(current.presets[Number(button.dataset.msPreset)].values)));
     for(const card of cards)card.setAttribute("aria-pressed",String(card.dataset.experimentId===current.id));
+    for(const button of shortcuts)button.setAttribute("aria-pressed",String(button.dataset.startExperiment===current.id));
     updateScene();
     studio.dataset.ready="true";
     if(historyMode!=="none")writeHash(historyMode==="push");
@@ -137,7 +139,7 @@ if(studio){
     if(scroll)studio.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   }
   cards.forEach(card=>card.addEventListener("click",()=>selectExperiment(card.dataset.experimentId,{focus:true,scroll:true})));
-  document.querySelectorAll("[data-start-experiment]").forEach(button=>button.addEventListener("click",()=>selectExperiment(button.dataset.startExperiment,{focus:true,scroll:true})));
+  shortcuts.forEach(button=>button.addEventListener("click",()=>selectExperiment(button.dataset.startExperiment,{focus:true,scroll:true})));
   $("[data-studio-reset]").addEventListener("click",()=>setState({}));
   $("[data-studio-previous]").addEventListener("click",()=>selectExperiment(experiments[(experiments.indexOf(current)-1+experiments.length)%experiments.length].id));
   $("[data-studio-next]").addEventListener("click",()=>selectExperiment(experiments[(experiments.indexOf(current)+1)%experiments.length].id));

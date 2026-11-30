@@ -81,6 +81,39 @@
       "keywords": "杨辉三角 Pascal 二项式 组合数 binomial coefficient"
     },
     {
+      "id": "multiplication-circle",
+      "title": "乘法表画心形",
+      "category": "数与图形",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "j\\mapsto kj\\bmod n",
+      "summary": "把乘法的余数画成弦，看看乘数变了以后，圆内会长出什么花纹。",
+      "keywords": "乘法表 心形 模运算 余数 最大公因数 心脏线 times table modular arithmetic cardioid",
+      "shortcut": "乘法表画心形"
+    },
+    {
+      "id": "mirror-billiards",
+      "title": "台球反弹：第几次会撞上角？",
+      "category": "数与图形",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "\\operatorname{lcm}(w,h)",
+      "summary": "从球桌一角沿 45° 方向出发，把每次反弹展开成一条直线。",
+      "keywords": "台球 反射 镜像 最小公倍数 整除 反弹 激光 billiards lcm reflection",
+      "shortcut": "台球反弹"
+    },
+    {
+      "id": "seven-bridges",
+      "title": "七桥谜题：能不能一笔走完？",
+      "category": "数与图形",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "\\deg(v)",
+      "summary": "每座桥只能过一次。关闭任意一座桥，再试试有没有一条走遍剩余桥的路线。",
+      "keywords": "柯尼斯堡 七桥 哥尼斯堡 欧拉路 一笔画 图论 度数 奇点 seven bridges euler trail",
+      "shortcut": "七桥一笔画"
+    },
+    {
       "id": "quadratic",
       "title": "抛物线与函数变换",
       "category": "函数与代数",
@@ -252,13 +285,13 @@
     },
     {
       "id": "inscribed-angle",
-      "title": "圆周角定理：同一段弧的两个角",
+      "title": "圆周角定理：弦的两侧有什么不同？",
       "category": "几何与三角",
       "level": "初等数学",
       "symbol": "",
-      "symbolTex": "\\angle ACB=\\tfrac12\\angle AOB",
-      "summary": "固定弧的两端，把圆上的观察点移来移去，对照圆周角与圆心角。",
-      "keywords": "圆周角 圆心角 同弧 圆周角定理 inscribed angle circle theorem"
+      "symbolTex": "\\angle ACB=\\tfrac12\\,m(\\widehat{AB})",
+      "summary": "绕圆移动观察点，比较弦两侧的圆周角，并找出每个角实际对应的弧。",
+      "keywords": "圆周角 圆心角 同弧 补角 圆周角定理 inscribed angle circle theorem"
     },
     {
       "id": "circle-tangent",
@@ -291,6 +324,28 @@
       "keywords": "旋转 全等 坐标变换 九十度 rotation isometry transformation"
     },
     {
+      "id": "football-angle",
+      "title": "足球射门角：离门近就更好？",
+      "category": "几何与三角",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "\\angle APB",
+      "summary": "沿一条跑动路线接近球门，找出球门张得最开的位置。",
+      "keywords": "足球 射门角 球门 三角函数 最优化 最大角 football soccer angle optimization",
+      "shortcut": "足球射门角"
+    },
+    {
+      "id": "cube-three-views",
+      "title": "积木三视图：看起来一样，块数一样吗？",
+      "category": "几何与三角",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "N=\\sum_{i,j}h_{ij}",
+      "summary": "改变中间那列积木，检查主视图、左视图和俯视图是否一起改变。",
+      "keywords": "立体几何 投影 三视图 积木 主视图 左视图 俯视图 isometric cubes orthographic views",
+      "shortcut": "积木三视图"
+    },
+    {
       "id": "function-limit",
       "title": "极限与单点的函数值",
       "category": "极限与导数",
@@ -317,7 +372,7 @@
       "level": "微积分",
       "symbol": "Δy/Δx",
       "symbolTex": "\\frac{\\Delta y}{\\Delta x}",
-      "summary": "让两点的间距逐渐缩小，比较平均变化率与瞬时变化率。",
+      "summary": "看清割线斜率里的水平位移和高度差，再把两点逐渐合到一起。",
       "keywords": "导数 割线 切线 差商 derivative secant tangent"
     },
     {
@@ -551,6 +606,17 @@
       "keywords": "方向场 Logistic 逻辑斯蒂 微分方程 平衡解 slope field"
     },
     {
+      "id": "koch-snowflake",
+      "title": "分形雪花：周长变大，面积呢？",
+      "category": "数列与级数",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "\\left(\\frac43\\right)^n",
+      "summary": "每一轮都在边上长出小三角形，比较周长和面积的增长速度。",
+      "keywords": "科赫雪花 分形 面积 周长 等比数列 koch snowflake fractal perimeter",
+      "shortcut": "分形雪花"
+    },
+    {
       "id": "polar-rose",
       "title": "极坐标：用一个公式画玫瑰线",
       "category": "函数与代数",
@@ -627,8 +693,19 @@
       "level": "初等数学",
       "symbol": "",
       "symbolTex": "\\bar x\\;\\text{与中位数}",
-      "summary": "只移动七个观测值中的一个，观察平均数、中位数和分散程度怎样回应。",
+      "summary": "改变一个数，同时观察点图、排序后的数据，以及平均数和中位数的位置。",
       "keywords": "平均数 中位数 离群值 标准差 描述统计 mean median outlier"
+    },
+    {
+      "id": "birthday-match",
+      "title": "生日巧合：全班有人同一天生日吗？",
+      "category": "概率与统计",
+      "level": "初等数学",
+      "symbol": "",
+      "symbolTex": "1-\\prod_{i=0}^{n-1}\\!\\left(1-\\frac{i}{365}\\right)",
+      "summary": "把随机生日标在一张日历上。试着改变班级人数，再换几组同学。",
+      "keywords": "生日悖论 生日巧合 概率 补集 随机 日历 birthday paradox random probability",
+      "shortcut": "生日巧合"
     }
   ]
 }

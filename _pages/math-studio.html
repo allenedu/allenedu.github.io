@@ -2,7 +2,7 @@
 layout: learning
 permalink: /year-archive/
 title: "数学可视化实验室"
-description: "62 个可调节的数学实验，从分数、方程、不等式、几何与三角，到导数、积分、级数与概率统计。播放演示、精确输入，让抽象公式变得看得见。"
+description: "从乘法表画心形、七桥一笔画和生日巧合，到三角函数、导数和积分。调节参数，亲手探索数学。"
 math_studio: true
 author_profile: false
 redirect_from:
@@ -12,6 +12,16 @@ redirect_from:
 <main class="allen-container allen-inner-main ms-page" id="main">
   <div class="allen-page-heading ms-intro"><p class="allen-eyebrow">THE INTERACTIVE MATH STUDIO</p><h1>让抽象的公式，变得看得见。</h1><p>从方程、几何与概率，到导数、积分与级数。选一个实验，拖动参数，亲手发现规律。</p><div class="ms-intro-meta"><span>{{ site.data.math_studio.experiments.size }} 个可调实验</span><span>按主题分类</span><span>可分享当前参数</span><a href="#experiment-catalog">浏览全部实验</a></div></div>
   <div class="ms-starters" aria-label="推荐的探索起点"><span>从这里试起</span><button type="button" data-start-experiment="fractions">分数与比例</button><button type="button" data-start-experiment="linear-system">方程与不等式</button><button type="button" data-start-experiment="circle-area">图形与面积</button><button type="button" data-start-experiment="chain-rule">导数与变化</button><button type="button" data-start-experiment="monte-carlo">概率与随机</button></div>
+  <section class="ms-challenges" aria-labelledby="ms-challenges-title">
+    <h2 id="ms-challenges-title">趣味挑战</h2>
+    <div>
+      {% for experiment in site.data.math_studio.experiments %}
+        {% if experiment.shortcut %}
+          <button type="button" data-start-experiment="{{ experiment.id | escape }}">{{ experiment.shortcut | escape }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
 
   <noscript><aside class="allen-callout"><h2>开启 JavaScript 后即可调节参数</h2><p>下方目录列出了全部实验主题；也可以直接使用页面末尾的 Desmos 链接自由绘图。</p></aside></noscript>
   <section class="ms-studio" id="studio" data-math-studio aria-labelledby="ms-experiment-title">
