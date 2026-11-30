@@ -1,7 +1,7 @@
 ---
 layout: learning
 title: 认识 Allen
-description: 了解 Allen 的国际数学教学经历、辅导课程、教师资质与数学研究背景。
+description: 了解 Allen 的数学、物理和统计学辅导范围、教学经历与学术背景。
 permalink: /cv-json/
 author_profile: false
 redirect_from:
@@ -20,7 +20,7 @@ redirect_from:
     <div>
       <p class="allen-eyebrow">HELLO, I’M ALLEN.</p>
       <h1 id="instructor-title">把「不太懂」<br>变成「原来如此」。</h1>
-      <p class="allen-instructor-lead">我是 Allen，一名专注国际课程数学教学的讲师，也是一个一直在学习的人。</p>
+      <p class="allen-instructor-lead">我是 Allen，提供数学、物理和统计学辅导，帮助学生理解课程内容、准备考试。</p>
       <p>我希望用清晰、贴近学生思维的方式，拆解复杂公式与抽象概念。从读懂题目，到建立知识之间的联系，再到独立解决问题，陪伴学习者逐步建立信心。</p>
       <div class="allen-button-row">
         <a class="allen-button wechat-link" href="{{ '/images/wechat.png' | relative_url }}">微信交流</a>
@@ -35,7 +35,7 @@ redirect_from:
       <dd>6 <span>年</span></dd>
     </div>
     <div>
-      <dt>累计授课时长</dt>
+      <dt>国际数学累计授课</dt>
       <dd>4,300+ <span>小时</span></dd>
     </div>
     <div>
@@ -49,20 +49,19 @@ redirect_from:
     <h2 id="instructor-courses">辅导课程</h2>
     <ul class="allen-instructor-courses" role="list">
       <li>
-        <h3>AP 数学</h3>
-        <p>微积分 AB / BC、预备微积分、统计学</p>
+        <h3>数学</h3>
+        <p>AP 微积分 AB / BC、AP 预备微积分，以及 A-Level、IB DP、IGCSE 和 HKDSE 数学。</p>
+        <p>AMC 8 / 10 / 12、AIME 竞赛与大学数学课程。</p>
       </li>
       <li>
-        <h3>A-Level 与 IB</h3>
-        <p>A-Level 数学、IB DP 数学</p>
+        <h3>物理</h3>
+        <p>国际课程物理辅导，涵盖力学、电学和波动等主题。</p>
+        <p>可练习概念题、计算题与实验数据分析。</p>
       </li>
       <li>
-        <h3>IGCSE 与 HKDSE</h3>
-        <p>IGCSE 数学、香港中学文凭试数学</p>
-      </li>
-      <li>
-        <h3>竞赛与大学数学</h3>
-        <p>AMC 8 / 10 / 12、AIME、大学数学课程</p>
+        <h3>统计学</h3>
+        <p>AP 统计学与大学概率论、数理统计。</p>
+        <p>涵盖数据分析、概率分布、置信区间与假设检验。</p>
       </li>
     </ul>
   </section>
