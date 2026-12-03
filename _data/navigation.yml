@@ -14,6 +14,9 @@ main:
   - title: "数学实验室"
     en: "Interactive mathematics"
     url: /year-archive/
+  - title: "物理实验室"
+    en: "Interactive physics"
+    url: /physics-lab/
   - title: "讲师介绍"
     en: "Meet Allen"
     url: /cv-json/

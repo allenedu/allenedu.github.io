@@ -1,0 +1,107 @@
+---
+layout: learning
+permalink: /physics-lab/
+title: 物理实验室
+description: 中学物理动画实验。调节参数，探索力学、波与声、光学、电磁学与热学。
+physics_studio: true
+author_profile: false
+---
+<main class="allen-container allen-inner-main ms-page pl-page" id="main" data-physics-studio>
+  <header class="pl-intro">
+    <div>
+      <p class="allen-eyebrow">初中与高中 · 动画实验</p>
+      <h1>物理实验室</h1>
+      <p>改一个条件，播放动画，从轨迹、光路和读数里找规律。</p>
+    </div>
+    <a class="allen-button allen-button-outline" href="#physics-catalog">浏览 {{ site.data.physics_studio.experiments.size }} 个实验</a>
+  </header>
+  <div class="ms-starters pl-starters" aria-label="按主题进入实验">
+    <span>先试一试</span>
+    <button type="button" data-pl-start="projectile">力学</button>
+    <button type="button" data-pl-start="traveling-wave">波与声</button>
+    <button type="button" data-pl-start="refraction">光学</button>
+    <button type="button" data-pl-start="circuit">电磁学</button>
+    <button type="button" data-pl-start="heating">热学</button>
+  </div>
+  <noscript><aside class="allen-callout"><p>开启 JavaScript 即可播放动画和调节参数。下方目录可以查看实验主题。</p></aside></noscript>
+
+  <section class="ms-studio" id="physics-bench" data-pl-stage aria-labelledby="pl-experiment-title">
+    <header class="ms-stage-header">
+      <div>
+        <p class="allen-eyebrow" data-pl-category>力学 · 高中</p>
+        <h2 id="pl-experiment-title" data-pl-title tabindex="-1">斜抛运动</h2>
+        <p data-pl-summary>改变抛出速度和角度，追踪小球的轨迹、最高点和落点。</p>
+      </div>
+      <div class="ms-stage-actions pl-stage-actions">
+        <button type="button" data-pl-previous>上一实验</button>
+        <button type="button" data-pl-next>下一实验</button>
+        <button type="button" data-pl-share>复制实验链接</button>
+      </div>
+    </header>
+    <div class="ms-workbench pl-workbench">
+      <div class="ms-visual pl-visual">
+        <div class="ms-formula pl-formula" data-pl-formula></div>
+        <figure class="ms-figure">
+          <div class="ms-plot-scroll pl-view" data-pl-view tabindex="-1" aria-label="实验图像">
+            <canvas class="pl-canvas" width="700" height="350" data-pl-canvas role="img" aria-labelledby="pl-experiment-title" aria-describedby="pl-observe">你的浏览器无法显示动画。实验读数和说明仍可查看。</canvas>
+          </div>
+        </figure>
+        <div class="pl-transport">
+          <button class="allen-button allen-button-small" type="button" data-pl-play aria-pressed="false">播放动画</button>
+          <div class="pl-timeline">
+            <label for="pl-time" class="pl-timeline-label"><span data-pl-time-label>实验时间</span><output for="pl-time" data-pl-elapsed aria-live="off">0 s</output></label>
+            <input id="pl-time" type="range" min="0" max="1000" step="1" value="0" data-pl-time>
+          </div>
+          <div class="ms-visual-tools pl-zoom"><button type="button" data-pl-enlarge aria-pressed="false">放大图像</button></div>
+        </div>
+      </div>
+      <aside class="ms-adjustments pl-adjustments">
+        <fieldset>
+          <legend>调节参数</legend>
+          <div data-pl-controls></div>
+        </fieldset>
+        <div class="ms-presets" data-pl-presets role="group" aria-label="快速试验"></div>
+        <button class="ms-reset" type="button" data-pl-reset>恢复默认</button>
+      </aside>
+    </div>
+    <dl class="ms-metrics pl-readings" data-pl-readings aria-label="实验读数"></dl>
+    <div class="ms-learning-notes pl-notes">
+      <div><h3>怎样读图</h3><p id="pl-observe" data-pl-observe></p></div>
+      <div class="ms-question"><span>先猜一猜，再验证</span><p data-pl-question></p></div>
+    </div>
+    <p class="ms-share-status" data-pl-status role="status"></p>
+    <input class="ms-share-field" data-pl-share-field type="text" readonly hidden aria-label="当前实验链接">
+  </section>
+
+  <section class="ms-catalog pl-catalog" id="physics-catalog" aria-labelledby="pl-catalog-title">
+    <div class="allen-section-heading">
+      <h2 id="pl-catalog-title">实验目录</h2>
+      <a class="allen-text-link" href="{{ '/year-archive/' | relative_url }}">去数学实验室</a>
+    </div>
+    <div class="ms-catalog-toolbar">
+      <div class="ms-filters" role="group" aria-label="按物理分支筛选">
+        <button type="button" data-pl-filter="全部" aria-pressed="true">全部</button>
+        {% for category in site.data.physics_studio.categories %}
+        <button type="button" data-pl-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>
+        {% endfor %}
+      </div>
+      <div class="ms-search">
+        <label for="pl-search">查找实验</label>
+        <input id="pl-search" data-pl-search type="search" placeholder="试试：浮力、驻波、透镜、并联…" autocomplete="off">
+        <span data-pl-count role="status">{{ site.data.physics_studio.experiments.size }} 个实验</span>
+      </div>
+    </div>
+    <div class="ms-catalog-grid pl-catalog-grid">
+      {% for experiment in site.data.physics_studio.experiments %}
+      <button type="button" class="ms-experiment-card" data-pl-card="{{ experiment.id | escape }}" data-category="{{ experiment.category | escape }}" aria-pressed="false">
+        <span class="ms-card-top"><span class="ms-symbol" data-tex="{{ experiment.symbol | escape }}" aria-hidden="true"></span><span class="ms-card-category">{{ experiment.category | escape }}</span></span>
+        <span class="ms-card-title">{{ experiment.title | escape }}</span>
+        <span class="ms-card-summary">{{ experiment.summary | escape }}</span>
+        <span class="ms-card-open">打开实验<span class="ms-card-level">{{ experiment.level | escape }}</span></span>
+      </button>
+      {% endfor %}
+    </div>
+    <p class="allen-empty-state" data-pl-empty hidden>没有匹配的实验。可以换一个关键词或分支。</p>
+  </section>
+  <script type="application/json" data-pl-data>{{ site.data.physics_studio | jsonify }}</script>
+</main>

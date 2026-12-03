@@ -1,0 +1,247 @@
+categories: [力学, 波与声, 光学, 电磁学, 热学]
+experiments:
+  - id: projectile
+    category: 力学
+    level: 高中
+    title: 斜抛运动
+    summary: 改变抛出速度和角度，追踪小球的轨迹、最高点和落点。
+    symbol: g
+    formula: 'x=v_0t\cos\theta,\quad y=v_0t\sin\theta-\frac12gt^2'
+    observe: 忽略空气阻力，抛出点与落点等高。运动到最高点时，小球仍有水平速度。
+    question: 固定抛出速度，比较 30°、45° 和 60°。哪两条轨迹的射程相同？
+    controls:
+      - {key: speed, label: 抛出速度, min: 6, max: 24, step: 1, initial: 16, unit: m/s}
+      - {key: angle, label: 抛出角度, min: 10, max: 80, step: 1, initial: 45, unit: '°'}
+    presets:
+      - {label: 30° 低抛, values: {angle: 30}}
+      - {label: 45° 抛出, values: {angle: 45}}
+      - {label: 60° 高抛, values: {angle: 60}}
+  - id: pendulum
+    category: 力学
+    level: 高中
+    title: 单摆的周期
+    summary: 拉开小球再放手，比较长摆和短摆经过最低点的节奏。
+    symbol: T
+    formula: 'T\approx 2\pi\sqrt{\frac{\ell}{g}}'
+    observe: 采用小角度近似，忽略阻力。摆球越接近最低点，速度越大。
+    question: 把摆长从 0.5 米调成 2 米，周期变成原来的几倍？
+    controls:
+      - {key: length, label: 摆长, min: 0.3, max: 2.4, step: 0.1, initial: 1.0, unit: m}
+      - {key: angle, label: 初始偏角, min: 3, max: 15, step: 1, initial: 12, unit: '°'}
+    presets:
+      - {label: 短摆, values: {length: 0.5}}
+      - {label: 长摆, values: {length: 2}}
+  - id: buoyancy
+    category: 力学
+    level: 初中
+    title: 漂浮、悬浮与下沉
+    summary: 把方块放入液体，观察排开液体的体积与力的变化。
+    symbol: F_{\mathrm b}
+    formula: 'F_{\mathrm b}=\rho_{\mathrm{液}}gV_{\mathrm{排}},\quad G=mg'
+    observe: 方块从液面上方释放。模型加入液体阻力，让方块逐渐趋稳。沉底后，容器底部还提供支持力。
+    question: 换成同体积的较轻方块，它稳定后露出液面的部分会怎样变化？
+    controls:
+      - {key: object, label: 方块密度, min: 400, max: 1600, step: 50, initial: 650, unit: kg/m³}
+      - {key: liquid, label: 液体密度, min: 800, max: 1300, step: 50, initial: 1000, unit: kg/m³}
+    presets:
+      - {label: 漂浮, values: {object: 650, liquid: 1000}}
+      - {label: 悬浮, values: {object: 1000, liquid: 1000}}
+      - {label: 下沉, values: {object: 1400, liquid: 1000}}
+  - id: traveling-wave
+    category: 波与声
+    level: 高中
+    title: 横波怎样传播
+    summary: 跟踪一个彩色质点，分辨质点的振动和波峰的传播。
+    symbol: \lambda
+    formula: 'v=f\lambda'
+    observe: 将绳波视为正弦波。彩色质点的水平位置固定，波峰却沿绳向右传播。
+    question: 保持波速不变，把频率加倍，相邻两个波峰相距多远？
+    controls:
+      - {key: speed, label: 波速, min: 1.5, max: 6, step: 0.1, initial: 3.0, unit: m/s}
+      - {key: frequency, label: 频率, min: 0.5, max: 2.5, step: 0.1, initial: 1.0, unit: Hz}
+      - {key: amplitude, label: 振幅, min: 0.1, max: 0.45, step: 0.05, initial: 0.3, unit: m}
+    presets:
+      - {label: 低频, values: {frequency: 0.5}}
+      - {label: 频率加倍, values: {frequency: 2.0}}
+  - id: standing-wave
+    category: 波与声
+    level: 高中
+    title: 两端固定的驻波
+    summary: 切换弦的振动模式，找出不动的波节和振幅最大的波腹。
+    symbol: f_n
+    formula: '\lambda_n=\frac{2L}{n},\quad f_n=\frac{nv}{2L}'
+    observe: 弦的两端始终是波节。同一条弦上，模式阶数越高，波节越多、频率越高。
+    question: 第四阶模式有几个波腹？它和基频的频率相差几倍？
+    controls:
+      - {key: mode, label: 模式阶数, min: 1, max: 5, step: 1, initial: 2}
+      - {key: length, label: 弦长, min: 0.6, max: 2.4, step: 0.1, initial: 1.2, unit: m}
+      - {key: speed, label: 弦上波速, min: 6, max: 24, step: 1, initial: 12, unit: m/s}
+    presets:
+      - {label: 基频, values: {mode: 1}}
+      - {label: 第四阶, values: {mode: 4}}
+  - id: doppler
+    category: 波与声
+    level: 高中
+    title: 多普勒效应
+    summary: 让声源经过两位观察者，比较前方密集与后方稀疏的波阵面。
+    symbol: f'
+    formula: 'f_{\mathrm{前}}=\frac{v}{v-v_s}f,\quad f_{\mathrm{后}}=\frac{v}{v+v_s}f'
+    observe: 取声速 340 米每秒，两位观察者静止且与声源在同一直线上。每隔 100 个声波周期绘一条波阵面。
+    question: 声源自身的频率保持不变时，提高声源速度会怎样影响前方听到的音调？
+    controls:
+      - {key: speed, label: 声源速度, min: 0, max: 150, step: 10, initial: 90, unit: m/s}
+      - {key: frequency, label: 声源频率, min: 300, max: 700, step: 50, initial: 500, unit: Hz}
+    presets:
+      - {label: 静止声源, values: {speed: 0}}
+      - {label: 快速驶来, values: {speed: 150}}
+  - id: mirror
+    category: 光学
+    level: 初中
+    title: 平面镜反射
+    summary: 转动入射光，比较法线两侧的入射角与反射角。
+    symbol: \theta_r
+    formula: '\theta_i=\theta_r'
+    observe: 角度从法线量起。垂直照射镜面时，反射光沿原路返回。
+    question: 如果光线与镜面成 25°，那么入射角和反射角分别是多少？
+    controls:
+      - {key: angle, label: 入射角, min: 0, max: 75, step: 1, initial: 38, unit: '°'}
+    presets:
+      - {label: 垂直入射, values: {angle: 0}}
+      - {label: 掠向镜面, values: {angle: 70}}
+  - id: refraction
+    category: 光学
+    level: 高中
+    title: 折射与全反射
+    summary: 把光射向两种介质的交界面，寻找折射光消失的条件。
+    symbol: n
+    formula: 'n_1\sin\theta_1=n_2\sin\theta_2,\quad \theta_c=\arcsin\frac{n_2}{n_1}\ (n_1>n_2)'
+    observe: 只有光从折射率较大的介质射向较小的介质，才可能发生全反射。普通折射时画出主要的透射光路。
+    question: 用「玻璃到空气」预设，慢慢增大入射角。临界角附近的折射光朝哪里走？
+    controls:
+      - {key: first, label: 入射侧折射率, min: 1.0, max: 1.8, step: 0.01, initial: 1.5}
+      - {key: second, label: 透射侧折射率, min: 1.0, max: 1.8, step: 0.01, initial: 1.0}
+      - {key: angle, label: 入射角, min: 0, max: 80, step: 0.1, initial: 30, unit: '°'}
+    presets:
+      - {label: 空气到水, values: {first: 1.0, second: 1.33, angle: 45}}
+      - {label: 玻璃到空气, values: {first: 1.5, second: 1.0, angle: 39}}
+      - {label: 全反射, values: {first: 1.5, second: 1.0, angle: 55}}
+  - id: lens
+    category: 光学
+    level: 初中
+    title: 凸透镜成像
+    summary: 移动物体，观察光线会聚、平行或反向延长时的成像。
+    symbol: f
+    formula: '\frac1f=\frac1u+\frac1v,\quad M=-\frac vu'
+    observe: 采用薄透镜模型。像距为负时，用虚线延长折射光，交点给出虚像的位置。
+    question: 让物体从两倍焦距之外靠近透镜。实像如何移动？物体恰在焦点时呢？
+    controls:
+      - {key: focal, label: 焦距, min: 6, max: 20, step: 1, initial: 12, unit: cm}
+      - {key: object, label: 物距, min: 4, max: 65, step: 1, initial: 32, unit: cm}
+    presets:
+      - {label: 缩小实像, values: {focal: 12, object: 32}}
+      - {label: 放大实像, values: {focal: 12, object: 18}}
+      - {label: 焦点, values: {focal: 12, object: 12}}
+      - {label: 放大虚像, values: {focal: 12, object: 8}}
+  - id: circuit
+    category: 电磁学
+    level: 初中
+    title: 串联与并联电路
+    summary: 用同一电源接入两个电阻，观察电流和电压如何分配。
+    symbol: I
+    formula: 'I=\frac UR,\quad R_{\mathrm{串}}=R_1+R_2,\quad \frac{1}{R_{\mathrm{并}}}=\frac{1}{R_1}+\frac{1}{R_2}'
+    observe: 小点表示常规电流的方向。理想电源电压固定，串联各处电流相同，并联各支路电压相同。
+    question: 两个电阻阻值相等，把串联改成并联后，总电流是原来的几倍？
+    controls:
+      - key: mode
+        label: 连接方式
+        initial: series
+        options:
+          - {value: series, label: 串联}
+          - {value: parallel, label: 并联}
+      - {key: voltage, label: 电源电压, min: 2, max: 12, step: 0.5, initial: 6, unit: V}
+      - {key: first, label: 电阻一, min: 2, max: 30, step: 1, initial: 6, unit: Ω}
+      - {key: second, label: 电阻二, min: 2, max: 30, step: 1, initial: 12, unit: Ω}
+    presets:
+      - {label: 串联, values: {mode: series}}
+      - {label: 并联, values: {mode: parallel}}
+      - {label: 等阻值, values: {first: 10, second: 10}}
+  - id: induction
+    category: 电磁学
+    level: 高中
+    title: 磁铁与线圈
+    summary: 来回移动磁铁，观察线圈磁通变化和感应电动势的方向。
+    symbol: \mathcal{E}
+    formula: '\mathcal E=-N\frac{\mathrm d\Phi}{\mathrm dt}'
+    observe: 磁铁与线圈同轴，磁通随距离增加而减弱。采用简化的磁通曲线，重点观察电动势的方向与相对大小。
+    question: 磁铁贴近线圈后停住，磁通仍然不为零。此时还有感应电动势吗？
+    controls:
+      - {key: turns, label: 线圈匝数, min: 30, max: 240, step: 10, initial: 100}
+      - {key: frequency, label: 往复频率, min: 0, max: 1.4, step: 0.1, initial: 0.5, unit: Hz}
+      - {key: amplitude, label: 移动幅度, min: 0.1, max: 0.35, step: 0.01, initial: 0.24, unit: m}
+    presets:
+      - {label: 磁铁停住, values: {frequency: 0}}
+      - {label: 快速往复, values: {frequency: 1.2}}
+  - id: magnetic-force
+    category: 电磁学
+    level: 高中
+    title: 通电导线受力
+    summary: 改变电流方向和导线角度，看磁场中的力指向哪里。
+    symbol: BIL
+    formula: 'F=B\lvert I\rvert L\sin\theta'
+    observe: 导线有效长度取 0.2 米。磁场和电流都在图面内，受力垂直于图面。电流反向时，受力方向也反向。
+    question: 保持电流不变，把导线转到与磁场平行。为什么电流仍在，磁场力却消失？
+    controls:
+      - {key: current, label: 电流（负值为反向）, min: -5, max: 5, step: 0.5, initial: 3, unit: A}
+      - {key: field, label: 磁感应强度, min: 0, max: 1, step: 0.05, initial: 0.5, unit: T}
+      - {key: angle, label: 导线与磁场的夹角, min: 0, max: 180, step: 1, initial: 90, unit: '°'}
+    presets:
+      - {label: 电流反向, values: {current: -3, angle: 90}}
+      - {label: 导线平行, values: {angle: 0}}
+  - id: heating
+    category: 热学
+    level: 初中
+    title: 水的升温与沸腾
+    summary: 给水持续供热，对照水温曲线、沸腾气泡和蒸发量。
+    symbol: Q
+    formula: 'Q=Pt,\quad Q_{\mathrm{升温}}=mc\Delta T,\quad Q_{\mathrm{汽化}}=L_{\mathrm v}\Delta m'
+    observe: 假设标准大气压且无热损失。达到沸点后，输入的热量用于汽化，液态水温保持在 100 °C。
+    question: 水沸腾后提高加热功率，温度的平台会升高，还是水会蒸发得更快？
+    controls:
+      - {key: mass, label: 初始水量, min: 0.2, max: 1.2, step: 0.05, initial: 0.45, unit: kg}
+      - {key: power, label: 加热功率, min: 250, max: 1200, step: 50, initial: 800, unit: W}
+      - {key: temperature, label: 初始水温, min: 15, max: 75, step: 1, initial: 25, unit: °C}
+    presets:
+      - {label: 少量热水, values: {mass: 0.25, temperature: 60}}
+      - {label: 多水慢加热, values: {mass: 1.0, power: 350}}
+  - id: gas
+    category: 热学
+    level: 高中
+    title: 等温压缩气体
+    summary: 推动活塞，比较气体体积、压强以及粒子与器壁的碰撞。
+    symbol: pV
+    formula: 'pV=p_0V_0\quad(T\ \text{与气体量保持不变})'
+    observe: 参考状态为 1 升和 100 千帕，温度固定。粒子动画示意碰撞，压强读数来自理想气体等温模型。
+    question: 体积缩成一半时，粒子并没有整体变快。压强为什么会变大？
+    controls:
+      - {key: volume, label: 气体体积, min: 0.5, max: 2, step: 0.05, initial: 1.10, unit: L}
+    presets:
+      - {label: 压缩一半, values: {volume: 0.5}}
+      - {label: 参考状态, values: {volume: 1.0}}
+      - {label: 膨胀两倍, values: {volume: 2.0}}
+  - id: heat-exchange
+    category: 热学
+    level: 初中
+    title: 热传递与热平衡
+    summary: 让一热一冷的物体接触，追踪温度怎样趋向同一个值。
+    symbol: T_{\mathrm{eq}}
+    formula: 'm_1c(T_1-T_{\mathrm{eq}})=m_2c(T_{\mathrm{eq}}-T_2)'
+    observe: 两个物体用同种材料，只在彼此之间交换热量。温差越小，净传热越慢。
+    question: 把热物体的质量加大，平衡温度更靠近哪个物体的初始温度？
+    controls:
+      - {key: hotMass, label: 热物体质量, min: 0.3, max: 2, step: 0.1, initial: 0.8, unit: kg}
+      - {key: coldMass, label: 冷物体质量, min: 0.3, max: 2, step: 0.1, initial: 1.2, unit: kg}
+      - {key: hot, label: 热物体初温, min: 40, max: 95, step: 1, initial: 80, unit: °C}
+      - {key: cold, label: 冷物体初温, min: 5, max: 35, step: 1, initial: 20, unit: °C}
+    presets:
+      - {label: 质量相等, values: {hotMass: 1, coldMass: 1}}
+      - {label: 热物体更重, values: {hotMass: 1.8, coldMass: 0.6}}

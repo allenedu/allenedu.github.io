@@ -18,6 +18,11 @@
     <link rel="stylesheet" href="{{ '/assets/css/math-studio.css?v=play4' | relative_url }}">
     <script type="module" src="{{ '/assets/js/math-studio.mjs?v=play4' | relative_url }}"></script>
     {% endif %}
+    {% if page.physics_studio %}
+    <link rel="stylesheet" href="{{ '/assets/css/math-studio.css?v=play4' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/physics-studio.css?v=1' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/physics-studio.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
   </head>
   <body class="allen-site allen-modern" id="top">
     {% include masthead.html %}

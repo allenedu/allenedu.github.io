@@ -1,0 +1,83 @@
+.pl-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 27px;
+}
+.pl-intro h1 { font-size: clamp(2.35rem, 5vw, 3.9rem); letter-spacing: -.06em; }
+.pl-intro p:not(.allen-eyebrow) { font-size: 1.01rem; color: var(--allen-muted); margin-top: 10px; }
+.pl-intro .allen-button { flex-shrink: 0; }
+.pl-starters { margin-top: 0; }
+.pl-starters button[aria-pressed="true"] { border-color: var(--allen-primary); background: var(--allen-hero); font-weight: 650; }
+.pl-stage-actions { flex: 0 0 auto; }
+.pl-workbench { grid-template-columns: minmax(0, 1fr) 286px; }
+.pl-visual { padding: 19px; min-height: 0; }
+.pl-formula {
+  min-height: 2.6rem;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  overflow-wrap: normal;
+}
+.pl-view { border: 1px solid var(--allen-line); border-radius: 10px; }
+.pl-canvas { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; }
+.pl-view.is-enlarged .pl-canvas { width: max(100%, 880px); max-width: none; }
+.pl-view:focus-visible { outline: 3px solid var(--allen-primary); outline-offset: 3px; }
+.pl-transport {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 13px;
+}
+.pl-transport button { cursor: pointer; }
+.pl-timeline { min-width: 0; }
+.pl-timeline-label { display: flex; justify-content: space-between; gap: 6px; color: var(--allen-muted); font-size: .8rem; }
+.pl-timeline-label output { color: var(--allen-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pl-timeline input { display: block; margin: 0; height: 23px; width: 100%; accent-color: var(--allen-primary); cursor: pointer; }
+.pl-adjustments [data-pl-controls] { display: grid; gap: 0 18px; }
+.pl-control label { align-items: center; }
+.pl-control output { white-space: nowrap; min-width: 34px; }
+.pl-control select {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 9px;
+  font: inherit;
+  color: #f0fff8;
+  background: #1d5147;
+  border: 1px solid #6ca494;
+  border-radius: 7px;
+}
+.pl-control select:focus-visible { outline: 3px solid #d4eebd; outline-offset: 3px; }
+.pl-adjustments .ms-presets button { min-height: 34px; }
+.pl-adjustments .ms-reset { min-height: 39px; }
+.pl-readings { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+.pl-readings dd { font-size: 1.12rem; }
+.pl-notes p { color: var(--allen-muted); font-size: .92rem; line-height: 1.85; }
+.pl-notes .ms-question p { color: var(--allen-ink); }
+.pl-catalog .allen-section-heading { align-items: center; margin-bottom: 23px; }
+.pl-catalog-grid .ms-experiment-card[data-category="波与声"] .ms-symbol,
+.pl-catalog-grid .ms-experiment-card[data-category="光学"] .ms-symbol { color: var(--ms-blue); }
+.pl-catalog-grid .ms-experiment-card[data-category="电磁学"] .ms-symbol { color: var(--ms-pink); }
+.pl-catalog-grid .ms-experiment-card[data-category="热学"] .ms-symbol { color: var(--ms-gold); }
+
+@media (max-width: 1000px) {
+  .pl-workbench { grid-template-columns: minmax(0, 1fr) 244px; }
+  .pl-transport { gap: 10px; }
+}
+@media (max-width: 750px) {
+  .pl-stage-actions { width: auto; flex-wrap: wrap; }
+  .pl-workbench { grid-template-columns: 1fr; }
+  .pl-adjustments [data-pl-controls] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .pl-intro { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .pl-intro .allen-button { min-height: 42px; padding: 8px 15px; }
+  .pl-visual { padding: 12px 10px; }
+  .pl-transport { grid-template-columns: max-content minmax(0, 1fr); }
+  .pl-timeline { grid-column: 1 / -1; grid-row: 2; }
+  .pl-zoom { justify-self: end; }
+  .pl-adjustments [data-pl-controls] { grid-template-columns: 1fr; }
+  .pl-formula { font-size: .92rem; }
+}
