@@ -47,6 +47,41 @@ experiments:
       - {label: 漂浮, values: {object: 650, liquid: 1000}}
       - {label: 悬浮, values: {object: 1000, liquid: 1000}}
       - {label: 下沉, values: {object: 1400, liquid: 1000}}
+  - id: collision
+    category: 力学
+    level: 高中
+    title: 小车碰撞与动量守恒
+    summary: 让两辆小车在轨道上相撞，比较反弹、同速前进以及动能的变化。
+    symbol: p
+    formula: 'm_1u_1+m_2u_2=m_1v_1+m_2v_2'
+    observe: 忽略轨道摩擦。速度正号表示向右。恢复系数为 1 时动能守恒，为 0 时小车碰后同速，系统动量在两种情况下都守恒。
+    question: 两车等质量，右车原先静止。弹性碰撞后，哪一辆车继续向右滚动？
+    controls:
+      - {key: leftMass, label: 左车质量, min: 0.5, max: 3, step: 0.1, initial: 1, unit: kg}
+      - {key: rightMass, label: 右车质量, min: 0.5, max: 3, step: 0.1, initial: 1, unit: kg}
+      - {key: speed, label: 左车初速度, min: 1, max: 6, step: 0.2, initial: 3, unit: m/s}
+      - {key: rightSpeed, label: 右车初速度, min: -3, max: 0, step: 0.2, initial: 0, unit: m/s}
+      - {key: bounce, label: 恢复系数, min: 0, max: 1, step: 0.05, initial: 1}
+    presets:
+      - {label: 等质量弹性碰撞, values: {leftMass: 1, rightMass: 1, rightSpeed: 0, bounce: 1}}
+      - {label: 碰后同速, values: {leftMass: 1, rightMass: 1, rightSpeed: 0, bounce: 0}}
+      - {label: 迎面对撞, values: {leftMass: 1, rightMass: 1, speed: 2, rightSpeed: -2, bounce: 1}}
+  - id: spring
+    category: 力学
+    level: 高中
+    title: 弹簧振子与能量
+    summary: 拉开弹簧再放手，跟踪小车往返时动能与弹性势能的转换。
+    symbol: k
+    formula: 'T=2\pi\sqrt{\frac{m}{k}},\qquad E=\frac12mv^2+\frac12kx^2'
+    observe: 采用理想弹簧模型，忽略摩擦。离开平衡位置最远时速度为零，经过平衡位置时动能最大。动画统一慢放，便于比较不同设置的周期。
+    question: 保持小车质量不变，换成劲度系数更大的弹簧，往返一趟的时间怎么变？
+    controls:
+      - {key: mass, label: 小车质量, min: 0.5, max: 3, step: 0.1, initial: 1.2, unit: kg}
+      - {key: stiffness, label: 弹簧劲度系数, min: 12, max: 80, step: 1, initial: 30, unit: N/m}
+      - {key: amplitude, label: 初始拉伸量, min: 0.1, max: 0.45, step: 0.01, initial: 0.33, unit: m}
+    presets:
+      - {label: 轻车硬弹簧, values: {mass: 0.6, stiffness: 65}}
+      - {label: 重车软弹簧, values: {mass: 2.5, stiffness: 16}}
   - id: traveling-wave
     category: 波与声
     level: 高中
@@ -94,6 +129,38 @@ experiments:
     presets:
       - {label: 静止声源, values: {speed: 0}}
       - {label: 快速驶来, values: {speed: 150}}
+  - id: interference
+    category: 波与声
+    level: 高中
+    title: 双源水波干涉
+    summary: 让两处振源同时起波，用彩色波峰和波谷观察水面哪里增强、哪里抵消。
+    symbol: '\Delta\phi'
+    formula: 'y=y_1+y_2,\quad\Delta\phi=\frac{2\pi}{\lambda}(r_1-r_2)+\phi_0'
+    observe: 俯视稳态波面，颜色表示高低。采用线性叠加模型，振幅随距离减小。图中的观测点取在两振源到达距离相等的位置。
+    question: 保持振源位置不变，把初相位差从 0° 调到 180°。正中线上的振动会发生什么变化？
+    controls:
+      - {key: spacing, label: 两振源间距, min: 0.9, max: 3.6, step: 0.1, initial: 2.4, unit: m}
+      - {key: wavelength, label: 水波波长, min: 0.7, max: 2.2, step: 0.05, initial: 1.3, unit: m}
+      - {key: phase, label: 振源初相位差, min: 0, max: 180, step: 5, initial: 0, unit: '°'}
+    presets:
+      - {label: 同相振动, values: {phase: 0}}
+      - {label: 反相振动, values: {phase: 180}}
+      - {label: 疏开两个振源, values: {spacing: 3.6, wavelength: 1.3}}
+  - id: echo
+    category: 波与声
+    level: 初中
+    title: 回声测距
+    summary: 发出一道声脉冲，跟踪它撞上墙面后何时返回接收器。
+    symbol: '\Delta t'
+    formula: 'd=\frac{v\Delta t}{2}'
+    observe: 发射与接收在同一位置。模型用平整墙面反射声波，回声计时包括去程和回程。
+    question: 距墙 51 米时，声速为 340 米每秒。你能猜出发射到收到回声相隔多久吗？
+    controls:
+      - {key: distance, label: 发射器到墙的距离, min: 10, max: 130, step: 1, initial: 51, unit: m}
+      - {key: speed, label: 声速, min: 320, max: 360, step: 1, initial: 340, unit: m/s}
+    presets:
+      - {label: 近处墙面, values: {distance: 20}}
+      - {label: 墙面加倍远, values: {distance: 102}}
   - id: mirror
     category: 光学
     level: 初中
@@ -142,6 +209,21 @@ experiments:
       - {label: 放大实像, values: {focal: 12, object: 18}}
       - {label: 焦点, values: {focal: 12, object: 12}}
       - {label: 放大虚像, values: {focal: 12, object: 8}}
+  - id: prism
+    category: 光学
+    level: 初中
+    title: 棱镜与白光色散
+    summary: 让一束白光穿过棱镜，看红到紫的光怎样分开。
+    symbol: 'n(\lambda)'
+    formula: 'n_{\mathrm{紫}}>n_{\mathrm{红}},\quad n_1\sin\theta_1=n_2\sin\theta_2'
+    observe: 用玻璃棱镜的近似色散关系分别追踪七种波长。不同颜色的折射率不同，离开棱镜后的偏折也不同。
+    question: 提高色散强度时，红光与紫光的出射方向差变大了吗？哪种颜色偏折得更多？
+    controls:
+      - {key: angle, label: 左面入射角, min: 28, max: 50, step: 1, initial: 34, unit: '°'}
+      - {key: dispersion, label: 色散强度, min: 0.4, max: 2, step: 0.1, initial: 1.5}
+    presets:
+      - {label: 弱色散, values: {dispersion: 0.4}}
+      - {label: 拉开色带, values: {angle: 34, dispersion: 2}}
   - id: circuit
     category: 电磁学
     level: 初中
@@ -197,6 +279,43 @@ experiments:
     presets:
       - {label: 电流反向, values: {current: -3, angle: 90}}
       - {label: 导线平行, values: {angle: 0}}
+  - id: charged-particle
+    category: 电磁学
+    level: 高中
+    title: 带电粒子在磁场中的轨迹
+    summary: 发射一个粒子，换电荷或磁场方向，观察轨迹在哪一侧弯曲。
+    symbol: qvB
+    formula: 'r=\frac{mv}{|q|B},\qquad F=|q|vB'
+    observe: 粒子比荷大小取电子的数值，入射速度垂直于磁场。磁场力始终垂直于速度，改变运动方向。磁场取零时，粒子匀速直线运动。
+    question: 同时反转电荷符号和磁场方向，粒子还会向原来的那一侧偏转吗？
+    controls:
+      - key: sign
+        label: 电荷符号
+        initial: negative
+        options:
+          - {value: negative, label: 负电荷}
+          - {value: positive, label: 正电荷}
+      - {key: field, label: 磁场（正值出纸面）, min: -1.2, max: 1.2, step: 0.05, initial: 0.65, unit: mT}
+      - {key: speed, label: 入射速率, min: 2000, max: 8000, step: 250, initial: 4500, unit: km/s}
+    presets:
+      - {label: 反向磁场, values: {field: -0.65}}
+      - {label: 去掉磁场, values: {field: 0}}
+  - id: generator
+    category: 电磁学
+    level: 高中
+    title: 旋转线圈发电
+    summary: 在磁场中转动线圈，用波形对照电动势大小和方向的交替变化。
+    symbol: '\mathcal E_{\max}'
+    formula: '\Phi=BS\cos(\omega t),\quad\mathcal E=-N\frac{\mathrm d\Phi}{\mathrm dt}'
+    observe: 线圈面积固定为 0.04 平方米，磁场均匀。磁通量读数按单匝计算。线圈更快地转动时，电动势的峰值也会增大。
+    question: 转到磁通量最大的位置时，电动势是不是也达到最大？看波形验证。
+    controls:
+      - {key: turns, label: 线圈匝数, min: 20, max: 200, step: 10, initial: 100}
+      - {key: field, label: 磁感应强度, min: 0.15, max: 1, step: 0.05, initial: 0.5, unit: T}
+      - {key: frequency, label: 线圈转速, min: 0.25, max: 2, step: 0.05, initial: 0.8, unit: 圈/s}
+    presets:
+      - {label: 慢慢转, values: {frequency: 0.4}}
+      - {label: 转速加倍, values: {frequency: 1.6}}
   - id: heating
     category: 热学
     level: 初中
@@ -245,3 +364,19 @@ experiments:
     presets:
       - {label: 质量相等, values: {hotMass: 1, coldMass: 1}}
       - {label: 热物体更重, values: {hotMass: 1.8, coldMass: 0.6}}
+  - id: balloon
+    category: 热学
+    level: 高中
+    title: 热气球怎样升降
+    summary: 改变气囊温度和载重，看看气球什么时候升起来、什么时候落回地面。
+    symbol: '\rho T'
+    formula: '\begin{gathered}\rho_{\mathrm{内}}T_{\mathrm{内}}=\rho_{\mathrm{外}}T_{\mathrm{外}}\\F_0=(\rho_{\mathrm{外}}-\rho_{\mathrm{内}})gV-mg\end{gathered}'
+    observe: 外界空气取 20 °C。气球内外压强近似相等，密度计算用开尔文温标。动画模拟从离地 8 米处放开后的升降，加入简化阻力，载重含气囊和吊篮。
+    question: 载重固定时，气囊温度需要超过多少，释放后气球才会上升？
+    controls:
+      - {key: temperature, label: 气囊内温度, min: 20, max: 125, step: 1, initial: 100, unit: °C}
+      - {key: load, label: 总载重（不含热空气）, min: 100, max: 600, step: 10, initial: 220, unit: kg}
+      - {key: volume, label: 气囊体积, min: 700, max: 2400, step: 50, initial: 1400, unit: m³}
+    presets:
+      - {label: 加热上升, values: {temperature: 100, load: 220, volume: 1400}}
+      - {label: 降温下降, values: {temperature: 40, load: 220, volume: 1400}}

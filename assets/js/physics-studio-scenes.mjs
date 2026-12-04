@@ -1,4 +1,4 @@
-import {clamp, formatNumber as fmt} from "./physics-studio-models.mjs?v=1";
+import {clamp, formatNumber as fmt} from "./physics-studio-models.mjs?v=2";
 
 export const sceneWidth = 700;
 export const sceneHeight = 350;
@@ -126,6 +126,45 @@ function chart(d, {x, y, width, height, xMin = 0, xMax, yMin = 0, yMax, xLabel, 
   return map;
 }
 
+function wheel(d, x, y, radius, angle) {
+  const {c} = d;
+  d.dot(x, y, radius, c.ink, c.surface);
+  const spoke = radius * 0.52;
+  d.path([[x - spoke * Math.cos(angle), y - spoke * Math.sin(angle)],
+    [x + spoke * Math.cos(angle), y + spoke * Math.sin(angle)]], c.surface, 1.6);
+}
+
+const wavePixels = new WeakMap();
+const waveColors = Array.from({length: 97}, (_, i) => {
+  const value = i / 48 - 1;
+  const weight = Math.abs(value) ** 0.68;
+  const edge = value < 0 ? [164, 111, 252] : [104, 255, 213];
+  return [13, 25, 47].map((channel, j) => Math.round(channel + weight * (edge[j] - channel)));
+});
+
+function waveTexture(d, model, frame) {
+  let raster = wavePixels.get(d.ctx);
+  if (!raster) {
+    const canvas = d.ctx.canvas.ownerDocument.createElement("canvas");
+    canvas.width = model.columns;
+    canvas.height = model.rows;
+    const ctx = canvas.getContext("2d");
+    raster = {canvas, ctx, image: ctx.createImageData(model.columns, model.rows)};
+    wavePixels.set(d.ctx, raster);
+  }
+  const data = raster.image.data;
+  for (let i = 0; i < model.field.length; i += 2) {
+    const value = (model.field[i] * frame.cosine - model.field[i + 1] * frame.sine) / 1.2;
+    const rgb = waveColors[Math.round(48 * (1 + clamp(value, -1, 1)))];
+    data[2 * i] = rgb[0];
+    data[2 * i + 1] = rgb[1];
+    data[2 * i + 2] = rgb[2];
+    data[2 * i + 3] = 255;
+  }
+  raster.ctx.putImageData(raster.image, 0, 0);
+  return raster.canvas;
+}
+
 const scenes = {
   projectile(d, m, p, s, t) {
     const {c} = d;
@@ -197,6 +236,75 @@ const scenes = {
     d.label("重力", 617, 290, "center", c.gold);
   },
 
+  collision(d, m, p, s, t) {
+    const {c} = d;
+    const samples = [m.position(0), m.position(m.impact), m.position(m.duration)];
+    const positions = samples.flatMap(({x1, x2}) => [x1, x2]);
+    const left = Math.min(...positions), right = Math.max(...positions);
+    const scale = 552 / (right - left + 2 * m.carLength);
+    const x = position => 74 + scale * (position - left + m.carLength);
+    const base = 214, width = m.carLength * scale;
+    d.rect(36, base + 1, 628, 20, c.grid, null, 5);
+    d.path([[37, base], [663, base]], c.muted, 3);
+    for (let i = 49; i < 655; i += 27) d.path([[i, base + 18], [i + 8, base + 6]], c.muted);
+    const paintCar = (position, velocity, fill, accent, name, textY) => {
+      const center = x(position);
+      const radius = Math.min(11, width * 0.19);
+      d.rect(center - width / 2, base - 38, width, 26, fill, accent, 5);
+      d.rect(center - width * .29, base - 49, width * .58, 13, fill, accent, 4);
+      for (const side of [-1, 1]) wheel(d, center + side * width * .28, base - radius, radius, position * scale / radius);
+      d.arrow([center, textY + 22], [clamp(center + 16 * velocity, 39, 661), textY + 22], accent, 2.8);
+      d.label(name, center, textY, "center", accent);
+    };
+    paintCar(s.x1, s.v1, c.pale, c.teal, "左车", 109);
+    paintCar(s.x2, s.v2, c.warm, c.gold, "右车", 138);
+    const glow = Math.max(0, 1 - Math.abs(t - m.impact) / (m.duration * .048));
+    if (glow > 0) {
+      const cx = (x(s.x1) + x(s.x2)) / 2;
+      d.ctx.save();
+      d.ctx.globalAlpha = glow;
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        const ray = r => [cx + r * Math.cos(a), base - 29 + r * Math.sin(a)];
+        d.path([ray(12), ray(33 - 11 * glow)], c.gold, 3.2);
+      }
+      d.ctx.restore();
+    }
+    d.label(t < m.impact ? "碰撞前" : "碰撞后", 350, 48, "center", c.ink, 19);
+    d.label("系统动能", 57, 283, "left", c.muted);
+    d.rect(162, 271, 383, 23, c.grid, null, 8);
+    const length = 383 * clamp(s.energy / m.initialEnergy, 0, 1);
+    if (length > 0) d.rect(162, 271, length, 23, c.teal, null, Math.min(8, length / 2));
+    d.label(fmt(100 * s.energy / m.initialEnergy, 1) + "%", 636, 283, "right", c.teal, 18);
+    d.label("以碰前动能为 100%", 161, 321, "left", c.muted, 14);
+  },
+
+  spring(d, m, p, s) {
+    const {c} = d;
+    const balance = 281, springY = 172, floor = 221;
+    const center = balance + 232 * s.x;
+    d.path([[52, floor], [452, floor]], c.muted, 3);
+    d.rect(57, 117, 21, 104, c.grid, c.muted, 4);
+    d.path([[balance, 89], [balance, 243]], c.muted, 1.6, [5, 6]);
+    d.label("平衡位置", balance, 271, "center", c.muted);
+    const reach = center - 29;
+    d.path(points(130, f => [78 + (reach - 78) * f,
+      springY + 16 * Math.sin(18 * Math.PI * f) * Math.sin(Math.PI * f) ** .28]), c.blue, 3.5);
+    d.rect(center - 30, 150, 60, 45, c.pale, c.teal, 8);
+    for (const side of [-1, 1]) wheel(d, center + side * 17, 208, 11, s.x * 18);
+    d.arrow([center, 111], [clamp(center + 18 * s.v, 90, 439), 111], c.gold, 3.1);
+    d.label("速度方向", 67, 76, "left", c.gold, 15);
+    d.path([[486, 57], [486, 286]], c.grid, 2);
+    const gauge = (value, y, color, name) => {
+      d.label(name, 521, y - 20, "left", color);
+      d.rect(521, y, 124, 19, c.grid, null, 6);
+      const length = 124 * clamp(value / m.energy, 0, 1);
+      if (length > .1) d.rect(521, y, length, 19, color, null, Math.min(6, length / 2));
+    };
+    gauge(s.kinetic, 130, c.teal, "动能");
+    gauge(s.elastic, 216, c.gold, "弹性势能");
+  },
+
   "traveling-wave"(d, m, p, s, t) {
     const {c} = d;
     const left = 48, width = 598, mid = 176;
@@ -254,6 +362,60 @@ const scenes = {
     d.dot(644, mid, 8, c.gold, c.surface);
     d.label("后方观察者", 58, 318, "left", c.muted, 15);
     d.label("前方观察者", 644, 318, "right", c.muted, 15);
+  },
+
+  interference(d, m, p, s) {
+    const {c} = d;
+    const left = 36, top = 14, width = 628, height = 292;
+    const middleX = left + width / 2, middleY = top + height / 2;
+    d.ctx.drawImage(waveTexture(d, m, s), left, top, width, height);
+    d.path([[middleX, top + 10], [middleX, top + height - 10]], "#c5d4e7", 1.2, [4, 6]);
+    for (const side of [-1, 1]) {
+      const x = middleX + side * width * p.spacing / (2 * m.width);
+      d.dot(x, middleY, 10, "#172940", "#e5fff9");
+      d.dot(x, middleY, 4, "#adffe4");
+      d.rect(x - 37, middleY - 39, 74, 23, "#172940", null, 5);
+      d.label(side < 0 ? "振源一" : "振源二", x, middleY - 27, "center", "#e5fff9", 14);
+    }
+    const sensor = middleY + height * m.probeY / m.height;
+    d.dot(middleX, sensor, 6, "#f6d48b", "#162238");
+    d.rect(middleX + 11, sensor - 12, 72, 24, "#172940", null, 5);
+    d.label("观测点", middleX + 47, sensor, "center", "#ffe2a3", 14);
+    const legend = d.ctx.createLinearGradient(254, 0, 446, 0);
+    legend.addColorStop(0, "#a46ffc");
+    legend.addColorStop(.5, "#0d192f");
+    legend.addColorStop(1, "#68ffd5");
+    d.rect(254, 324, 192, 11, legend, null, 5);
+    d.label("波谷", 239, 329, "right", c.muted, 14);
+    d.label("波峰", 461, 329, "left", c.muted, 14);
+  },
+
+  echo(d, m, p, s, t) {
+    const {c} = d;
+    const emitter = [105, 148], px = 3.9, wall = emitter[0] + px * p.distance;
+    d.rect(42, 41, 616, 189, c.surface, c.grid, 10);
+    d.path([[emitter[0], emitter[1]], [wall, emitter[1]]], c.muted, 1, [4, 6]);
+    d.clip(43, 42, wall - 43, 186, () => {
+      const radius = s.radius * px;
+      for (let i = 2; i >= 0; i--) {
+        d.ctx.globalAlpha = 1 - i * .26;
+        d.dot(...emitter, radius - i * 16, null, c.blue);
+        if (s.reflected) d.dot(2 * wall - emitter[0], emitter[1], radius - i * 16, null, c.gold);
+      }
+      d.ctx.globalAlpha = 1;
+    });
+    d.rect(wall, 42, 12, 186, c.grid, c.muted, 2);
+    d.dot(...emitter, 13, s.returned ? c.gold : c.teal, c.surface);
+    d.dot(...emitter, 4, c.surface);
+    d.label("发射与接收", 63, 192, "left", c.teal, 15);
+    d.label("墙面", wall + 7, 24, "center", c.muted, 15);
+    const stages = [[122, 0, "发射脉冲"], [350, m.wallTime, "到达墙面"], [577, m.returnTime, "收到回声"]];
+    d.path([[122, 278], [577, 278]], c.grid, 5);
+    d.path([[122, 278], [122 + 455 * clamp(t / m.returnTime, 0, 1), 278]], c.teal, 4);
+    for (const [x, endTime, label] of stages) {
+      d.dot(x, 278, 7.5, t >= endTime ? c.teal : c.grid, c.surface);
+      d.label(label, x, 312, "center", t >= endTime ? c.teal : c.muted);
+    }
   },
 
   mirror(d, m, p, s) {
@@ -341,6 +503,42 @@ const scenes = {
     d.label(imageLabel, 657, 321, "right", c.red, 16);
   },
 
+  prism(d, m, p, s) {
+    const top = [350, 42], baseY = 298;
+    const halfTangent = Math.tan(m.apex / 2);
+    const spread = (baseY - top[1]) * halfTangent;
+    const glass = [top, [top[0] - spread, baseY], [top[0] + spread, baseY]];
+    const y = 155, entry = [top[0] - (y - top[1]) * halfTangent, y];
+    const start = [42, y - (entry[0] - 42) * Math.tan(m.incoming)];
+    d.rect(19, 16, 662, 316, "#122439", null, 12);
+    d.fillPath(glass, "#28435a");
+    d.path([...glass, glass[0]], "#8cafc4", 2.2);
+    d.ctx.save();
+    d.ctx.globalAlpha = .19;
+    d.path([start, entry], "#eaf9ff", 18);
+    d.ctx.restore();
+    d.path([start, entry], "#f5fcff", 4);
+    if (s.phase < .32) d.dot(...along([start, entry], s.phase / .32), 7, "#ffffff");
+    for (const ray of m.rays) {
+      const inX = Math.cos(ray.internal), inY = Math.sin(ray.internal);
+      const distance = 2 * (top[0] - entry[0]) / (inX - halfTangent * inY);
+      const exit = [entry[0] + distance * inX, entry[1] + distance * inY];
+      const outX = Math.cos(ray.outgoing), outY = Math.sin(ray.outgoing);
+      const travel = Math.min((655 - exit[0]) / outX, outY > 0 ? (305 - exit[1]) / outY : Infinity);
+      const end = [exit[0] + travel * outX, exit[1] + travel * outY];
+      d.ctx.save();
+      d.ctx.globalAlpha = .19;
+      d.path([entry, exit, end], ray.color, 13);
+      d.ctx.restore();
+      d.path([entry, exit, end], ray.color, 3.6);
+      if (s.phase >= .32) d.dot(...along([entry, exit, end], (s.phase - .32) / .68), 4, "#ffffff", ray.color);
+    }
+    d.label("白光", 45, start[1] - 23, "left", "#effaff", 17);
+    d.label("玻璃棱镜", 350, 268, "center", "#d0e7f2", 17);
+    d.label("色带", 649, 44, "right", "#ddf1ff", 15);
+    m.rays.forEach((ray, i) => d.dot(534 + i * 17, 68, 4.9, ray.color));
+  },
+
   circuit(d, m, p, s) {
     const {c} = d;
     const left = 111, right = 590, low = 280, top = 87, mid = 177;
@@ -423,6 +621,78 @@ const scenes = {
       578, 229, "center", c.red, 17);
   },
 
+  "charged-particle"(d, m, p, s, t) {
+    const {c} = d;
+    const forecast = points(140, f => m.position(f * m.duration));
+    const xs = forecast.map(point => point.x), ys = forecast.map(point => point.y);
+    const left = Math.min(...xs), right = Math.max(...xs), bottom = Math.min(...ys), top = Math.max(...ys);
+    const scale = Math.min(521 / (right - left + .025), 216 / (top - bottom + .025));
+    const map = position => [350 + scale * (position.x - (left + right) / 2),
+      171 - scale * (position.y - (bottom + top) / 2)];
+    d.rect(28, 34, 644, 266, c.surface, c.grid, 10);
+    if (p.field !== 0) {
+      for (let y = 57; y < 290; y += 36) for (let x = 54; x < 657; x += 38) {
+        d.dot(x, y, 6.6, null, c.grid);
+        if (p.field > 0) d.dot(x, y, 1.9, c.muted);
+        else {
+          d.path([[x - 2.5, y - 2.5], [x + 2.5, y + 2.5]], c.muted, 1.25);
+          d.path([[x + 2.5, y - 2.5], [x - 2.5, y + 2.5]], c.muted, 1.25);
+        }
+      }
+    }
+    d.path(forecast.map(map), c.blue, 2.2, [5, 5]);
+    d.path(points(110, f => map(m.position(f * t))), c.teal, 3.6);
+    d.dot(...map(forecast[0]), 5, c.gold, c.surface);
+    const [x, y] = map(s);
+    const vx = Math.cos(s.angle), vy = -Math.sin(s.angle);
+    d.clip(29, 35, 642, 264, () => {
+      d.arrow([x, y], [x + vx * 45, y + vy * 45], c.blue, 2.7);
+      if (m.omega !== 0) {
+        const sign = Math.sign(m.omega);
+        d.arrow([x, y], [x + sign * vy * 38, y - sign * vx * 38], c.red, 2.7);
+      }
+      d.dot(x, y, 7.5, c.teal, c.surface);
+    });
+    const field = p.field === 0 ? "无磁场" : p.field > 0 ? "磁场出纸面" : "磁场入纸面";
+    d.label(field, 42, 320, "left", c.muted, 15);
+    d.label("速度", 480, 320, "left", c.blue, 15);
+    d.label("磁场力", 565, 320, "left", c.red, 15);
+  },
+
+  generator(d, m, p, s, t) {
+    const {c} = d;
+    const cx = 164, cy = 166;
+    d.rect(43, 96, 45, 139, "#ae5360", null, 7);
+    d.rect(241, 96, 45, 139, "#38668f", null, 7);
+    d.label("N", 65, cy, "center", "#fff", 21);
+    d.label("S", 264, cy, "center", "#fff", 21);
+    d.ctx.save();
+    d.ctx.globalAlpha = .6;
+    for (const y of [112, 138, 166, 194, 220]) d.arrow([92, y], [236, y], c.blue, 1.7);
+    d.ctx.restore();
+    d.path([[cx, 51], [cx, 270]], c.muted, 2.1, [4, 5]);
+    const extent = 60 * Math.sin(s.angle), tilt = 18 * Math.cos(s.angle);
+    const cornerPath = (scale = 1) => {
+      const w = extent * scale, k = tilt * scale, h = 48 * scale;
+      return [[cx - w, cy - h - k], [cx + w, cy - h + k],
+        [cx + w, cy + h + k], [cx - w, cy + h - k], [cx - w, cy - h - k]];
+    };
+    d.fillPath(cornerPath(), c.warm);
+    d.path(cornerPath(), c.gold, 4.1);
+    d.path(cornerPath(.88), c.gold, 2);
+    d.path(cornerPath(.76), c.gold, 1.7);
+    d.ellipse(cx, 59, 28, 9, c.teal);
+    d.dot(cx + 28 * Math.cos(s.angle), 59 + 9 * Math.sin(s.angle), 5.1, c.teal, c.surface);
+    d.label("旋转线圈", cx, 310, "center", c.muted);
+    const bound = m.peak * 1.13;
+    const map = chart(d, {x: 368, y: 66, width: 286, height: 213, xMax: m.duration, yMin: -bound, yMax: bound,
+      xLabel: "时间 / s", yLabel: "感应电动势 / V"});
+    d.path([map(0, 0), map(m.duration, 0)], c.muted, 1.3);
+    d.path(points(160, f => map(f * m.duration, m.position(f * m.duration).emf)), c.teal, 3.2);
+    d.path([map(t, 0), map(t, s.emf)], c.gold, 1.7, [4, 4]);
+    d.dot(...map(t, s.emf), 7, c.gold, c.surface);
+  },
+
   heating(d, m, p, s, t) {
     const {c} = d;
     const topWater = 243 - 130 * (p.mass - s.vapor) / 1.2;
@@ -465,6 +735,58 @@ const scenes = {
       xLabel: "体积 / L", yLabel: "压强 / kPa"});
     d.path(points(90, f => {const v = .5 + f * 1.5; return map(v, m.reference / v);}), c.teal, 3.4);
     d.dot(...map(p.volume, m.pressure), 7, c.gold, c.surface);
+  },
+
+  balloon(d, m, p, s, t) {
+    const {c} = d;
+    const ground = 282, center = 169;
+    const palette = d.ctx.createLinearGradient(0, 36, 0, ground);
+    palette.addColorStop(0, c.water);
+    palette.addColorStop(1, c.paper);
+    d.rect(35, 29, 283, ground - 29, palette, c.grid, 10);
+    d.ctx.save();
+    d.ctx.globalAlpha = .7;
+    for (const [x, y] of [[97, 69], [253, 104], [91, 172]]) {
+      d.dot(x, y, 12, c.surface);
+      d.dot(x + 13, y - 7, 16, c.surface);
+      d.dot(x + 28, y, 12, c.surface);
+      d.rect(x, y - 1, 28, 12, c.surface);
+    }
+    d.ctx.restore();
+    const basketY = ground - 10 - s.height * 151 / m.maxHeight;
+    const balloonY = basketY - 66;
+    const size = Math.cbrt(p.volume / 1400);
+    const rx = 40 * size, ry = 37 * size;
+    d.path([[center - rx * .30, balloonY + ry * .91], [center - 11, basketY - 8],
+      [center + 11, basketY - 8], [center + rx * .30, balloonY + ry * .91]], c.ink, 1.8);
+    d.ctx.save();
+    d.ctx.beginPath();
+    d.ctx.ellipse(center, balloonY, rx, ry, 0, 0, 2 * Math.PI);
+    d.ctx.clip();
+    const envelope = d.ctx.createLinearGradient(center - rx, 0, center + rx, 0);
+    envelope.addColorStop(0, "#c55349");
+    envelope.addColorStop(.47, "#fd9c60");
+    envelope.addColorStop(.55, "#ffbc73");
+    envelope.addColorStop(1, "#b44245");
+    d.ctx.fillStyle = envelope;
+    d.ctx.fillRect(center - rx, balloonY - ry, 2 * rx, 2 * ry);
+    for (const side of [-1, 1]) {
+      d.path(points(42, f => [center + side * rx * .46 * Math.sin(Math.PI * f),
+        balloonY - ry + (2 * ry) * f]), "#ffe6be", 1.9);
+    }
+    d.ctx.restore();
+    d.ellipse(center, balloonY, rx, ry, c.red);
+    d.rect(center - 14, basketY - 8, 28, 17, c.gold, c.surface, 4);
+    if (Math.abs(s.speed) > .03) d.arrow([center + 69, balloonY + 15],
+      [center + 69, balloonY + 15 - clamp(s.speed * 19, -48, 48)], c.teal, 3);
+    d.path([[35, ground], [318, ground]], c.teal, 3);
+    d.label(s.grounded ? "气球已落地" : s.speed > .03 ? "气球上升" : s.speed < -.03 ? "气球下降" : "气球刚释放",
+      center, 310, "center", c.muted, 16);
+    const map = chart(d, {x: 382, y: 61, width: 271, height: 218, xMax: m.duration, yMax: m.maxHeight,
+      xLabel: "时间 / s", yLabel: "离地高度 / m"});
+    d.path(points(95, f => map(f * m.duration, m.position(f * m.duration).height)), c.blue, 2, [5, 5]);
+    d.path(points(75, f => map(f * t, m.position(f * t).height)), c.teal, 3.4);
+    d.dot(...map(t, s.height), 7, c.red, c.surface);
   },
 
   "heat-exchange"(d, m, p, s, t) {

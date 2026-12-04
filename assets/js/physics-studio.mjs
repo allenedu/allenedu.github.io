@@ -1,6 +1,6 @@
 import {setMath} from "./math-renderer.mjs?v=school3";
-import {formatNumber, parametersFor, physicsModel} from "./physics-studio-models.mjs?v=1";
-import {paintPhysicsScene, sceneWidth, sceneHeight} from "./physics-studio-scenes.mjs?v=1";
+import {formatNumber, parametersFor, physicsModel} from "./physics-studio-models.mjs?v=2";
+import {paintPhysicsScene, sceneWidth, sceneHeight} from "./physics-studio-scenes.mjs?v=2";
 
 const page = document.querySelector("[data-physics-studio]");
 if (page) startStudio(page);
@@ -58,7 +58,10 @@ function startStudio(root) {
   function renderFrame() {
     paint();
     const phase = time / model.duration;
-    const label = model.illustration ? Math.round(100 * phase) + "%" : formatNumber(time, model.duration < 1 ? 3 : 2) + " s";
+    const timeScale = model.timeScale ?? 1;
+    const digits = model.duration * timeScale < 1 ? 3 : 2;
+    const label = model.illustration ? Math.round(100 * phase) + "%"
+      : formatNumber(time * timeScale, digits) + " " + (model.timeUnit ?? "s");
     timeline.value = Math.round(phase * 1000);
     timeline.setAttribute("aria-valuetext", label);
     elapsed.textContent = label;
@@ -206,7 +209,7 @@ function startStudio(root) {
     setParameters(raw ?? cache.get(id), false);
     for (const card of catalog) card.setAttribute("aria-pressed", String(card.dataset.plCard === id));
     for (const shortcut of shortcuts) {
-      const selected = byId.get(shortcut.dataset.plStart).category === active.category;
+      const selected = shortcut.dataset.plStart === id;
       shortcut.setAttribute("aria-pressed", String(selected));
     }
     if (write && location.hash !== experimentHash()) history.pushState(null, "", experimentHash());

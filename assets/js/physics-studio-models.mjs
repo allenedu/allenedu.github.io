@@ -103,6 +103,56 @@ const models = {
     };
   },
 
+  collision(p) {
+    const separation = 4.4, carLength = 0.78;
+    const approach = p.speed - p.rightSpeed;
+    const impact = (separation - carLength) / approach;
+    const duration = impact + 1.45;
+    const mass = p.leftMass + p.rightMass;
+    const momentum = p.leftMass * p.speed + p.rightMass * p.rightSpeed;
+    const nextLeft = (momentum - p.rightMass * p.bounce * approach) / mass;
+    const nextRight = (momentum + p.leftMass * p.bounce * approach) / mass;
+    const energy = (a, b) => (p.leftMass * a * a + p.rightMass * b * b) / 2;
+    const initialEnergy = energy(p.speed, p.rightSpeed);
+    return {
+      duration, screenTime: 7.5, impact, carLength, initialEnergy,
+      position(t) {
+        const before = Math.min(impact, t), after = Math.max(0, t - impact);
+        const v1 = t < impact ? p.speed : nextLeft;
+        const v2 = t < impact ? p.rightSpeed : nextRight;
+        return {
+          x1: p.speed * before + nextLeft * after,
+          x2: separation + p.rightSpeed * before + nextRight * after,
+          v1, v2, momentum: p.leftMass * v1 + p.rightMass * v2, energy: energy(v1, v2)
+        };
+      },
+      readings(s) {
+        return [metric("左车速度", s.v1, "m/s"), metric("右车速度", s.v2, "m/s"),
+          metric("系统动量", s.momentum, "kg·m/s"), metric("系统动能", s.energy, "J")];
+      }
+    };
+  },
+
+  spring(p) {
+    const omega = Math.sqrt(p.stiffness / p.mass);
+    const period = tau / omega;
+    const duration = 3 * period;
+    const energy = p.stiffness * p.amplitude ** 2 / 2;
+    return {
+      duration, screenTime: 1.65 * duration, loop: true, period, energy,
+      position(t) {
+        const x = p.amplitude * Math.cos(omega * t);
+        const v = -p.amplitude * omega * Math.sin(omega * t);
+        const elastic = p.stiffness * x * x / 2;
+        return {x, v, elastic, kinetic: p.mass * v * v / 2};
+      },
+      readings(s) {
+        return [metric("周期", period, "s"), metric("当前动能", s.kinetic, "J"),
+          metric("弹性势能", s.elastic, "J"), metric("总机械能", energy, "J")];
+      }
+    };
+  },
+
   "traveling-wave"(p) {
     const period = 1 / p.frequency;
     const wavelength = p.speed / p.frequency;
@@ -145,6 +195,62 @@ const models = {
     };
   },
 
+  interference(p) {
+    const width = 8.8, height = 4.1;
+    const phase = radians(p.phase);
+    const k = tau / p.wavelength;
+    const frequency = 2 / p.wavelength;
+    const omega = tau * frequency;
+    function coefficients(x, y) {
+      const r1 = Math.hypot(x + p.spacing / 2, y);
+      const r2 = Math.hypot(x - p.spacing / 2, y);
+      const a1 = 0.75 / Math.sqrt(1 + r1);
+      const a2 = 0.75 / Math.sqrt(1 + r2);
+      const phi1 = -k * r1, phi2 = phase - k * r2;
+      return [a1 * Math.cos(phi1) + a2 * Math.cos(phi2), a1 * Math.sin(phi1) + a2 * Math.sin(phi2)];
+    }
+    const columns = 102, rows = 47;
+    const field = new Float32Array(columns * rows * 2);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < columns; x++) {
+        const a = width * ((x + .5) / columns - .5);
+        const b = height * ((y + .5) / rows - .5);
+        field.set(coefficients(a, b), 2 * (y * columns + x));
+      }
+    }
+    const probeY = 1.25;
+    const [real, imag] = coefficients(0, probeY);
+    const probeAmplitude = Math.hypot(real, imag);
+    const duration = 3 / frequency;
+    return {
+      duration, screenTime: duration * 3, loop: true, width, height, columns, rows, field, probeY,
+      position(t) {
+        const cosine = Math.cos(omega * t), sine = Math.sin(omega * t);
+        return {cosine, sine, displacement: real * cosine - imag * sine};
+      },
+      readings(s) {
+        return [metric("观测点瞬时位移", s.displacement, "cm", 3), metric("观测点振幅", probeAmplitude, "cm", 3),
+          metric("水波频率", frequency, "Hz")];
+      }
+    };
+  },
+
+  echo(p) {
+    const wallTime = p.distance / p.speed;
+    const returnTime = 2 * wallTime;
+    return {
+      duration: returnTime * 1.15, screenTime: 6.5, wallTime, returnTime,
+      position(t) {
+        return {radius: p.speed * t, reflected: t >= wallTime, returned: t >= returnTime};
+      },
+      readings(s) {
+        const state = s.returned ? "接收到回声" : s.reflected ? "声波往回传播" : "声波向墙传播";
+        return [metric("当前阶段", state), metric("往返时间", returnTime, "s", 3),
+          metric("测得距离", s.returned ? p.speed * returnTime / 2 : "等待回声", s.returned ? "m" : "")];
+      }
+    };
+  },
+
   mirror(p) {
     return {
       duration: 1, screenTime: 3.5, loop: true, illustration: true, incident: radians(p.angle),
@@ -183,6 +289,30 @@ const models = {
       readings() {
         return [metric("成像状态", kind), metric("带符号的像距", atFocus ? "无有限像距" : image, atFocus ? "" : "cm"),
           metric("放大倍数（大小比）", atFocus ? "—" : Math.abs(magnification))];
+      }
+    };
+  },
+
+  prism(p) {
+    const apex = radians(44);
+    const incident = radians(p.angle);
+    const wavelengths = [
+      [0.68, "#ff6b70"], [0.62, "#ff9c54"], [0.58, "#ffe078"], [0.53, "#8cea9c"],
+      [0.49, "#75e0ee"], [0.45, "#83aaff"], [0.405, "#c091ff"]
+    ];
+    const rays = wavelengths.map(([wavelength, color]) => {
+      const index = 1.489 + 0.0065 * p.dispersion / wavelength ** 2;
+      const first = Math.asin(Math.sin(incident) / index);
+      const exit = Math.asin(index * Math.sin(apex - first));
+      return {color, internal: apex / 2 - first, outgoing: exit - apex / 2, deviation: incident + exit - apex};
+    });
+    return {
+      duration: 1, screenTime: 4.8, loop: true, illustration: true, apex, incoming: apex / 2 - incident, rays,
+      position: t => ({phase: t}),
+      readings() {
+        const red = rays[0].deviation * 180 / Math.PI, violet = rays.at(-1).deviation * 180 / Math.PI;
+        return [metric("红光总偏折", red, "°", 1), metric("紫光总偏折", violet, "°", 1),
+          metric("红紫光张角", violet - red, "°", 1)];
       }
     };
   },
@@ -238,6 +368,46 @@ const models = {
     };
   },
 
+  "charged-particle"(p) {
+    const specificCharge = 1.7588e11;
+    const speed = 1000 * p.speed;
+    const omega = (p.sign === "positive" ? -1 : 1) * specificCharge * p.field / 1000;
+    const radius = omega === 0 ? null : speed / Math.abs(omega);
+    const duration = omega === 0 ? 6e-8 : Math.min(tau / Math.abs(omega), 6e-8);
+    return {
+      duration, screenTime: 6.5, timeScale: 1e9, timeUnit: "ns", radius, omega,
+      position(t) {
+        const angle = omega * t;
+        if (omega === 0) return {x: speed * t, y: 0, angle};
+        return {x: speed * Math.sin(angle) / omega, y: speed * (1 - Math.cos(angle)) / omega, angle};
+      },
+      readings() {
+        const path = p.field === 0 ? "直线" : omega > 0 ? "逆时针偏转" : "顺时针偏转";
+        return [metric("轨迹", path), metric("曲率半径", radius === null ? "—" : radius * 100, radius === null ? "" : "cm"),
+          metric("粒子速率", p.speed, "km/s")];
+      }
+    };
+  },
+
+  generator(p) {
+    const fluxPeak = 0.04 * p.field;
+    const omega = tau * p.frequency;
+    const peak = p.turns * fluxPeak * omega;
+    const period = 1 / p.frequency;
+    const duration = 2 * period;
+    return {
+      duration, screenTime: duration * 2.1, loop: true, peak, period,
+      position(t) {
+        const angle = omega * t;
+        return {angle, flux: fluxPeak * Math.cos(angle), emf: peak * Math.sin(angle)};
+      },
+      readings(s) {
+        return [metric("单匝磁通", 1000 * s.flux, "mWb"), metric("瞬时电动势", s.emf, "V"),
+          metric("电动势峰值", peak, "V"), metric("周期", period, "s")];
+      }
+    };
+  },
+
   heating(p) {
     const boilingTime = p.mass * waterHeatCapacity * (100 - p.temperature) / p.power;
     const duration = boilingTime + 0.09 * p.mass * vaporizationHeat / p.power;
@@ -264,6 +434,30 @@ const models = {
       readings() {
         return [metric("当前体积", p.volume, "L"), metric("当前压强", pressure, "kPa", 1),
           metric("压强相对参考状态", pressure / reference, "倍")];
+      }
+    };
+  },
+
+  balloon(p) {
+    const ambient = 1.2, outerTemperature = 293.15, startHeight = 8;
+    const density = ambient * outerTemperature / (p.temperature + 273.15);
+    const lift = ((ambient - density) * p.volume - p.load) * gravity;
+    const acceleration = lift / (p.load + density * p.volume);
+    const duration = 13;
+    const damping = 0.56;
+    const possible = ambient * p.volume > p.load;
+    const threshold = possible ? outerTemperature / (1 - p.load / (ambient * p.volume)) - 273.15 : null;
+    function position(t) {
+      const fraction = -Math.expm1(-damping * t);
+      const speed = acceleration * fraction / damping;
+      const height = startHeight + (acceleration / damping) * (t - fraction / damping);
+      return {height: Math.max(0, height), speed: height > 0 ? speed : 0, grounded: height <= 0};
+    }
+    return {
+      duration, screenTime: 8, startHeight, maxHeight: Math.max(24, position(duration).height * 1.09), lift, position,
+      readings(s) {
+        return [metric("气囊内空气密度", density, "kg/m³", 3), metric("释放时竖直合力", lift / 1000, "kN", 3),
+          metric("离地高度", s.height, "m"), metric("开始上升的温度门槛", threshold ?? "超过可承载质量", threshold === null ? "" : "°C", 1)];
       }
     };
   },
