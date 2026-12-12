@@ -79,7 +79,7 @@ redirect_from:
       </div>
       <div>
         <dt>研究经历</dt>
-        <dd>以第一作者发表 4 篇数学类 SCI 论文（均为 JCR&nbsp;Q1）。</dd>
+        <dd>以第一作者发表 5 篇数学类 SCI 论文（均为 JCR&nbsp;Q1）。</dd>
       </div>
     </dl>
     <details class="allen-instructor-details">
