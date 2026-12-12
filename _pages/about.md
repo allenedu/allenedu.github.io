@@ -4,6 +4,7 @@ permalink: /
 title: "把数学讲明白，让学习更有趣"
 description: "Allen智学。查找 AP、A-Level、IB 官方试题，计时练习与复做错题，探索数学和物理交互实验。"
 author_profile: false
+home_opening: true
 redirect_from:
   - /about/
   - /about.html

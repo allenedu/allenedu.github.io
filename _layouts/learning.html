@@ -13,6 +13,7 @@
     <meta property="og:image" content="{{ '/images/discussys.png' | absolute_url }}">
     <meta name="theme-color" content="#127568">
     <link rel="icon" type="image/svg+xml" href="{{ '/images/allen-mark.svg' | relative_url }}">
+    {% if page.home_opening %}{% include allen-opening.html %}{% endif %}
     {% include allen-assets.html %}
     {% if page.study_tools %}
     <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=1' | relative_url }}">
