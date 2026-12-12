@@ -11,6 +11,7 @@ parent_title: 课程大纲
 parent_url: /teaching/
 nav_parent: /teaching/
 course: true
+practice_url: "/publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86"
 learning_tools: true
 units:
 - id: unit-1

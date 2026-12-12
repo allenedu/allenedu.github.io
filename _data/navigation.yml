@@ -8,8 +8,8 @@ main:
   - title: "数学词汇"
     en: "Mathematics vocabulary"
     url: /talks/
-  - title: "学习干货"
-    en: "Study tips"
+  - title: "学习工具"
+    en: "Study tools"
     url: /portfolio/
   - title: "数学实验室"
     en: "Interactive mathematics"

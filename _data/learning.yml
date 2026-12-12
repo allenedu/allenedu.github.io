@@ -8,8 +8,8 @@ resources:
     color: mint
   - title: "历年真题"
     en: "PAST PAPERS"
-    description: "连接官方试题与评分标准，让练习更有方向。"
-    action: "寻找真题资源"
+    description: "按课程、考试体系或试卷代码找到官方试题、样卷与评分标准。"
+    action: "查找官方试题"
     url: /publications/
     icon: paper
     color: blue
@@ -20,10 +20,10 @@ resources:
     url: /talks/
     icon: letters
     color: lilac
-  - title: "学习干货"
-    en: "STUDY NOTES"
-    description: "把解题思路、复习方法和考场习惯慢慢练扎实。"
-    action: "发现实用方法"
+  - title: "学习工具"
+    en: "STUDY TOOLS"
+    description: "计时做一套题，记下错因，按复习日期独立重做。"
+    action: "打开计时器与错题本"
     url: /portfolio/
     icon: spark
     color: peach

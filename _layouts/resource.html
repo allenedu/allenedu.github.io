@@ -28,7 +28,14 @@ layout: learning
       <p class="allen-empty-state" data-glossary-empty hidden>本主题中没有匹配的词条。可以清空关键词，或切换其他主题。</p>
       {% endif %}
       {% if page.course %}<div class="allen-prose allen-course-body" id="course-introduction">{{ content }}</div>{% endif %}
-      <footer class="allen-reader-end"><p>从理解出发，继续下一步。</p><div class="allen-button-row"><a class="allen-button allen-button-small" href="{{ page.parent_url | relative_url }}">返回{{ page.parent_title }}</a><a class="allen-text-link" href="{{ page.related_url | relative_url }}">{{ page.related_title | escape }}</a></div><a class="allen-back-top" href="#main">回到本页顶部</a></footer>
+      <footer class="allen-reader-end">
+        <div class="allen-button-row">
+          {% if page.practice_url %}<a class="allen-button allen-button-small" href="{{ page.practice_url | relative_url | escape }}">练本课程官方试题</a>{% endif %}
+          <a class="{% if page.practice_url %}allen-text-link{% else %}allen-button allen-button-small{% endif %}" href="{{ page.parent_url | relative_url }}">返回{{ page.parent_title }}</a>
+          <a class="allen-text-link" href="{{ page.related_url | relative_url }}">{{ page.related_title | escape }}</a>
+        </div>
+        <a class="allen-back-top" href="#main">回到本页顶部</a>
+      </footer>
     </article>
   </div>
 </main>

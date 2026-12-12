@@ -14,6 +14,10 @@
     <meta name="theme-color" content="#127568">
     <link rel="icon" type="image/svg+xml" href="{{ '/images/allen-mark.svg' | relative_url }}">
     {% include allen-assets.html %}
+    {% if page.study_tools %}
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=1' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
     {% if page.math_studio %}
     <link rel="stylesheet" href="{{ '/assets/css/math-studio.css?v=play4' | relative_url }}">
     <script type="module" src="{{ '/assets/js/math-studio.mjs?v=play4' | relative_url }}"></script>

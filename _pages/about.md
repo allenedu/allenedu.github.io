@@ -2,7 +2,7 @@
 layout: learning
 permalink: /
 title: "把数学讲明白，让学习更有趣"
-description: "Allen智学，开放的国际数学学习空间。探索 AP、IB、A-Level 等课程资源、数学词汇、官方真题与交互式数学工具。"
+description: "Allen智学。查找 AP、A-Level、IB 官方试题，计时练习与复做错题，探索数学和物理交互实验。"
 author_profile: false
 redirect_from:
   - /about/
@@ -15,8 +15,8 @@ redirect_from:
         <span class="allen-pill"><span aria-hidden="true">✦</span> 为每一份好奇心，打开数学的门</span>
         <h1>把数学讲明白，<br><em>让学习更有趣。</em></h1>
         <p class="allen-hero-english">Making Math Simple.<br>Making Learning Fun.</p>
-        <p class="allen-hero-description">在这里，复杂的概念有清晰的解释，努力的每一步都有方向。一起理解数学，也发现思考的乐趣。</p>
-        <div class="allen-button-row"><a class="allen-button" href="#resources">探索学习资源</a><a class="allen-button allen-button-outline" href="{{ '/cv-json/' | relative_url }}">认识 Allen</a></div>
+        <p class="allen-hero-description">查找 AP、A-Level 与 IB 官方试题，计时练习，把错题留到下一次复做。也可以调动参数，观察数学和物理现象怎样变化。</p>
+        <div class="allen-button-row"><a class="allen-button" href="{{ '/publications/' | relative_url }}">找官方真题</a><a class="allen-button allen-button-outline" href="{{ '/portfolio/' | relative_url }}">计时与错题</a></div>
         <div class="allen-hero-footnote"><span class="allen-check" aria-hidden="true">✓</span> 公益分享 <span aria-hidden="true">·</span> 免费开放 <span aria-hidden="true">·</span> 一起进步</div>
       </div>
       <div class="allen-hero-visual">
@@ -29,7 +29,7 @@ redirect_from:
   </section>
 
   <section class="allen-section allen-container" id="resources" aria-labelledby="resources-title">
-    <div class="allen-section-heading"><div><p class="allen-eyebrow">YOUR LEARNING STARTS HERE</p><h2 id="resources-title">找到你的下一步</h2></div><p>少一点盲目摸索，多一点清晰方向。<br>从现在需要的那一份资源开始。</p></div>
+    <div class="allen-section-heading"><h2 id="resources-title">学习资源</h2></div>
     <div class="allen-resource-grid">
     {% for item in site.data.learning.resources %}
       <a class="allen-resource-card allen-{{ item.color }}" href="{{ item.url | relative_url }}"><span class="allen-card-icon">{% include allen-icon.html name=item.icon %}</span><span class="allen-card-eyebrow">{{ item.en }}</span><h3>{{ item.title }}</h3><p>{{ item.description }}</p><span class="allen-card-action">{{ item.action }}<span class="allen-action-line" aria-hidden="true"></span></span></a>

@@ -1,20 +1,87 @@
 ---
 layout: learning
-title: 学习干货
+title: 学习工具
+description: 做题计时、记录错因并按日期重新复做，支持在浏览器保存和导出错题备份。
 permalink: /portfolio/
 author_profile: false
+study_tools: true
 redirect_from:
 - /study-tips/
 ---
-<main class="allen-container allen-inner-main" id="main">
-  <div class="allen-page-heading"><p class="allen-eyebrow">SMALL HABITS, BETTER LEARNING</p><h1>好方法，让努力有回响。</h1><p>把学习拆成能执行的小动作，从理解、练习到复盘，形成自己的节奏。</p></div>
-  <div class="allen-tips-grid">
-    <article class="allen-tip"><span class="allen-tip-label">理解</span><h2>先用自己的话说清概念</h2><p>合上笔记，尝试解释一个定义、公式为什么成立，以及它能解决什么问题。说不清楚的地方，就是值得回头看的地方。</p></article>
-    <article class="allen-tip"><span class="allen-tip-label">联系</span><h2>把知识点连成一张图</h2><p>每学完一章，画出概念之间的关系。例如用「函数—极限—导数—积分」串起微积分，而不只是分别背公式。</p></article>
-    <article class="allen-tip"><span class="allen-tip-label">练习</span><h2>独立完成，再看解答</h2><p>先写出已知条件、目标和可以使用的方法。即使没有做完，也保留自己的尝试，再与标准解答比较关键步骤。</p></article>
-    <article class="allen-tip"><span class="allen-tip-label">复盘</span><h2>错题本记录原因与提醒</h2><p>不必整段抄写答案。记录「错在哪里」「下次如何识别」「关键步骤是什么」，几天后不看提示再做一次。</p></article>
-    <article class="allen-tip"><span class="allen-tip-label">表达</span><h2>让阅卷人看见你的思路</h2><p>写清公式、代入、关键推导与结论；根据题目要求保留有效数字，补上单位，并注意计算器与非计算器部分的作答规则。</p></article>
-    <article class="allen-tip"><span class="allen-tip-label">节奏</span><h2>给复习留出回访的时间</h2><p>把复习分散到多个学习时段，交替练习不同类型的题目。定期回看已经学过的内容，检查自己能否独立调用知识。</p></article>
+<main class="allen-container allen-inner-main study-page" id="main">
+  <header class="study-heading">
+    <div class="allen-page-heading">
+      <h1>计时练习与错题复习</h1>
+      <p>选一套题，独立计时做。对完评分标准，记录错因，再按日期复做。</p>
+    </div>
+    <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+  </header>
+  <noscript><p class="study-empty">开启 JavaScript 即可使用计时器和错题本。下方的学习方法仍可阅读。</p></noscript>
+  <div class="study-workspace" data-study-workspace hidden>
+    <section class="study-surface study-timer" id="practice-timer" data-study-timer aria-labelledby="timer-title">
+      <div class="study-panel-heading">
+        <h2 id="timer-title">做题计时</h2>
+        <span class="study-timer-phase" data-timer-phase>准备开始</span>
+      </div>
+      <div class="study-clock" role="timer" aria-live="off" data-clock>25:00</div>
+      <progress class="study-progress" data-timer-progress value="0" max="100" aria-label="练习进度"></progress>
+      <div class="study-segments" role="group" aria-label="常用练习时长">
+        <button type="button" data-timer-preset="25" aria-pressed="true">25 分钟</button>
+        <button type="button" data-timer-preset="45" aria-pressed="false">45 分钟</button>
+        <button type="button" data-timer-preset="90" aria-pressed="false">90 分钟</button>
+      </div>
+      <label class="study-field study-minutes"><span>自定义时长（分钟）</span><input type="number" data-timer-minutes min="1" max="240" step="1" value="25" inputmode="numeric"></label>
+      <div class="study-actions">
+        <button class="allen-button allen-button-small" type="button" data-timer-action>开始计时</button>
+        <button class="study-minor" type="button" data-timer-reset>重置</button>
+      </div>
+      <p class="study-help" role="status" data-timer-status></p>
+    </section>
+
+    <section class="study-surface study-review" id="mistake-review" data-study-review aria-labelledby="review-title">
+      <div class="study-panel-heading">
+        <h2 id="review-title">我的错题本</h2>
+        <span class="study-due" data-due-count>待复习 0 题</span>
+      </div>
+      <p class="study-help">记下最容易忘的那一步，明天先独立重做。</p>
+      <details class="study-editor" data-review-editor>
+        <summary data-editor-label>记一道错题</summary>
+        <form class="study-form" data-review-form>
+          <label class="study-field study-wide"><span>题号或知识点</span><input name="title" required maxlength="100" placeholder="例如 Edexcel P4 2024 年 10 月 第 6 题"></label>
+          <label class="study-field"><span>科目</span><select name="subject"><option value="math">数学</option><option value="physics">物理</option><option value="stats">统计学</option><option value="other">其他</option></select></label>
+          <label class="study-field"><span>错因分类</span><select name="reason"><option value="concept">概念与公式</option><option value="reading">审题与条件</option><option value="calculation">计算失误</option><option value="steps">步骤与表达</option><option value="time">时间分配</option><option value="other">其他</option></select></label>
+          <label class="study-field study-wide"><span>错在哪一步？下次怎么做？</span><textarea name="note" rows="3" maxlength="1500" placeholder="例如 忘记写收敛条件。下次先检查公比的绝对值是否小于 1。"></textarea></label>
+          <div class="study-actions study-wide"><button class="allen-button allen-button-small" type="submit">保存错题</button><button class="study-minor" type="button" data-editor-cancel>取消</button></div>
+        </form>
+      </details>
+      <p class="study-announcement" role="status" data-review-status></p>
+      <div class="study-list-tools">
+        <div class="study-segments" role="group" aria-label="复习筛选">
+          <button type="button" data-review-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-review-filter="due" aria-pressed="false">待复习</button>
+          <button type="button" data-review-filter="mastered" aria-pressed="false">已掌握</button>
+        </div>
+        <label class="study-field study-list-search"><span>搜索错题</span><input type="search" data-review-search placeholder="题号、知识点或错因"></label>
+      </div>
+      <div tabindex="-1" class="study-records" data-review-list aria-label="错题记录"></div>
+      <p class="study-empty" data-review-empty>错题本还是空的。记一道你下次想独立做对的题。</p>
+      <details class="study-backup">
+        <summary>复习规则与备份</summary>
+        <p class="study-help">保存后安排次日重做。独立做对后，按 3、7、14 天的间隔复习。连续四次独立做对后标为已掌握。仍需再练的题从次日重新开始。</p>
+        <p class="study-help">错题保存在当前浏览器。换设备前可以导出，导入时合并记录。</p>
+        <div class="study-actions"><button type="button" class="study-minor" data-review-export>导出错题备份</button><button type="button" class="study-minor" data-review-import>导入备份</button><input type="file" accept=".json,application/json" data-review-file hidden></div>
+      </details>
+    </section>
   </div>
-  <div class="allen-button-row allen-page-actions"><a class="allen-button" href="{{ '/teaching/' | relative_url }}">从课程框架开始</a><a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">进入真题练习</a></div>
+  <details class="study-methods" id="study-methods">
+    <summary>查看学习方法</summary>
+    <div class="allen-tips-grid">
+      <article class="allen-tip"><span class="allen-tip-label">理解</span><h2>先用自己的话说清概念</h2><p>合上笔记，尝试解释一个定义、公式为什么成立，以及它能解决什么问题。说不清楚的地方，就是值得回头看的地方。</p></article>
+      <article class="allen-tip"><span class="allen-tip-label">联系</span><h2>把知识点连成一张图</h2><p>每学完一章，画出概念之间的关系。例如用「函数—极限—导数—积分」串起微积分，而不只是分别背公式。</p></article>
+      <article class="allen-tip"><span class="allen-tip-label">练习</span><h2>独立完成，再看解答</h2><p>先写出已知条件、目标和可以使用的方法。即使没有做完，也保留自己的尝试，再与标准解答比较关键步骤。</p></article>
+      <article class="allen-tip"><span class="allen-tip-label">复盘</span><h2>错题本记录原因与提醒</h2><p>不必整段抄写答案。记录「错在哪里」「下次如何识别」「关键步骤是什么」，几天后不看提示再做一次。</p></article>
+      <article class="allen-tip"><span class="allen-tip-label">表达</span><h2>让阅卷人看见你的思路</h2><p>写清公式、代入、关键推导与结论；根据题目要求保留有效数字，补上单位，并注意计算器与非计算器部分的作答规则。</p></article>
+      <article class="allen-tip"><span class="allen-tip-label">节奏</span><h2>给复习留出回访的时间</h2><p>把复习分散到多个学习时段，交替练习不同类型的题目。定期回看已经学过的内容，检查自己能否独立调用知识。</p></article>
+    </div>
+  </details>
 </main>

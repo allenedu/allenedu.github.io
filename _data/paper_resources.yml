@@ -1,0 +1,104 @@
+- title: AP Precalculus
+  system: ap
+  subject: math
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-precalculus/exam/past-exam-questions
+  guide: 按年份取题，作答后打开同年的评分标准。
+  keywords: AP预微积分 预备微积分 预微积分 FRQ 函数 三角 参数
+- title: AP Calculus AB
+  system: ap
+  subject: math
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions
+  guide: 按年份查找题目、评分标准和作答样例。
+  keywords: AP微积分AB 微积分 Calculus FRQ 导数 积分
+- title: AP Calculus BC
+  system: ap
+  subject: math
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions
+  guide: 按年份查找题目、评分标准和作答样例。
+  keywords: AP微积分BC 微积分 Calculus FRQ 导数 积分 级数
+- title: AP Statistics
+  system: ap
+  subject: stats
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-statistics/exam/past-exam-questions
+  guide: 配合评分标准，检查条件说明、计算与结论各自的得分。
+  keywords: AP统计 AP统计学 统计 FRQ 假设检验 抽样
+- title: AP Physics 1
+  system: ap
+  subject: physics
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-physics-1/exam/past-exam-questions
+  guide: 找同一年份的 FRQ 与评分标准，核对推导和实验作答。
+  keywords: AP物理1 力学 Physics 1 代数
+- title: AP Physics 2
+  system: ap
+  subject: physics
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-physics-2/exam/past-exam-questions
+  guide: 按年份查找 FRQ、评分标准及答题示例。
+  keywords: AP物理2 电学 光学 热学 Physics 2 代数
+- title: "AP Physics C: Mechanics"
+  system: ap
+  subject: physics
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/exam/past-exam-questions
+  guide: 练习微积分力学题，逐步核对评分依据。
+  keywords: AP物理C 力学 机械 Physics C Mechanics
+- title: "AP Physics C: Electricity and Magnetism"
+  system: ap
+  subject: physics
+  provider: College Board
+  type: 自由作答题（FRQ）
+  url: https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism/exam/past-exam-questions
+  guide: 选择电磁学科目的 FRQ，与同年份评分标准对照。
+  keywords: AP物理C 电磁学 电学 E&M Physics C
+- title: Cambridge Mathematics 9709
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  type: 公开试卷与样卷
+  url: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+  guide: 核对考试系列、试卷组件及对应评分标准。
+  keywords: CIE 9709 剑桥 A-Level AS 数学 P1 P3 S1 M1
+- title: Cambridge Physics 9702
+  system: alevel
+  subject: physics
+  provider: Cambridge International
+  type: 公开试卷与样卷
+  url: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/past-papers/
+  guide: 按考试系列找同一组件的题卷与评分标准。
+  keywords: CIE 9702 9702/33 9702/34 剑桥 A-Level AS A2 物理 P1 P2 P3 P4 P5
+- title: Edexcel IAL Mathematics
+  system: alevel
+  subject: math
+  provider: Pearson Edexcel
+  type: 按单元查找考试资料
+  url: https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html
+  guide: 在 Course materials 里按单元和考试系列筛选。P4 可用 WMA14 核对试卷代码，较新材料可能需要登录。
+  keywords: 爱德思 Edexcel A-Level IAL P1 WMA11 P2 WMA12 P3 WMA13 P4 WMA14 WMA14/01 FP1 M1 S1
+- title: IB Mathematics AA
+  system: ib
+  subject: math
+  provider: International Baccalaureate
+  type: SL／HL 官方样卷 PDF
+  url: https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-specimen-papers-en.pdf
+  guide: 样卷与评分标准在同一个文件，按目录选择 SL 或 HL。
+  keywords: IBDP IB数学 AA 分析与方法 Analysis and Approaches SL HL 样卷
+- title: IB Mathematics AI
+  system: ib
+  subject: math
+  provider: International Baccalaureate
+  type: SL／HL 官方样卷 PDF
+  url: https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-specimen-papers-en.pdf
+  guide: 样卷与评分标准在同一个文件，按目录选择 SL 或 HL。
+  keywords: IBDP IB数学 AI 应用与解释 Applications and Interpretation SL HL 样卷
