@@ -14,7 +14,10 @@ redirect_from:
       <h1>计时练习与错题复习</h1>
       <p>选一套题，独立计时做。对完评分标准，记录错因，再按日期复做。</p>
     </div>
-    <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+    <div class="allen-button-row">
+      <a class="allen-button allen-button-outline" href="{{ '/practice/' | relative_url }}">做专题练习</a>
+      <a class="allen-text-link" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+    </div>
   </header>
   <noscript><p class="study-empty">开启 JavaScript 即可使用计时器和错题本。下方的学习方法仍可阅读。</p></noscript>
   <div class="study-workspace" data-study-workspace hidden>
@@ -38,7 +41,7 @@ redirect_from:
       <p class="study-help" role="status" data-timer-status></p>
     </section>
 
-    <section class="study-surface study-review" id="mistake-review" data-study-review aria-labelledby="review-title">
+    <section class="study-surface study-review" id="mistake-review" data-study-review data-practice-url="{{ '/practice/' | relative_url }}" aria-labelledby="review-title">
       <div class="study-panel-heading">
         <h2 id="review-title">我的错题本</h2>
         <span class="study-due" data-due-count>待复习 0 题</span>

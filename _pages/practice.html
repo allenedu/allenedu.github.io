@@ -1,0 +1,104 @@
+---
+layout: learning
+title: 专题练习
+description: 按课程练习数学、物理和统计学。每组五道原创题，含英文题面、中文题意、提示与逐题解析。
+permalink: /practice/
+author_profile: false
+practice: true
+---
+<main id="main" class="allen-container allen-inner-main practice-page" data-practice
+  data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}">
+  <section id="topics" data-practice-catalog>
+    <header class="practice-intro">
+      <div class="allen-page-heading">
+        <h1>专题练习</h1>
+        <p>每组五道原创题。先独立答题，需要时再看中文题意和提示，提交后核对步骤。</p>
+      </div>
+      <aside class="practice-overview" aria-label="我的学习进度" data-practice-overview hidden>
+        <div><span>已完成专题</span><strong data-topic-total>0 / {{ site.data.practice.size }}</strong></div>
+        <div><span>今日待复习</span><a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}" data-review-count>打开错题本</a></div>
+        <a class="practice-resume" data-practice-resume hidden></a>
+      </aside>
+    </header>
+    <noscript><p class="practice-empty">启用 JavaScript 即可作答、查看解析和保存练习进度。</p></noscript>
+    <div class="practice-catalog-head">
+      <h2>选一个专题</h2>
+      <div class="practice-filters" role="group" aria-label="筛选科目" data-practice-filters hidden>
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="math" aria-pressed="false">数学</button>
+        <button type="button" data-filter="physics" aria-pressed="false">物理</button>
+        <button type="button" data-filter="stats" aria-pressed="false">统计学</button>
+      </div>
+    </div>
+    <p class="practice-filter-count" role="status" data-filter-count></p>
+    <div class="practice-grid">
+      {% for topic in site.data.practice %}
+      <article class="practice-topic" data-topic="{{ topic.id | escape }}" data-subject="{{ topic.subject | escape }}">
+        <p class="practice-course">{{ topic.course | escape }}</p>
+        <h3>{{ topic.title | escape }}</h3>
+        <p class="practice-topic-description">{{ topic.description | escape }}</p>
+        <footer class="practice-topic-footer">
+          <span data-topic-progress>{{ topic.questions.size }} 题</span>
+          <a class="practice-topic-link" href="#{{ topic.id | escape }}" data-topic-link aria-label="开始练习 {{ topic.title | escape }}">开始练习</a>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section data-practice-session hidden>
+    <a class="allen-text-link practice-back" href="#topics">返回专题</a>
+    <div class="practice-session-heading">
+      <p class="practice-course" data-session-course></p>
+      <h1 tabindex="-1" data-session-title></h1>
+    </div>
+    <div class="practice-session-grid">
+      <div data-question-area></div>
+      <aside class="practice-guide" data-session-guide aria-label="本组进度"></aside>
+    </div>
+  </section>
+  <p class="practice-empty" data-practice-error hidden>练习暂时加载失败。请刷新页面重试。</p>
+  <p class="practice-local" data-storage-notice hidden>当前浏览器的存储不可用。可以继续作答，关闭页面前请记下练习结果。</p>
+
+  <template data-question-template>
+    <article class="practice-panel">
+      <p class="practice-question-skill" data-question-skill></p>
+      <div class="practice-prompt" lang="en" data-prompt></div>
+      <details class="practice-disclosure">
+        <summary>查看中文题意</summary>
+        <p data-translation></p>
+      </details>
+      <form data-answer-form>
+        <fieldset class="practice-options" data-choice-group>
+          <legend>选择一个答案</legend>
+          <div data-choice-list></div>
+        </fieldset>
+        <div class="practice-number" data-number-group hidden>
+          <label for="practice-answer">填写数值</label>
+          <div>
+            <input type="text" id="practice-answer" name="numeric" inputmode="decimal" autocomplete="off" maxlength="48" placeholder="整数、小数或分数">
+            <span data-unit></span>
+          </div>
+        </div>
+        <p class="practice-answer-error" role="alert" data-answer-error></p>
+        <details class="practice-disclosure practice-hint" data-hint-box>
+          <summary>看提示</summary>
+          <p data-hint></p>
+        </details>
+        <div class="allen-button-row practice-actions" data-answer-actions>
+          <button type="submit" class="allen-button">检查答案</button>
+          <button type="button" class="practice-button" data-skip>这题还不会</button>
+        </div>
+      </form>
+      <section class="practice-feedback" data-feedback hidden>
+        <h2 tabindex="-1" data-verdict></h2>
+        <p data-correct-answer></p>
+        <p data-solution></p>
+        <p class="practice-fix" data-fix></p>
+        <div class="allen-button-row practice-actions" data-feedback-actions></div>
+        <p class="practice-status" role="status" data-review-status></p>
+      </section>
+    </article>
+  </template>
+  <script type="application/json" data-practice-data>{{ site.data.practice | jsonify | replace: '<', '\u003c' }}</script>
+</main>

@@ -1,5 +1,8 @@
 const minutesToMs = 60000;
 const intervals = [1, 3, 7, 14];
+const practiceSlug = /^[a-z0-9-]{1,50}$/;
+const practiceId = /^practice-([a-z0-9-]{1,50})--([a-z0-9-]{1,50})$/;
+export const reviewStorageKey = "allen-mistakes-v1";
 export const subjects = {math: "数学", physics: "物理", stats: "统计学", other: "其他"};
 export const reasons = {concept: "概念与公式", reading: "审题与条件", calculation: "计算失误",
   steps: "步骤与表达", time: "时间分配", other: "其他"};
@@ -19,6 +22,12 @@ export function reviewResult(note, passed, now = new Date()) {
     updatedAt: Math.max(now.getTime(), note.updatedAt + 1)};
 }
 
+export function withReviewLock(action) {
+  return navigator.locks
+    ? navigator.locks.request(reviewStorageKey, action)
+    : Promise.resolve().then(action);
+}
+
 export function readReviews(items) {
   if (!Array.isArray(items)) throw new TypeError("Expected a list of review entries");
   return items.map(note => {
@@ -35,7 +44,16 @@ export function readReviews(items) {
       throw new TypeError("Invalid review entry");
     }
     const {id, title, subject, reason, note: text, streak, next, updatedAt} = note;
-    return {id, title, subject, reason, note: text, streak, next, updatedAt};
+    const record = {id, title, subject, reason, note: text, streak, next, updatedAt};
+    const {topic, question} = note.source ?? {};
+    if (typeof topic === "string" && practiceSlug.test(topic)
+      && typeof question === "string" && practiceSlug.test(question)) {
+      record.source = {topic, question};
+    } else {
+      const embedded = id.match(practiceId);
+      if (embedded) record.source = {topic: embedded[1], question: embedded[2]};
+    }
+    return record;
   });
 }
 

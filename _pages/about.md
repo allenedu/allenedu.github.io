@@ -16,8 +16,12 @@ redirect_from:
         <span class="allen-pill"><span aria-hidden="true">✦</span> 为每一份好奇心，打开数学的门</span>
         <h1>把数学讲明白，<br><em>让学习更有趣。</em></h1>
         <p class="allen-hero-english">Making Math Simple.<br>Making Learning Fun.</p>
-        <p class="allen-hero-description">查找 AP、A-Level 与 IB 官方试题，计时练习，把错题留到下一次复做。也可以调动参数，观察数学和物理现象怎样变化。</p>
-        <div class="allen-button-row"><a class="allen-button" href="{{ '/publications/' | relative_url }}">找官方真题</a><a class="allen-button allen-button-outline" href="{{ '/portfolio/' | relative_url }}">计时与错题</a></div>
+        <p class="allen-hero-description">按课程练习数学、物理和统计学，做一道看一道解析。再用官方真题检验，按复习日期重做错题。</p>
+        <div class="allen-button-row">
+          <a class="allen-button" href="{{ '/practice/' | relative_url }}">做专题练习</a>
+          <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+          <a class="allen-text-link" href="{{ '/portfolio/' | relative_url }}">计时与错题</a>
+        </div>
         <div class="allen-hero-footnote"><span class="allen-check" aria-hidden="true">✓</span> 公益分享 <span aria-hidden="true">·</span> 免费开放 <span aria-hidden="true">·</span> 一起进步</div>
       </div>
       <div class="allen-hero-visual">

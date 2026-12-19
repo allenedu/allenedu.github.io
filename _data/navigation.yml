@@ -2,6 +2,9 @@ main:
   - title: "课程大纲"
     en: "Course outlines"
     url: /teaching/
+  - title: "专题练习"
+    en: "Topic practice"
+    url: /practice/
   - title: "历年真题"
     en: "Past papers"
     url: /publications/

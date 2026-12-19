@@ -1,5 +1,5 @@
 import {clockText, dateKey, isDue, mergeReviews, newReview, readReviews, readTimer, reasons,
-  remainingTime, resetTimer, reviewResult, subjects, toggleTimer} from "./study-state.mjs";
+  remainingTime, resetTimer, reviewResult, reviewStorageKey, subjects, toggleTimer, withReviewLock} from "./study-state.mjs?v=2";
 
 const normalize = value => value.normalize("NFKC").toLocaleLowerCase().trim();
 const compact = value => value.replace(/[\s\p{P}\p{S}]/gu, "");
@@ -180,7 +180,7 @@ function startTimer(root) {
 }
 
 function startReviews(root) {
-  const key = "allen-mistakes-v1";
+  const key = reviewStorageKey;
   const $ = selector => root.querySelector(selector);
   const list = $("[data-review-list]");
   const editor = $("[data-review-editor]");
@@ -258,9 +258,7 @@ function startReviews(root) {
       render();
       status.textContent = change.message + (saved ? "" : " 记录只保留在当前页面，请导出备份。");
     };
-    if (navigator.locks) {
-      navigator.locks.request(key, apply).catch(() => {status.textContent = "操作未完成，请再试一次。";});
-    } else apply();
+    withReviewLock(apply).catch(() => {status.textContent = "操作未完成，请再试一次。";});
   }
 
   function grade(entry, passed) {
@@ -291,6 +289,11 @@ function startReviews(root) {
     detail.append(create("summary", "", "看错因与提示"),
       create("p", "study-note", entry.note || "还没有记录提示。"));
     const actions = create("div", "study-actions");
+    if (entry.source && root.dataset.practiceUrl) {
+      const replay = create("a", "study-minor study-success", "复做原题");
+      replay.href = root.dataset.practiceUrl + "#review/" + entry.source.topic + "/" + entry.source.question;
+      actions.append(replay);
+    }
     if (entry.next === null) actions.append(textButton("重新加入复习", () => grade(entry, false)));
     else actions.append(textButton("独立做对", () => grade(entry, true), "study-minor study-success"),
       textButton("仍需再练", () => grade(entry, false)));

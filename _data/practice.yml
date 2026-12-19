@@ -1,0 +1,418 @@
+- id: p4-vectors
+  title: 空间向量与直线
+  course: Edexcel IAL Mathematics · P4
+  subject: math
+  description: 从两点求方向向量，再判断点在线上、两线相交和最短距离。
+  papers: /publications/?q=WMA14
+  questions:
+    - id: direction
+      skill: 由两点求方向向量
+      en: 'Points $A=(1,-2,4)$ and $B=(4,2,1)$ lie on a line. Which vector points from $A$ to $B$?'
+      zh: '直线经过 $A=(1,-2,4)$ 和 $B=(4,2,1)$。哪个向量从 $A$ 指向 $B$？'
+      options: ['$(5,0,5)$', '$(3,4,-3)$', '$(-3,-4,3)$', '$(3,-4,-3)$']
+      answer: 1
+      hint: '从哪一点出发，就减去哪一点的坐标。'
+      solution: '逐坐标做终点减起点，得到 $\overrightarrow{AB}=(4-1,\,2-(-2),\,1-4)=(3,4,-3)$。'
+      fix: '写下箭头的起点和终点，逐坐标用终点减起点。特别检查减负数。'
+    - id: point
+      skill: 用同一个参数检验三坐标
+      en: 'A line is given by $\mathbf r=(2,0,-1)+\lambda(1,-2,3)$. Which point lies on the line?'
+      zh: '直线为 $\mathbf r=(2,0,-1)+\lambda(1,-2,3)$。哪一点在这条直线上？'
+      options: ['$(4,-4,4)$', '$(4,4,5)$', '$(4,-4,5)$', '$(3,-2,3)$']
+      answer: 2
+      hint: '先用第一坐标求 $\lambda$，再用同一个值代入剩下两式。'
+      solution: '由 $2+\lambda=4$ 得 $\lambda=2$，所以 $y=-2\lambda=-4$ 且 $z=-1+3\lambda=5$。三个坐标同时满足。'
+      fix: '向量方程中的参数在三个坐标里必须相同。用一个坐标解参数，其余坐标逐一验算。'
+    - id: angle
+      skill: 用数量积算两直线夹角
+      en: 'Two lines have direction vectors $(1,1,0)$ and $(1,0,1)$. Find the acute angle between the lines in degrees.'
+      zh: '两条直线的方向向量分别为 $(1,1,0)$ 和 $(1,0,1)$。求两线的锐夹角，答案以度为单位。'
+      unit: '°'
+      answer: 60
+      hint: '先算数量积和两个向量的模，再对夹角余弦取反函数。'
+      solution: '两向量的数量积为 $1$，两个模均为 $\sqrt{2}$。因此 $\cos\theta=\frac{1}{\sqrt2\sqrt2}=\frac12$，得到 $\theta=60^\circ$。'
+      fix: '数量积除以两个模的乘积才是余弦值。求两直线的锐夹角时，可对数量积取绝对值。'
+    - id: intersection
+      skill: 联立求两条空间直线的交点
+      en: 'Find the intersection of $\mathbf r=(0,1,1)+s(1,2,-1)$ and $\mathbf r=(1,6,-2)+t(1,-1,1)$.'
+      zh: '求 $\mathbf r=(0,1,1)+s(1,2,-1)$ 与 $\mathbf r=(1,6,-2)+t(1,-1,1)$ 的交点。'
+      options: ['$(1,3,0)$', '$(2,5,1)$', '$(2,4,-1)$', '$(2,5,-1)$']
+      answer: 3
+      hint: '给两条线保留不同的参数。先联立前两个坐标，最后检验第三个。'
+      solution: '前两坐标给出 $s=1+t$ 和 $1+2s=6-t$，解得 $s=2,\ t=1$。两个第三坐标都等于 $-1$，所以交点为 $(2,5,-1)$。'
+      fix: '前两个坐标解得参数后，还要检查第三个。空间中两条直线可能异面。'
+    - id: projection
+      skill: 用垂直条件求点到直线的距离
+      en: 'Find the shortest distance from $P=(4,1,0)$ to the line $\mathbf r=\lambda(2,1,2)$.'
+      zh: '求 $P=(4,1,0)$ 到直线 $\mathbf r=\lambda(2,1,2)$ 的最短距离。'
+      options: ['$2\sqrt2$', '$\sqrt{17}$', '$3$', '$\sqrt5$']
+      answer: 0
+      hint: '设垂足 $H=(2\lambda,\lambda,2\lambda)$。向量 $\overrightarrow{HP}$ 与直线方向的数量积是什么？'
+      solution: '由 $(4-2\lambda,1-\lambda,-2\lambda)\cdot(2,1,2)=9-9\lambda=0$ 得 $\lambda=1$。垂足为 $(2,1,2)$，距离为 $\sqrt{2^2+0^2+(-2)^2}=2\sqrt2$。'
+      fix: '先用数量积为零求垂足，再算点到垂足的距离。固定点到目标点的距离通常不是最短距离。'
+
+- id: ap-derivatives
+  title: 导数与变化率
+  course: AP Calculus AB / BC
+  subject: math
+  description: 链式法则、切线近似、极值和速率在同一组题里练。
+  papers: /publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86
+  questions:
+    - id: chain
+      skill: 链式法则
+      en: 'For $f(x)=(3x^2-2)^4$, find $f^\prime(1)$.'
+      zh: '已知 $f(x)=(3x^2-2)^4$，求 $f^\prime(1)$。'
+      options: ['$4$', '$12$', '$24$', '$36$']
+      answer: 2
+      hint: '把 $3x^2-2$ 看成整体。对外层求导以后，还要乘什么？'
+      solution: '链式法则给出 $f^\prime(x)=4(3x^2-2)^3\cdot6x$。代入 $x=1$，得到 $4\cdot1^3\cdot6=24$。'
+      fix: '先写出外层导数和内层导数，再把两者相乘。最后代入题目给定的点。'
+    - id: linearization
+      skill: 切线近似
+      en: 'Suppose $f(2)=7$ and $f^\prime(2)=-3$. Use linear approximation at $x=2$ to estimate $f(2.1)$.'
+      zh: '已知 $f(2)=7$、$f^\prime(2)=-3$。用 $x=2$ 处的线性近似估计 $f(2.1)$。'
+      answer: 6.7
+      hint: '用原来的函数值加上斜率乘以横坐标的增量。'
+      solution: '横坐标的增量为 $0.1$，因此 $f(2.1)\approx7+(-3)(0.1)=6.7$。'
+      fix: '切线近似的斜率乘的是横坐标的增量。斜率为负时，向右移动得到的估计值应变小。'
+    - id: sign-change
+      skill: 用导数符号判断极值
+      en: 'If $f^\prime(x)=(x-1)(x+2)^2$, at which critical point does $f$ have a local minimum?'
+      zh: '若 $f^\prime(x)=(x-1)(x+2)^2$，$f$ 在哪个临界点取得局部极小值？'
+      options: ['$x=1$', '$x=-2$', '$x=-2$ and $x=1$', 'Neither point（两点都没有）']
+      answer: 0
+      hint: '分别比较两个零点左右两边的导数符号。平方因子过零时会变号吗？'
+      solution: '$(x+2)^2$ 在 $-2$ 两侧都为正，导数两侧均为负。经过 $x=1$ 时，$x-1$ 由负变正，于是 $f$ 在 $x=1$ 处取得局部极小值。'
+      fix: '先找导数为零的点，再检查左右符号。导数由负变正才对应局部极小。'
+    - id: speed
+      skill: 速度与速率
+      en: 'A particle has velocity $v(t)=t^2-4t+1$. At $t=1$, in which direction is it moving and how is its speed changing?'
+      zh: '质点的速度为 $v(t)=t^2-4t+1$。当 $t=1$ 时，它朝哪个方向运动，速率如何变化？'
+      options: ['Positive direction, speeding up（正向，加速）', 'Positive direction, slowing down（正向，减速）', 'Negative direction, slowing down（负向，减速）', 'Negative direction, speeding up（负向，加速）']
+      answer: 3
+      hint: '用速度的符号判断方向，然后比较速度与加速度的符号。'
+      solution: '$v(1)=-2$，且 $a(1)=v^\prime(1)=2(1)-4=-2$。速度与加速度同为负，质点朝负方向运动，速率 $|v|$ 增大。'
+      fix: '速度的正负给出运动方向。速度与加速度同号时，速率增大。'
+    - id: optimization
+      skill: 把几何约束写进目标函数
+      en: 'A rectangular pen is built against a wall. There are $24\,\mathrm m$ of fencing for the other three sides. What is the maximum area in square metres?'
+      zh: '用墙作矩形围栏的一边，另外三边共用 $24\,\mathrm m$ 的围栏。最大面积是多少平方米？'
+      unit: 'm²'
+      answer: 72
+      hint: '设垂直于墙的两边长度均为 $x$，用总长度表示与墙平行的那一边。'
+      solution: '平行于墙的一边长 $24-2x$，所以 $A(x)=x(24-2x)$。在 $0\le x\le12$ 上，$A^\prime(x)=24-4x$ 在 $x=6$ 由正变负，最大面积为 $6\cdot12=72\,\mathrm{m^2}$。'
+      fix: '围栏长度只约束三条边。先把面积写成一个变量的函数，再检查临界点和允许范围。'
+
+- id: ap-integrals
+  title: 定积分与累积量
+  course: AP Calculus AB / BC
+  subject: math
+  description: 练牛顿–莱布尼茨公式、总路程、平均值和梯形近似。
+  papers: /publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86
+  questions:
+    - id: evaluate
+      skill: 用原函数求定积分
+      en: 'Evaluate $\int_0^2 (3x^2-2)\,\mathrm dx$.'
+      zh: '计算 $\int_0^2 (3x^2-2)\,\mathrm dx$。'
+      answer: 4
+      hint: '先找一个原函数，再用上限的函数值减下限的函数值。'
+      solution: '可取原函数 $F(x)=x^3-2x$。于是 $F(2)-F(0)=(8-4)-0=4$。'
+      fix: '把被积函数逐项积分，代入两个端点后做上限减下限。'
+    - id: variable-limit
+      skill: 变上限积分求导
+      en: 'Find the derivative of $F(x)=\int_1^{x^2}\sqrt{1+t^3}\,\mathrm dt$.'
+      zh: '求 $F(x)=\int_1^{x^2}\sqrt{1+t^3}\,\mathrm dt$ 的导数。'
+      options: ['$\sqrt{1+x^6}$', '$2x\sqrt{1+x^6}$', '$2x\sqrt{1+x^3}$', '$\sqrt{2}$']
+      answer: 1
+      hint: '先令积分上限为 $u$。对 $u$ 求导，再乘上 $u$ 关于 $x$ 的导数。'
+      solution: '由微积分基本定理，$F^\prime(x)=\sqrt{1+(x^2)^3}\cdot(x^2)^\prime=2x\sqrt{1+x^6}$。'
+      fix: '将整个上限代入被积函数，并乘上限的导数。积分内的变量是哑变量。'
+    - id: distance
+      skill: 区分总路程与位移
+      en: 'A particle has velocity $v(t)=t-2$ metres per second for $0\le t\le5$. Find the total distance travelled in metres.'
+      zh: '在 $0\le t\le5$ 内，质点的速度为 $v(t)=t-2$（米每秒）。求总路程，单位为米。'
+      unit: m
+      answer: 6.5
+      hint: '速度在什么时候换号？总路程要把两段走过的距离相加。'
+      solution: '速度在 $t=2$ 变号。前后两段速度图像与横轴围成的三角形面积分别为 $\frac12(2)(2)=2$ 和 $\frac12(3)(3)=4.5$，总路程为 $6.5\,\mathrm m$。'
+      fix: '求总路程先按速度零点分段，再将各段位移取绝对值后相加。'
+    - id: mean-value
+      skill: 函数平均值
+      en: 'Given $\int_2^6 f(x)\,\mathrm dx=18$, what is the average value of $f$ on $[2,6]$?'
+      zh: '若 $\int_2^6 f(x)\,\mathrm dx=18$，求 $f$ 在 $[2,6]$ 上的平均值。'
+      options: ['$3$', '$4.5$', '$9$', '$18$']
+      answer: 1
+      hint: '想象一个等面积的矩形。底的长度是整个区间的长度。'
+      solution: '平均值为 $\frac{1}{6-2}\int_2^6 f(x)\,\mathrm dx=\frac{18}{4}=4.5$。'
+      fix: '函数平均值是累积量除以区间长度。先算上端点与下端点的差。'
+    - id: trapezoids
+      skill: 不等步长的梯形近似
+      en: 'At times $0$, $2$ and $5$ minutes, the inflow rate is $6$, $10$ and $8$ litres per minute, respectively. Use two trapezoids to estimate the total inflow in litres.'
+      zh: '在第 $0$、$2$、$5$ 分钟，入水流量分别为每分钟 $6$、$10$、$8$ 升。用两个梯形估计总入水量，单位为升。'
+      unit: L
+      answer: 43
+      hint: '两段时间宽度不同。每个梯形都要使用自己那一段的宽度。'
+      solution: '分别计算 $\frac{6+10}{2}(2-0)=16$ 和 $\frac{10+8}{2}(5-2)=27$，两段合计 $43\,\mathrm L$。'
+      fix: '遇到不等间距的表格，先标出每段时间宽度，然后分别用端点流量平均值乘宽度。'
+
+- id: ib-functions
+  title: 函数、对数与数列
+  course: IB Mathematics AA
+  subject: math
+  description: 练复合函数定义域、反函数、对数方程和数列下标。
+  papers: /publications/?system=ib&q=AA
+  questions:
+    - id: domain
+      skill: 复合函数定义域
+      en: 'Let $f(x)=\sqrt{x-1}$ and $g(x)=2x+3$. Find the domain of $f(g(x))$.'
+      zh: '设 $f(x)=\sqrt{x-1}$，$g(x)=2x+3$。求 $f(g(x))$ 的定义域。'
+      options: ['$x\ge1$', '$x>-1$', '$x\ge-1$', '$x\ge-2$']
+      answer: 2
+      hint: '先把 $g(x)$ 放到根号里的表达式中，再要求根号内非负。'
+      solution: '$f(g(x))=\sqrt{(2x+3)-1}=\sqrt{2x+2}$。由 $2x+2\ge0$ 得 $x\ge-1$。等号处根号的值为零。'
+      fix: '做完复合后再看最外层函数对输入的限制，记得检查端点能否取到。'
+    - id: inverse
+      skill: 反函数的表达式
+      en: 'If $f(x)=3x-5$, find $f^{-1}(x)$.'
+      zh: '已知 $f(x)=3x-5$，求 $f^{-1}(x)$。'
+      options: ['$\dfrac{x-5}{3}$', '$\dfrac{1}{3x-5}$', '$3x+5$', '$\dfrac{x+5}{3}$']
+      answer: 3
+      hint: '把 $y=3x-5$ 解成 $x$ 关于 $y$ 的表达式。'
+      solution: '由 $y=3x-5$ 得 $x=\frac{y+5}{3}$。重新用 $x$ 表示反函数的输入，得到 $f^{-1}(x)=\frac{x+5}{3}$。'
+      fix: '反函数恢复原来的输入。解出输入后可代回原函数检验是否得到恒等映射。'
+    - id: logarithm
+      skill: 用定义域排除增根
+      en: 'Solve $\log_2(x-1)+\log_2(x+2)=2$ over the reals.'
+      zh: '在实数范围解方程 $\log_2(x-1)+\log_2(x+2)=2$。'
+      answer: 2
+      hint: '先写出两个真数为正的条件，再用对数的加法法则合并。'
+      solution: '先得到 $x>1$。合并后 $(x-1)(x+2)=2^2$，解得 $x=2$ 或 $x=-3$。只有 $x=2$ 满足定义域。'
+      fix: '合并对数前先要求每个真数为正，变形所得的候选根必须回到原条件检查。'
+    - id: sequence
+      skill: 等比数列的项数与指数
+      en: 'A geometric sequence has first term $80$ and common ratio $0.75$. Find its fourth term.'
+      zh: '等比数列首项为 $80$，公比为 $0.75$。求第四项。'
+      answer: 33.75
+      hint: '从第一项到第四项，一共乘了几次公比？'
+      solution: '第四项为 $u_4=80(0.75)^{4-1}=33.75$。从首项出发只进行三次相乘。'
+      fix: '首项下标从一开始时，第 n 项使用 n 减一次公比。先画出项与项之间的箭头。'
+    - id: periodicity
+      skill: 三角函数的振幅和周期
+      en: 'Find the amplitude and period of $f(x)=2\sin(3x-\pi/2)+1$, with $x$ in radians.'
+      zh: '已知 $f(x)=2\sin(3x-\pi/2)+1$，其中 $x$ 用弧度表示。求振幅和周期。'
+      options: ['Amplitude $2$, period $\frac{2\pi}{3}$', 'Amplitude $3$, period $\frac{2\pi}{3}$', 'Amplitude $2$, period $6\pi$', 'Amplitude $1$, period $2\pi$']
+      answer: 0
+      hint: '括号中的角度增加一整圈时，$x$ 需要增加多少？'
+      solution: '振幅是正弦项外系数的绝对值，即 $2$。令 $3T=2\pi$，得到周期 $T=\frac{2\pi}{3}$。竖直平移只改变中线位置。'
+      fix: '先认清正弦函数外面的倍数和角里面的倍数。周期用一整圈除以角的变化率。'
+
+- id: cie-mechanics
+  title: 运动、受力与动量
+  course: Cambridge 9702 · AS Physics
+  subject: physics
+  description: 读速度图像，列合力，练力矩、碰撞和动能变化。
+  papers: /publications/?q=9702
+  questions:
+    - id: signed-area
+      skill: 速度图像的有符号面积
+      en: 'A velocity–time graph is a straight line from $-2\,\mathrm{m\,s^{-1}}$ at $t=0$ to $6\,\mathrm{m\,s^{-1}}$ at $t=4\,\mathrm s$. Find the displacement over these four seconds.'
+      zh: '速度–时间图像是一条直线，从 $t=0$ 时的 $-2\,\mathrm{m\,s^{-1}}$ 到 $t=4\,\mathrm s$ 时的 $6\,\mathrm{m\,s^{-1}}$。求这四秒的位移。'
+      unit: m
+      answer: 8
+      hint: '速度随时间线性变化，可以用首末速度的平均值乘时间。'
+      solution: '平均速度为 $(-2+6)/2=2\,\mathrm{m\,s^{-1}}$，位移为 $2(4)=8\,\mathrm m$。速度为负的区间给出负位移。'
+      fix: '位移用速度图像的有符号面积。图像在横轴下方的面积，要从上方面积中扣除。'
+    - id: resultant
+      skill: 用合力求加速度
+      en: 'A $3\,\mathrm{kg}$ block on a horizontal surface is pulled right by $14\,\mathrm N$. A friction force of $5\,\mathrm N$ acts to the left. Find the acceleration to the right.'
+      zh: '水平面上质量为 $3\,\mathrm{kg}$ 的物块受到向右 $14\,\mathrm N$ 的拉力和向左 $5\,\mathrm N$ 的摩擦力。求向右的加速度。'
+      unit: m/s²
+      answer: 3
+      hint: '写出右为正时的水平方向合力。'
+      solution: '水平合力为 $14-5=9\,\mathrm N$。由 $F_\text{net}=ma$ 得 $a=9/3=3\,\mathrm{m\,s^{-2}}$，方向向右。'
+      fix: '先规定正方向，把该方向上各个力带符号相加，再用合力除以质量。'
+    - id: moment
+      skill: 平衡时顺逆力矩相等
+      en: 'A light horizontal beam is pivoted. A downward force of $12\,\mathrm N$ acts $0.30\,\mathrm m$ to the left of the pivot. What downward force $0.20\,\mathrm m$ to the right gives rotational equilibrium?'
+      zh: '轻质水平杠杆绕支点转动。支点左侧 $0.30\,\mathrm m$ 处有竖直向下的 $12\,\mathrm N$ 力。要保持转动平衡，支点右侧 $0.20\,\mathrm m$ 处应施加多大的竖直向下力？'
+      options: ['$8\,\mathrm N$', '$12\,\mathrm N$', '$18\,\mathrm N$', '$24\,\mathrm N$']
+      answer: 2
+      hint: '分别求绕同一个支点产生的顺、逆时针力矩。'
+      solution: '平衡时 $12(0.30)=F(0.20)$，所以 $F=18\,\mathrm N$。力臂越短，平衡同一力矩所需的力越大。'
+      fix: '力矩等于力乘支点到作用线的垂直距离。两侧的力大小不必相同。'
+    - id: momentum
+      skill: 一维碰撞的动量守恒
+      en: 'A $0.40\,\mathrm{kg}$ cart moving at $+3.0\,\mathrm{m\,s^{-1}}$ collides with a $0.60\,\mathrm{kg}$ cart moving at $-1.0\,\mathrm{m\,s^{-1}}$. They stick together. Find their signed final velocity. External impulse is negligible.'
+      zh: '质量 $0.40\,\mathrm{kg}$、速度 $+3.0\,\mathrm{m\,s^{-1}}$ 的小车与质量 $0.60\,\mathrm{kg}$、速度 $-1.0\,\mathrm{m\,s^{-1}}$ 的小车相撞，碰后粘在一起。忽略外力冲量，求带符号的末速度。'
+      unit: m/s
+      answer: 0.6
+      hint: '分别给初速度带上符号。碰后两辆车具有共同速度。'
+      solution: '初总动量为 $(0.40)(3.0)+(0.60)(-1.0)=0.60\,\mathrm{kg\,m\,s^{-1}}$。碰后总质量为 $1.00\,\mathrm{kg}$，所以共同速度为 $+0.60\,\mathrm{m\,s^{-1}}$。'
+      fix: '碰撞前先按同一个正方向记动量。粘在一起后，用总动量除以总质量。'
+    - id: work-energy
+      skill: 净功等于动能的改变量
+      en: 'A $2\,\mathrm{kg}$ object speeds up from $2\,\mathrm{m\,s^{-1}}$ to $5\,\mathrm{m\,s^{-1}}$. What is the net work done on it?'
+      zh: '质量为 $2\,\mathrm{kg}$ 的物体由 $2\,\mathrm{m\,s^{-1}}$ 加速到 $5\,\mathrm{m\,s^{-1}}$。合力对它做了多少功？'
+      options: ['$9\,\mathrm J$', '$16\,\mathrm J$', '$21\,\mathrm J$', '$25\,\mathrm J$']
+      answer: 2
+      hint: '末动能减初动能。速度要分别平方。'
+      solution: '$W_\text{net}=\frac12m(v^2-u^2)=\frac12(2)(5^2-2^2)=21\,\mathrm J$。'
+      fix: '动能变化涉及两个速度平方的差。先分别算初、末动能再相减。'
+
+- id: cie-circuits
+  title: 直流电路与测量
+  course: Cambridge 9702 · AS Physics
+  subject: physics
+  description: 串并联、电功率、内阻和分压逐题练。
+  papers: /publications/?q=9702
+  questions:
+    - id: series
+      skill: 串联电路的电流
+      en: 'A $2\,\Omega$ resistor and a $4\,\Omega$ resistor are in series across an ideal $9\,\mathrm V$ supply. Find the current in the $4\,\Omega$ resistor.'
+      zh: '将 $2\,\Omega$ 和 $4\,\Omega$ 电阻串联，接在理想 $9\,\mathrm V$ 电源上。求通过 $4\,\Omega$ 电阻的电流。'
+      unit: A
+      answer: 1.5
+      hint: '串联电流处处相同。先用整个回路的电压和总电阻。'
+      solution: '$R_\text{total}=2+4=6\,\Omega$，所以所有元件的电流均为 $I=9/6=1.5\,\mathrm A$。'
+      fix: '用整个电源电压算电流时，要配整个串联回路的总电阻。'
+    - id: parallel
+      skill: 并联等效电阻
+      en: 'Find the equivalent resistance of $6\,\Omega$ and $3\,\Omega$ resistors connected in parallel.'
+      zh: '求 $6\,\Omega$ 与 $3\,\Omega$ 电阻并联后的等效电阻。'
+      options: ['$9\,\Omega$', '$4.5\,\Omega$', '$2\,\Omega$', '$0.5\,\Omega$']
+      answer: 2
+      hint: '先相加两个电阻的倒数，再取倒数得到等效电阻。'
+      solution: '$1/R=1/6+1/3=1/2$，所以 $R=2\,\Omega$。结果小于任何一支路的电阻。'
+      fix: '并联时相加的是电导，也就是电阻的倒数。算完可用小于最小支路电阻来检查。'
+    - id: power
+      skill: 由电压与电阻求功率
+      en: 'A potential difference of $6.0\,\mathrm V$ is measured across a $2.0\,\Omega$ resistor. What power does the resistor dissipate?'
+      zh: '一个 $2.0\,\Omega$ 电阻两端的电势差为 $6.0\,\mathrm V$。它消耗的功率是多少？'
+      options: ['$3.0\,\mathrm W$', '$12\,\mathrm W$', '$18\,\mathrm W$', '$36\,\mathrm W$']
+      answer: 2
+      hint: '把欧姆定律代入 $P=IV$，消去电流。'
+      solution: '该电阻中 $I=6.0/2.0=3.0\,\mathrm A$，因此 $P=IV=(3.0)(6.0)=18\,\mathrm W$。也可直接用 $P=V^2/R$。'
+      fix: '电功率公式中的电压和电流需要对应同一个元件。'
+    - id: internal-resistance
+      skill: 电源内阻与端电压
+      en: 'A cell has emf $9.0\,\mathrm V$ and internal resistance $0.50\,\Omega$. It supplies a current of $2.0\,\mathrm A$. Find the terminal potential difference.'
+      zh: '电池电动势为 $9.0\,\mathrm V$，内阻为 $0.50\,\Omega$，供电电流为 $2.0\,\mathrm A$。求电池的端电压。'
+      unit: V
+      answer: 8
+      hint: '供电时，电动势的一部分用于克服内阻上的电势降。'
+      solution: '内阻电势降为 $Ir=(2.0)(0.50)=1.0\,\mathrm V$，所以端电压为 $V=\mathcal E-Ir=8.0\,\mathrm V$。'
+      fix: '先看电池在供电还是充电。本题供电时，从电动势减去内阻上的电势降。'
+    - id: divider
+      skill: 电势分压器的输出
+      en: 'A $3.0\,\mathrm{k}\Omega$ resistor and a $1.0\,\mathrm{k}\Omega$ resistor are in series across $12\,\mathrm V$. An ideal voltmeter measures across the $1.0\,\mathrm{k}\Omega$ resistor. What does it read?'
+      zh: '将 $3.0\,\mathrm{k}\Omega$ 和 $1.0\,\mathrm{k}\Omega$ 电阻串联到 $12\,\mathrm V$ 电源。理想电压表跨接在 $1.0\,\mathrm{k}\Omega$ 电阻上，示数是多少？'
+      options: ['$3.0\,\mathrm V$', '$4.0\,\mathrm V$', '$8.0\,\mathrm V$', '$9.0\,\mathrm V$']
+      answer: 0
+      hint: '分压公式的分子使用电压表跨接的那段电阻。'
+      solution: '串联电流相同，所以目标电阻分到 $\frac{1.0}{3.0+1.0}$ 的电源电压，示数为 $3.0\,\mathrm V$。'
+      fix: '先圈出电压表接的两端。输出电压的分子是这两端之间的电阻。'
+
+- id: cie-waves
+  title: 波、相位与干涉
+  course: Cambridge 9702 · AS Physics
+  subject: physics
+  description: 从波速算到相位差、驻波、衍射和干涉。
+  papers: /publications/?q=9702
+  questions:
+    - id: wave-speed
+      skill: 波速、波长和频率
+      en: 'A progressive wave has frequency $4.0\,\mathrm{Hz}$ and wavelength $0.75\,\mathrm m$. Find its speed.'
+      zh: '一列行波的频率为 $4.0\,\mathrm{Hz}$，波长为 $0.75\,\mathrm m$。求波速。'
+      unit: m/s
+      answer: 3
+      hint: '一个周期内，波形前进一个波长。'
+      solution: '每秒通过 $4.0$ 个波长，因此 $v=f\lambda=(4.0)(0.75)=3.0\,\mathrm{m\,s^{-1}}$。'
+      fix: '先把每秒的周期数对应到频率，再乘每个周期传播的距离。'
+    - id: phase
+      skill: 用距离差求相位差
+      en: 'Two points on a sinusoidal progressive wave are separated by $\lambda/4$ along the direction of travel. Find the magnitude of their smaller phase difference in degrees.'
+      zh: '同一正弦行波上两点沿传播方向相距 $\lambda/4$。求两点较小相位差的大小，用度表示。'
+      unit: '°'
+      answer: 90
+      hint: '相隔一个波长对应一整圈的相位变化。'
+      solution: '两点相隔四分之一波长，较小相位差为 $360^\circ\cdot\frac14=90^\circ$。'
+      fix: '先写距离差占波长的比例，再换算成角度。注意题目要求的是度还是弧度。'
+    - id: standing-wave
+      skill: 固定端弦的驻波
+      en: 'A string of length $0.90\,\mathrm m$ is fixed at both ends and vibrates in its third harmonic. Find the wavelength.'
+      zh: '长度为 $0.90\,\mathrm m$ 的弦两端固定，正在作第三谐波振动。求波长。'
+      options: ['$0.30\,\mathrm m$', '$0.45\,\mathrm m$', '$0.60\,\mathrm m$', '$1.80\,\mathrm m$']
+      answer: 2
+      hint: '把第三谐波画成三个相邻的波腹。相邻波节的距离是半个波长。'
+      solution: '固定端都是波节。第三谐波沿弦长有三个半波长，$0.90=3\lambda/2$，所以 $\lambda=0.60\,\mathrm m$。'
+      fix: '每相邻两个波节之间只有半个波长。先数弦上有几个半波长。'
+    - id: diffraction
+      skill: 孔径对衍射角的影响
+      en: 'A water wave of fixed wavelength $\lambda$ passes through a gap. Which gap width produces the greatest spreading past the gap?'
+      zh: '波长为 $\lambda$ 的水波穿过一个开口。下列哪个开口宽度会使通过后的波扩散得最明显？'
+      options: ['$20\lambda$', '$10\lambda$', '$5\lambda$', '$\lambda$']
+      answer: 3
+      hint: '比较开口宽度与波长，而不是只看开口的绝对大小。'
+      solution: '给出的几种开口中，宽度为 $\lambda$ 时与波长最接近，衍射角最大。开口远宽于波长时，波主要沿原方向传播。'
+      fix: '用开口宽度与波长的比值判断扩散。开口与波长相近时，衍射明显。'
+    - id: path-difference
+      skill: 同相波源的干涉条件
+      en: 'Two coherent sources emit in phase. At a point the waves have equal amplitudes and a path difference of $\tfrac32\lambda$. What is observed?'
+      zh: '两个相干波源同相发射。在某点，两列波振幅相等、路程差为 $\tfrac32\lambda$。该点会观察到什么？'
+      options: ['Complete cancellation（完全相消）', 'Maximum amplitude（振幅最大）', 'No interference（无干涉）', 'A changing phase difference（相位差不断变化）']
+      answer: 0
+      hint: '先扣掉整数个波长。剩余的半波长对应什么相位关系？'
+      solution: '路程差 $\tfrac32\lambda$ 等于一个整波长再加半波长，等效相位差为 $\pi$。等振幅的两列波反相叠加，完全相消。'
+      fix: '同相波源中，半奇数个波长的路程差对应相消。整数个波长的路程差对应相长。'
+
+- id: ap-statistics
+  title: 概率、抽样与推断
+  course: AP Statistics
+  subject: stats
+  description: 区分随机抽样与分组，练条件概率、二项分布和推断语言。
+  papers: /publications/?system=ap&q=AP+Statistics
+  questions:
+    - id: experiment
+      skill: 随机分组和因果结论
+      en: 'Volunteers are randomly assigned to two study methods. One group performs better, and the difference is statistically significant. Which conclusion is supported by this design?'
+      zh: '研究者把志愿者随机分到两种学习方法的小组中。一组表现更好，且差异具有统计显著性。该设计支持下列哪个结论？'
+      options: ['The result generalizes to all students.', 'The methods can be compared causally for these participants.', 'The observed difference must be large in practice.', 'Random assignment makes the volunteers a random sample.']
+      answer: 1
+      hint: '把受试者是怎样进入研究的，和进入研究之后怎样分组分开想。'
+      solution: '随机分组有助于平衡混杂因素，支持在这项实验中对两种方法作因果比较。志愿者并非从全体学生中随机抽样，推广范围需要另行考虑。'
+      fix: '看到随机分组就检查因果结论。看到随机抽样才讨论向目标总体推广。'
+    - id: conditional
+      skill: 条件概率的分母
+      en: 'Suppose $P(A)=0.60$, $P(B)=0.50$ and $P(A\cap B)=0.30$. Find $P(A\mid B)$.'
+      zh: '已知 $P(A)=0.60$、$P(B)=0.50$、$P(A\cap B)=0.30$。求 $P(A\mid B)$。'
+      answer: 0.6
+      hint: '把已经发生的事件 $B$ 当成新的样本空间。'
+      solution: '$P(A\mid B)=P(A\cap B)/P(B)=0.30/0.50=0.60$。'
+      fix: '竖线右边的条件决定分母。分子计算两个事件同时发生的概率。'
+    - id: binomial
+      skill: 至少一次与补事件
+      en: 'Four independent trials each have success probability $0.20$. Find the probability of at least one success. Give a decimal to four places.'
+      zh: '进行四次独立试验，每次成功概率为 $0.20$。求至少成功一次的概率，填四位小数。'
+      answer: 0.5904
+      tolerance: 0.00005
+      hint: '至少一次成功的补事件是四次都失败。'
+      solution: '全失败的概率为 $(1-0.20)^4=0.4096$。所求概率为 $1-0.4096=0.5904$。'
+      fix: '看到至少一次，先尝试从一减去一次也没有发生的概率。独立时可把各次失败概率相乘。'
+    - id: confidence
+      skill: 解释置信水平
+      en: 'A random sample gives a $95\%$ confidence interval of $(0.46,0.54)$ for a population proportion. What does the $95\%$ describe?'
+      zh: '一份随机样本得到总体比例的 $95\%$ 置信区间 $(0.46,0.54)$。这里的 $95\%$ 应怎样理解？'
+      options: ['The proportion varies randomly inside this interval.', 'About $95\%$ of individuals have a response between $0.46$ and $0.54$.', 'About $95\%$ of intervals constructed by this method in repeated sampling contain the true proportion.', 'The population proportion is equal to the midpoint with probability $95\%$.']
+      answer: 2
+      hint: '设想反复重新抽样，每次都用同样的方法构造一个区间。'
+      solution: '置信水平描述区间构造方法的长期覆盖率。反复抽样、用同样方法构造区间时，约 $95\%$ 的区间会覆盖固定的总体比例。'
+      fix: '用反复抽样得到的许多区间解释置信水平，把总体参数视为固定值。'
+    - id: p-value
+      skill: 解释 p 值
+      en: 'A two-sided significance test returns a $p$-value of $0.032$. Which interpretation is correct?'
+      zh: '双侧显著性检验得到 $p$ 值 $0.032$。哪一个解释正确？'
+      options: ['The probability that the null hypothesis is true is $0.032$.', 'The probability that the alternative hypothesis is true is $0.968$.', 'The probability of the exact observed sample is $0.032$.', 'If the null hypothesis is true, the probability of a test statistic at least as extreme as observed is $0.032$.']
+      answer: 3
+      hint: '解释时先写明假定原假设成立，再说明什么样的结果被计入概率。'
+      solution: '在原假设成立时，得到与观测值一样极端或更极端的检验统计量的概率为 $0.032$。双侧检验要按所用检验的两侧极端程度定义计算。'
+      fix: '写 p 值时同时保留原假设成立和至少同样极端这两个条件。'
