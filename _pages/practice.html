@@ -8,7 +8,8 @@ practice: true
 ---
 <main id="main" class="allen-container allen-inner-main practice-page" data-practice
   data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
-  data-tasks-url="{{ '/tasks/' | relative_url }}">
+  data-tasks-url="{{ '/tasks/' | relative_url }}"
+  data-study-url="{{ '/study/' | relative_url }}" data-feedback-email="{{ site.author.email | escape }}">
   <section id="topics" data-practice-catalog>
     <header class="practice-intro">
       <div class="allen-page-heading">
@@ -18,10 +19,11 @@ practice: true
       <aside class="practice-overview" aria-label="我的学习进度" data-practice-overview hidden>
         <div><span>已完成专题</span><strong data-topic-total>0 / {{ site.data.practice.size }}</strong></div>
         <div><span>今日待复习</span><a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}" data-review-count>打开错题本</a></div>
-        <div><span>学完做一组</span><a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a></div>
+        <div><span>学习安排</span><a class="allen-text-link" href="{{ '/study/' | relative_url }}">计划、倒计时与周报</a></div>
         <a class="practice-resume" data-practice-resume hidden></a>
       </aside>
     </header>
+    <p class="practice-storage-copy">进度保存在当前浏览器。专题题目为 Allen智学 原创。官方真题和评分标准见考试局来源。</p>
     <noscript><p class="practice-empty">启用 JavaScript 即可作答、查看解析和保存练习进度。</p></noscript>
     <p class="practice-empty" data-task-invalid role="status" hidden>
       这条任务链接无法打开。可以<a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">重新选择学习任务</a>。
@@ -68,7 +70,11 @@ practice: true
 
   <template data-question-template>
     <article class="practice-panel">
-      <p class="practice-question-skill" data-question-skill></p>
+      <div class="practice-question-bar">
+        <p class="practice-question-skill" data-question-skill></p>
+        <button type="button" class="practice-button" aria-pressed="false" data-question-favorite>收藏</button>
+        <a class="allen-text-link" data-question-report>反馈这道题</a>
+      </div>
       <div class="practice-prompt" lang="en" data-prompt></div>
       <details class="practice-disclosure">
         <summary>查看中文题意</summary>

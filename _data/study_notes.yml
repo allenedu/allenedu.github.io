@@ -1,0 +1,35 @@
+p4-vectors:
+  note: '两点定方向 $\vec{AB}=\mathbf b-\mathbf a$。直线写作 $\mathbf r=\mathbf a+\lambda\mathbf d$，检验点在线上时三个坐标必须使用同一个 $\lambda$。点到直线的最短距离沿垂线。'
+  vocabulary: /vocabulary/vectors-matrices/
+ap-derivatives:
+  note: '复合函数使用链式法则 $(f\circ g)^\prime(x)=f^\prime(g(x))g^\prime(x)$。判断极值要比较驻点两侧的导数符号；判断速率增减时比较速度与加速度的符号。'
+  outline: /teaching/ap-calculus/#unit-3
+  lab: /year-archive/#secant-tangent
+ap-integrals:
+  note: '总变化量是变化率的定积分。曲线下方的定积分记负，求几何面积时按交点分段，并取各段面积的正值。两曲线围成的面积用上方函数减下方函数。'
+  outline: /teaching/ap-calculus/#unit-7
+  lab: /year-archive/#riemann
+ib-functions:
+  note: '对数的真数必须大于零，底数大于零且不等于 1。复合函数同时检查内层的定义域与内层输出是否落入外层定义域。'
+  vocabulary: /vocabulary/functions/
+cie-mechanics:
+  note: '画受力图，再沿选定正方向写 $\sum F=ma$。使用动量守恒前检查系统是否可忽略外力冲量。速度有方向，速率等于速度的大小。'
+  lab: /physics-lab/#projectile
+cie-circuits:
+  note: '串联支路电流相同，并联支路电压相同。理想电表中，电流表串联、电压表并联。电阻 $R=V/I$，欧姆导体还要求温度等条件恒定。'
+cie-waves:
+  note: '先区分位移—位置图与位移—时间图。同一时刻相邻波峰间距是波长 $\lambda$，同一位置相邻波峰的时间差是周期 $T$。用 $v=f\lambda$ 连接两种读数。'
+  lab: /physics-lab/#standing-wave
+ap-statistics:
+  note: '先区分随机抽样与随机分配，再检查所用推断程序的条件。置信区间和检验结论都要回到情境，用题目要求的总体参数表述。'
+  vocabulary: /vocabulary/statistics/
+cie-wave-graphs:
+  note: '纵轴振幅是平衡位置到波峰的距离。时间图给周期，空间图给波长。用 $f=1/T$ 后再算 $v=f\lambda$，算前先换成秒和米。'
+  lab: /physics-lab/#standing-wave
+cie-superposition:
+  note: '同一位置的位移按符号相加。驻波相邻波节距离为 $\lambda/2$，波节和相邻波腹距离为 $\lambda/4$。相干波源有稳定的相位差。'
+  lab: /physics-lab/#interference
+ap-calculus-graphs:
+  note: '从 $f$ 的图像读切线斜率，从 $f^\prime$ 的图像读 $f$ 的增减和净变化。先认纵轴写的是哪一个量，再确定要读斜率还是带符号面积。'
+  outline: /teaching/ap-calculus/#unit-4
+  lab: /year-archive/#secant-tangent

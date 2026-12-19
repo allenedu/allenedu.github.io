@@ -12,12 +12,15 @@ redirect_from:
   <header class="study-heading">
     <div class="allen-page-heading">
       <h1>找真题与评分标准</h1>
-      <p>按科目、考试体系或试卷代码查找。每张卡片都标明资料类型和考试机构。</p>
+      <p>按年份、考试体系、科目和卷别找配对资料。也可从考试局总目录查看更多公开材料。</p>
     </div>
     <a class="allen-button allen-button-outline" href="{{ '/portfolio/#practice-timer' | relative_url }}">计时做题</a>
   </header>
 
-  <section class="paper-directory" data-paper-directory aria-label="官方试题目录">
+  {% include exam-paper-list.html %}
+
+  <section class="paper-directory exam-directory" id="exam-authorities" data-paper-directory aria-label="官方试题目录">
+    <h2>考试局总目录</h2>
     <form class="paper-filters study-surface" data-paper-filters hidden>
       <label class="study-field study-search"><span>搜索课程或试卷代码</span><input type="search" name="q" placeholder="例如 WMA14、9702、AP 统计" autocomplete="off"></label>
       <label class="study-field"><span>科目</span><select name="subject"><option value="">全部科目</option><option value="math">数学</option><option value="physics">物理</option><option value="stats">统计学</option></select></label>
@@ -44,6 +47,10 @@ redirect_from:
   <aside class="allen-callout">
     <h2>对完评分标准，再决定下一题练什么。</h2>
     <p>把丢分的题号、错因和下次做法记下来，按复习日期再次独立作答。</p>
-    <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}">打开错题本</a>
+    <div class="study-actions">
+      <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}">打开错题本</a>
+      <a class="allen-text-link" href="{{ '/study/#paper-log' | relative_url }}">记录真题得分与用时</a>
+    </div>
+    <p>真题和评分标准由各考试局发布，权利归原权利人。本站提供考试局原站链接，资料开放范围以原站为准。专题练习为 Allen智学 原创。</p>
   </aside>
 </main>

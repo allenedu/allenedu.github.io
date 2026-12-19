@@ -3,7 +3,7 @@
   course: Edexcel IAL Mathematics · P4
   subject: math
   description: 从两点求方向向量，再判断点在线上、两线相交和最短距离。
-  papers: /publications/?q=WMA14
+  papers: /publications/?exam-q=WMA14#exam-pairs
   questions:
     - id: direction
       skill: 由两点求方向向量
@@ -56,7 +56,7 @@
   course: AP Calculus AB / BC
   subject: math
   description: 链式法则、切线近似、极值和速率在同一组题里练。
-  papers: /publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86
+  papers: /publications/?exam-system=ap&exam-q=AP+Calculus#exam-pairs
   questions:
     - id: chain
       skill: 链式法则
@@ -109,7 +109,7 @@
   course: AP Calculus AB / BC
   subject: math
   description: 练牛顿–莱布尼茨公式、总路程、平均值和梯形近似。
-  papers: /publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86
+  papers: /publications/?exam-system=ap&exam-q=AP+Calculus#exam-pairs
   questions:
     - id: evaluate
       skill: 用原函数求定积分
@@ -163,7 +163,7 @@
   course: IB Mathematics AA
   subject: math
   description: 练复合函数定义域、反函数、对数方程和数列下标。
-  papers: /publications/?system=ib&q=AA
+  papers: /publications/?system=ib&q=AA#exam-authorities
   questions:
     - id: domain
       skill: 复合函数定义域
@@ -214,7 +214,7 @@
   course: Cambridge 9702 · AS Physics
   subject: physics
   description: 读速度图像，列合力，练力矩、碰撞和动能变化。
-  papers: /publications/?q=9702
+  papers: /publications/?exam-q=9702#exam-pairs
   questions:
     - id: signed-area
       skill: 速度图像的有符号面积
@@ -267,7 +267,7 @@
   course: Cambridge 9702 · AS Physics
   subject: physics
   description: 串并联、电功率、内阻和分压逐题练。
-  papers: /publications/?q=9702
+  papers: /publications/?exam-q=9702#exam-pairs
   questions:
     - id: series
       skill: 串联电路的电流
@@ -320,7 +320,7 @@
   course: Cambridge 9702 · AS Physics
   subject: physics
   description: 从波速算到相位差、驻波、衍射和干涉。
-  papers: /publications/?q=9702
+  papers: /publications/?exam-q=9702#exam-pairs
   questions:
     - id: wave-speed
       skill: 波速、波长和频率
@@ -377,7 +377,7 @@
   course: AP Statistics
   subject: stats
   description: 区分随机抽样与分组，练条件概率、二项分布和推断语言。
-  papers: /publications/?system=ap&q=AP+Statistics
+  papers: /publications/?exam-system=ap&exam-q=AP+Statistics#exam-pairs
   questions:
     - id: experiment
       skill: 随机分组和因果结论
@@ -431,7 +431,7 @@
   subject: physics
   format: graph
   description: 分辨位置图和时间图，从波峰、过零点和两帧位移读出波的量。
-  papers: /publications/?q=9702
+  papers: /publications/?exam-q=9702#exam-pairs
   lab: /physics-lab/#standing-wave
   lab_label: 观察行波如何形成驻波
   questions:
@@ -526,7 +526,7 @@
   subject: physics
   format: graph
   description: 叠加带符号的位移，读波节、相位差和干涉条纹。
-  papers: /publications/?q=9702
+  papers: /publications/?exam-q=9702#exam-pairs
   lab: /physics-lab/#interference
   lab_label: 在物理实验室观察干涉条纹
   questions:
@@ -623,7 +623,7 @@
   subject: math
   format: graph
   description: 在同一组题里练斜率、导数变号、凹凸性、有符号面积与累积量。
-  papers: /publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86
+  papers: /publications/?exam-system=ap&exam-q=AP+Calculus#exam-pairs
   lab: /year-archive/#secant-tangent
   lab_label: 在数学实验室观察割线变成切线
   questions:

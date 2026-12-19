@@ -19,7 +19,8 @@ redirect_from:
         <p class="allen-hero-description">按课程练习数学、物理和统计学，做一道看一道解析。再用官方真题检验，按复习日期重做错题。</p>
         <div class="allen-button-row">
           <a class="allen-button" href="{{ '/practice/' | relative_url }}">做专题练习</a>
-          <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+          <a class="allen-button allen-button-outline" href="{{ '/study/' | relative_url }}">打开学习台</a>
+          <a class="allen-text-link" href="{{ '/publications/' | relative_url }}">找官方真题</a>
           <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
           <a class="allen-text-link" href="{{ '/portfolio/' | relative_url }}">计时与错题</a>
         </div>

@@ -360,3 +360,10 @@
   .study-actions { gap: 6px; }
   .study-list-search { max-width: none; }
 }
+
+.exam-directory { margin-block: 30px 42px; }
+.exam-directory > h2 { margin-bottom: 12px; }
+.exam-directory > p { margin-bottom: 14px; color: var(--allen-muted); }
+.exam-filters { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+.exam-filters .paper-filter-status { grid-column: 1 / -1; }
+.exam-more { display: block; margin: 18px auto 0; }

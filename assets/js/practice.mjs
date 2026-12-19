@@ -1,8 +1,10 @@
 import {setMath} from "./math-renderer.mjs?v=school3";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
-import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs";
-import {dateKey, isDue, newReview, readReviews, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
+import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs?v=4";
+import {clockText, dateKey, isDue, newReview, readReviews, reasons, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
 import {copyTaskText, readTask, recentTaskKey, taskProgressPrefix, taskReport} from "./task-state.mjs?v=1";
+import {challengePrefix, durationText, favoritesKey, readFavorites, readLocal, recordActivity, toggleFavorite,
+  topicProgressPrefix, topicStats} from "./learning-progress.mjs";
 
 function create(tag, className, text) {
   const node = document.createElement(tag);
@@ -37,7 +39,15 @@ function math(node, text) {
 }
 
 const topicUrl = (topic, question = "") => (topic.taskRoute ?? "#" + topic.id) + (question ? "/" + question : "");
-const progressKey = topic => topic.taskRoute ? taskProgressPrefix + topic.taskRoute : "allen-practice-v1-" + topic.id;
+const progressKey = topic => topic.taskRoute ? taskProgressPrefix + topic.taskRoute : topicProgressPrefix + topic.id;
+
+function challengeDeadline(topic) {
+  if (!topic.taskRoute) return 0;
+  try {
+    const deadline = readLocal(challengePrefix + topic.taskRoute, null)?.deadline;
+    return Number.isSafeInteger(deadline) && deadline > 0 ? deadline : 0;
+  } catch {return 0;}
+}
 
 function savedReviews() {
   return readReviews(JSON.parse(localStorage.getItem(reviewStorageKey) || "[]"));
@@ -48,34 +58,41 @@ function reviewDate(entry) {
     .format(new Date(entry.next + "T00:00:00"));
 }
 
-async function addReviewQuestions(topic, questions, status, control) {
+async function addReviewQuestions(topic, questions, status, control, reason = "other") {
   control.disabled = true;
   try {
     const added = await withReviewLock(() => {
       const current = savedReviews();
       const byId = new Map(current.map(entry => [entry.id, entry]));
       let count = 0;
+      let changed = false;
       for (const question of questions) {
         const sourceTopic = question.origin?.topic ?? topic;
         const item = question.origin?.question ?? question;
         const id = practiceReviewId(sourceTopic, item);
         const saved = byId.get(id);
-        if (saved?.next) continue;
-        const entry = saved ? reviewResult(saved, false) : newReview({
+        if (saved?.next) {
+          if (reason !== "other" && reason !== saved.reason) {
+            byId.set(id, {...saved, reason, updatedAt: Math.max(Date.now(), saved.updatedAt + 1)});
+            changed = true;
+          }
+          continue;
+        }
+        const entry = saved ? reviewResult({...saved, reason: reason === "other" ? saved.reason : reason}, false) : newReview({
           title: sourceTopic.title + " · " + item.skill,
           subject: sourceTopic.subject,
-          reason: "other",
+          reason,
           note: item.fix,
           source: {topic: sourceTopic.id, question: item.id}
         }, id);
         byId.set(id, entry);
         count++;
       }
-      if (count) localStorage.setItem(reviewStorageKey, JSON.stringify([...byId.values()]));
+      if (count || changed) localStorage.setItem(reviewStorageKey, JSON.stringify([...byId.values()]));
       return count;
     });
     control.textContent = "已在错题本";
-    status.textContent = added ? "已安排 " + added + " 道题从明天开始复做。" : "这些题已在错题本里，可以查看计划。";
+    status.textContent = added ? "已安排 " + added + " 道题从明天开始复做。" : "题目已在错题本，可查看错因和复习日期。";
   } catch {
     control.disabled = false;
     status.textContent = "当前浏览器无法保存错题，作答解析仍可查看。";
@@ -114,6 +131,8 @@ function startPractice(page) {
   const notice = $("[data-storage-notice]");
   const memory = new Map();
   let disposePlot;
+  let challengeClock;
+  let stopQuestionTimer;
   let storage = true;
   let topics;
   try {
@@ -217,6 +236,7 @@ function startPractice(page) {
   }
 
   function fillGuide(topic, responses, question, mode) {
+    clearInterval(challengeClock);
     guide.replaceChildren();
     const heading = mode === "review" ? "按期复做" : mode === "variant" ? "同考点变式" : "本组进度";
     guide.setAttribute("aria-label", heading);
@@ -252,7 +272,22 @@ function startPractice(page) {
       steps.append(step);
     }
     guide.append(create("h2", "", "本组进度"), label, meter, steps);
-    if (topic.taskRoute) guide.append(create("p", "", "任务进度保存在当前浏览器，可以稍后继续。"));
+    if (topic.taskRoute) guide.append(create("p", "", storage
+      ? "任务进度保存在当前浏览器，可以稍后继续。" : "当前浏览器未保存任务进度。"));
+    const deadline = challengeDeadline(topic);
+    if (deadline && progress.remaining.length) {
+      const clock = create("p", "practice-challenge-time");
+      clock.setAttribute("role", "timer");
+      clock.setAttribute("aria-label", "挑战剩余时间");
+      const updateClock = () => {
+        const left = deadline - Date.now();
+        clock.textContent = left > 0 ? "挑战剩余 " + clockText(left) : "挑战时间到，可以继续作答";
+        if (left <= 0) clearInterval(challengeClock);
+      };
+      guide.append(clock);
+      challengeClock = setInterval(updateClock, 1000);
+      updateClock();
+    }
     if (question) {
       if (progress.attempted) {
         guide.append(link(topic.taskRoute ? "查看任务小结" : "查看本组小结", topicUrl(topic, "result")));
@@ -264,16 +299,24 @@ function startPractice(page) {
 
   function showSummary(topic, responses) {
     const progress = progressFor(topic, responses);
+    const stats = topicStats(topic, responses);
+    const deadline = challengeDeadline(topic);
     const panel = create("article", "practice-panel practice-summary");
     panel.append(create("h2", "", topic.taskRoute ? "任务小结" : "本组小结"));
     const measures = create("div", "practice-measures");
     for (const [value, label] of [[progress.attempted + " / " + topic.questions.length, "已作答"],
-      [progress.correct, "答对"], [progress.independent, "无提示答对"]]) {
+      [progress.correct, "答对"], [progress.independent, "无提示答对"],
+      [stats.attempted ? Math.round(100 * stats.correct / stats.attempted) + "%" : "—", "正确率"]]) {
       const measure = create("div");
       measure.append(create("strong", "", String(value)), create("span", "", label));
       measures.append(measure);
     }
     panel.append(measures);
+    if (stats.timed) panel.append(create("p", "", stats.timed + " 题计时共 " + durationText(stats.duration)));
+    if (deadline && !progress.remaining.length) {
+      const onTime = Object.values(responses).filter(response => response.checkedAt <= deadline).length;
+      panel.append(create("p", "", onTime === stats.total ? "挑战按时完成。" : "限时内提交 " + onTime + " / " + stats.total + " 题。"));
+    }
     if (progress.review.length) {
       panel.append(create("h3", "", "待巩固"),
         create("p", "", "这里包含答错、跳过和使用提示的题目。"));
@@ -299,7 +342,8 @@ function startPractice(page) {
     if (progress.remaining.length) {
       actions.append(link("继续答题", topicUrl(topic, progress.remaining[0].id), "allen-button allen-button-outline"));
     } else {
-      actions.append(button(topic.taskRoute ? "重做此任务" : "重新练一组", async control => {
+      actions.append(button(deadline ? "再抽一组挑战" : topic.taskRoute ? "重做此任务" : "重新练一组", async control => {
+        if (deadline) { location.href = page.dataset.studyUrl + "#question-list"; return; }
         control.disabled = true;
         try {
           await updateResponses(topic, () => ({}));
@@ -329,7 +373,7 @@ function startPractice(page) {
         }
       }));
     }
-    actions.append(papersLink(topic));
+    actions.append(papersLink(topic), link("看学习周报", page.dataset.studyUrl + "#weekly"));
     if (topic.lab) actions.append(localLink(topic.lab_label, topic.lab));
     panel.append(actions, status);
     if (report) panel.append(report);
@@ -346,9 +390,43 @@ function startPractice(page) {
     const hintBox = q("[data-hint-box]");
     const answerActions = q("[data-answer-actions]");
     const answerField = form.elements.namedItem("numeric");
+    let resumed = document.hidden ? null : performance.now();
+    let visibleMs = 0;
+    function pauseTiming() {
+      if (resumed !== null) visibleMs += Math.max(0, performance.now() - resumed);
+      resumed = null;
+    }
+    function trackVisibility() {
+      if (document.hidden) pauseTiming();
+      else if (resumed === null) resumed = performance.now();
+    }
+    document.addEventListener("visibilitychange", trackVisibility);
     const step = topic.questions.indexOf(question) + 1;
     const label = mode === "review" ? "错题复做" : mode === "variant" ? "同考点变式" : "第 " + step + " 题";
     q("[data-question-skill]").textContent = label + " · " + question.skill;
+    const sourceTopic = question.origin?.topic ?? topic;
+    const sourceQuestion = question.origin?.question ?? question;
+    const reference = sourceTopic.id + "/" + sourceQuestion.id;
+    const favorite = q("[data-question-favorite]");
+    const favoriteLabel = on => {
+      favorite.textContent = on ? "已收藏" : "收藏";
+      favorite.setAttribute("aria-pressed", String(on));
+    };
+    try {favoriteLabel(readFavorites().includes(reference));}
+    catch {favorite.disabled = true; unavailable();}
+    favorite.addEventListener("click", async () => {
+      favorite.disabled = true;
+      try {favoriteLabel((await toggleFavorite(reference)).includes(reference));}
+      catch {unavailable();}
+      finally {favorite.disabled = false;}
+    });
+    const feedbackLink = q("[data-question-report]");
+    const details = ["题目：" + sourceTopic.title + " · " + sourceQuestion.skill,
+      "题号：" + reference, "链接：" + new URL("#variant/" + reference, location.href).href,
+      "", "请描述问题（题面、答案、计算或排版）："].join("\n");
+    feedbackLink.href = "mailto:" + page.dataset.feedbackEmail + "?subject="
+      + encodeURIComponent("Allen智学题目反馈 · " + reference) + "&body=" + encodeURIComponent(details);
+    feedbackLink.title = "打开邮件草稿，填写后由你发送";
     math(q("[data-prompt]"), question.en);
     math(q("[data-translation]"), question.zh);
     math(q("[data-hint]"), question.hint);
@@ -378,6 +456,12 @@ function startPractice(page) {
     const verdict = q("[data-verdict]");
     const resultActions = q("[data-feedback-actions]");
     const reviewStatus = q("[data-review-status]");
+
+    function stopTiming() {
+      pauseTiming();
+      document.removeEventListener("visibilitychange", trackVisibility);
+    }
+    stopQuestionTimer = stopTiming;
 
     function giveFeedback(response, current, focus) {
       const result = answerStatus(question, response.answer);
@@ -413,7 +497,26 @@ function startPractice(page) {
         if (variant) resultActions.append(variant);
       }
       if (result !== "correct" || response.hint) {
-        resultActions.append(button("加入错题本", control => addReviewQuestions(topic, [question], reviewStatus, control)));
+        const field = create("label", "practice-review-reason", "这题卡在哪里？");
+        const reason = create("select");
+        for (const [value, label] of Object.entries(reasons)) {
+          const option = create("option", "", label);
+          option.value = value;
+          reason.append(option);
+        }
+        reason.value = "other";
+        try {
+          const recorded = savedReviews().find(entry => entry.id === practiceReviewId(sourceTopic, sourceQuestion));
+          if (recorded) reason.value = recorded.reason;
+        } catch { /* The answer feedback can still be read. */ }
+        field.append(reason);
+        resultActions.before(field);
+        resultActions.append(button("保存错因并安排复做",
+          control => addReviewQuestions(topic, [question], reviewStatus, control, reason.value)));
+      }
+      if (response.durationMs !== undefined) {
+        answerError.textContent = "";
+        verdict.after(create("p", "practice-storage-copy", "本题用时 " + durationText(response.durationMs)));
       }
       feedback.hidden = false;
       fillGuide(topic, current, question, mode);
@@ -430,18 +533,25 @@ function startPractice(page) {
         return;
       }
       checking = true;
-      const response = {answer, hint: hintUsed || hintBox.open, checkedAt: Date.now()};
+      stopTiming();
+      const response = {answer, hint: hintUsed || hintBox.open, checkedAt: Date.now(), durationMs: Math.round(visibleMs)};
+      const log = () => recordActivity(sourceTopic.id, answerStatus(question, answer),
+        response.durationMs, mode).catch(() => {unavailable();});
       try {
         if (mode) {
           giveFeedback(response, responses, true);
           if (mode === "review") await recordReplay(topic, question, response, reviewStatus);
+          await log();
           return;
         }
         const current = await updateResponses(topic, existing =>
           Object.hasOwn(existing, question.id) ? existing : {...existing, [question.id]: response});
         if (form.isConnected) giveFeedback(current[question.id], current, true);
+        if (current[question.id] === response) await log();
       } catch {
         checking = false;
+        trackVisibility();
+        document.addEventListener("visibilitychange", trackVisibility);
         answerError.textContent = "暂时无法提交，请重试。";
       }
     }
@@ -450,13 +560,16 @@ function startPractice(page) {
     q("[data-skip]").addEventListener("click", () => submit(true));
     if (!mode && responses[question.id]) {
       checking = true;
+      stopTiming();
       giveFeedback(responses[question.id], responses, false);
     } else fillGuide(topic, responses, question, mode);
   }
 
   function showRoute(focus = false) {
     disposePlot?.();
-    disposePlot = undefined;
+    stopQuestionTimer?.();
+    clearInterval(challengeClock);
+    disposePlot = stopQuestionTimer = undefined;
     const [first, second, third, fourth] = location.hash.slice(1).split("/");
     const mode = first === "review" || first === "variant" ? first : undefined;
     const taskRoute = first === "task";
@@ -501,7 +614,7 @@ function startPractice(page) {
   window.addEventListener("hashchange", () => showRoute(true));
   window.addEventListener("storage", event => {
     if (!catalog.hidden && (event.key === null || event.key === reviewStorageKey
-      || event.key.startsWith("allen-practice-v1-"))) refreshCatalog();
+      || event.key === favoritesKey || event.key.startsWith(topicProgressPrefix))) refreshCatalog();
   });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && !catalog.hidden) refreshCatalog();

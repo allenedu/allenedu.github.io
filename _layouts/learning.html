@@ -15,13 +15,24 @@
     <link rel="icon" type="image/svg+xml" href="{{ '/images/allen-mark.svg' | relative_url }}">
     {% if page.home_opening %}{% include allen-opening.html %}{% endif %}
     {% include allen-assets.html %}
+    {% if page.study_hub or page.site_search %}
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=2' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/study-hub.css?v=1' | relative_url }}">
+    {% endif %}
+    {% if page.study_hub %}
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=4' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-hub.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
+    {% if page.site_search %}
+    <script type="module" src="{{ '/assets/js/site-search.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
     {% if page.study_tools %}
-    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=1' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=2' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=2' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=3' | relative_url }}"></script>
     {% endif %}
     {% if page.practice %}
-    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/practice.mjs?v=3' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=4' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/practice.mjs?v=4' | relative_url }}"></script>
     {% endif %}
     {% if page.tasks %}
     <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">

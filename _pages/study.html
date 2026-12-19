@@ -1,0 +1,109 @@
+---
+layout: learning
+title: 学习台
+description: 看专题进度、做今日复习和真题、排备考计划，并导出给老师的学习反馈。
+permalink: /study/
+author_profile: false
+study_hub: true
+---
+<main id="main" class="allen-container allen-inner-main study-page hub" data-study-hub
+  data-practice-url="{{ '/practice/' | relative_url }}"
+  data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
+  data-paper-url="{{ '/publications/' | relative_url }}">
+  <header class="study-heading">
+    <div class="allen-page-heading">
+      <h1>学习台</h1>
+      <p>从考点开始，练一组题，回看错因，再决定下周练什么。</p>
+    </div>
+    <a class="allen-button allen-button-outline" href="{{ '/search/' | relative_url }}">搜索全站</a>
+  </header>
+  <nav class="hub-jump" aria-label="学习台内容">
+    <a href="#topic-progress">专题进度</a><a href="#my-plan">我的计划</a>
+    <a href="#question-list">收藏与题单</a><a href="#paper-log">真题记录</a><a href="#weekly">学习周报</a>
+  </nav>
+  <noscript><p class="study-empty">开启 JavaScript 后可以记录进度和制定计划。</p></noscript>
+  <p class="hub-status" role="status" data-hub-status hidden></p>
+  <div data-hub-content hidden>
+    <div class="hub-grid hub-top">
+      <section class="study-surface hub-card" aria-labelledby="today-title">
+        <h2 id="today-title">今天先做这些</h2>
+        <ol class="hub-today" data-hub-today></ol>
+        <p class="hub-muted" data-due-next></p>
+      </section>
+      <section class="study-surface hub-card" id="exam-countdown" aria-labelledby="exam-title">
+        <h2 id="exam-title">考试倒计时</h2>
+        <p class="hub-countdown" data-countdown aria-live="polite"></p>
+        <p class="hub-muted">考试日期以准考证为准，请自行录入。</p>
+        <form class="hub-fields" data-exam-form>
+          <label class="study-field">考试名称<input name="examName" type="text" maxlength="64" placeholder="例如 Edexcel P4"></label>
+          <label class="study-field">考试日期<input name="exam" type="date" min="2000-01-01" max="2100-12-31"></label>
+          <button class="allen-button allen-button-small" type="submit">保存倒计时</button>
+        </form>
+      </section>
+    </div>
+    <section class="study-surface hub-card" id="topic-progress" aria-labelledby="topic-title">
+      <div class="hub-section-head"><h2 id="topic-title">课程考点与专题进度</h2><a class="allen-text-link" href="{{ '/teaching/' | relative_url }}">看课程大纲</a></div>
+      <p class="hub-muted">正确率按本轮已提交题数计算，跳过计入分母。用时统计本次更新后提交的题，切到后台的时间不计入。</p>
+      <label class="study-field hub-narrow">按学科查看<select data-topic-subject>
+        <option value="">全部学科</option><option value="math">数学</option><option value="physics">物理</option><option value="stats">统计学</option>
+      </select></label>
+      <div class="hub-topics" data-hub-topics></div>
+    </section>
+    <section class="study-surface hub-card" id="my-plan" aria-labelledby="plan-title">
+      <div class="hub-section-head"><h2 id="plan-title">我的学习计划</h2><span class="study-tag" data-plan-summary></span></div>
+      <form class="hub-fields hub-form-end" data-plan-form>
+        <label class="study-field">学习事项<input name="title" type="text" maxlength="100" required placeholder="例如独立做完 P4 向量第 1 至 5 题"></label>
+        <label class="study-field">计划日期<input name="day" type="date" required min="2000-01-01" max="2100-12-31"></label>
+        <button class="allen-button allen-button-small" type="submit">加入计划</button>
+      </form>
+      <ul class="hub-list" data-plan-list></ul>
+    </section>
+    <section class="study-surface hub-card" id="question-list" aria-labelledby="question-title">
+      <div class="hub-section-head"><h2 id="question-title">收藏与自选题单</h2><a class="allen-text-link" href="{{ '/tasks/#build-task' | relative_url }}">从完整题库组题</a></div>
+      <p class="hub-muted">在作答页收藏题目。回来勾选要复练的题，即可开始、复制组题链接或打印成 PDF。</p>
+      <div class="hub-favorites" data-favorite-list></div>
+      <div class="study-actions">
+        <a class="allen-button allen-button-small" data-favorite-start hidden>开始所选题目</a>
+        <button type="button" class="study-minor" data-favorite-copy disabled>复制题单链接</button>
+        <button type="button" class="study-minor" data-favorite-print disabled>打印题单 / PDF</button>
+      </div>
+      <hr class="hub-rule">
+      <h3>三题挑战</h3>
+      <p class="hub-muted">从所选学科随机抽三题，倒计时 8 分钟。到时可继续完成练习，小结会区分按时与超时。</p>
+      <div class="study-actions">
+        <label class="study-field hub-narrow">抽题范围<select data-challenge-subject>
+          <option value="">全部学科</option><option value="math">数学</option><option value="physics">物理</option><option value="stats">统计学</option>
+        </select></label>
+        <button type="button" class="study-minor" data-challenge-start>抽三题并开始</button>
+      </div>
+    </section>
+    <section class="study-surface hub-card" id="paper-log" aria-labelledby="paper-log-title">
+      <div class="hub-section-head"><h2 id="paper-log-title">真题训练记录</h2><a class="allen-text-link" href="{{ '/publications/' | relative_url }}">查找题卷与评分标准</a></div>
+      <p class="hub-muted">对照考试局的评分标准后，记录得分和用时。失分的具体题号可另记到错题本。</p>
+      <form class="hub-fields hub-paper-form hub-form-end" data-paper-log-form>
+        <label class="study-field">试卷名称<input name="title" type="text" maxlength="100" required placeholder="例如 AP Calculus AB 2026 FRQ"></label>
+        <label class="study-field">日期<input name="day" type="date" required min="2000-01-01" max="2100-12-31"></label>
+        <label class="study-field">得分<input name="score" type="number" required min="0" max="1000" step="any" inputmode="decimal"></label>
+        <label class="study-field">满分<input name="maximum" type="number" required min="1" max="1000" step="any" inputmode="decimal"></label>
+        <label class="study-field">用时（分钟）<input name="minutes" type="number" required min="1" max="600" inputmode="numeric"></label>
+        <button class="allen-button allen-button-small" type="submit">保存记录</button>
+      </form>
+      <ul class="hub-list" data-paper-log></ul>
+    </section>
+    <section class="study-surface hub-card" id="weekly" aria-labelledby="weekly-title">
+      <h2 id="weekly-title">最近七天的学习周报</h2>
+      <p class="hub-muted">这里统计本次更新后的站内作答和手动记录的真题；专题区仍显示原有进度。</p>
+      <div data-report-body></div>
+      <div class="study-actions">
+        <button type="button" class="allen-button allen-button-small" data-report-copy>复制课程反馈</button>
+        <button type="button" class="study-minor" data-report-csv>下载 CSV</button>
+        <button type="button" class="study-minor" data-report-print>打印周报 / PDF</button>
+      </div>
+      <textarea class="hub-copy" rows="8" aria-label="学习反馈文本" data-copy-fallback readonly hidden></textarea>
+    </section>
+  </div>
+  <div class="hub-print" data-hub-print aria-hidden="true"></div>
+  <p class="hub-muted hub-storage">计划、收藏和记录保存在当前浏览器。换设备或清除浏览器数据前，可导出周报 CSV 或错题备份。CSV 用于查看周报，错题备份可以导回错题本。</p>
+  <script type="application/json" data-hub-topics-source>{{ site.data.practice | jsonify | replace: '<', '\u003c' }}</script>
+  <script type="application/json" data-hub-notes-source>{{ site.data.study_notes | jsonify | replace: '<', '\u003c' }}</script>
+</main>

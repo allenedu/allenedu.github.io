@@ -17,6 +17,7 @@ redirect_from:
     <div class="allen-button-row">
       <a class="allen-button allen-button-outline" href="{{ '/practice/' | relative_url }}">做专题练习</a>
       <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">学习任务</a>
+      <a class="allen-text-link" href="{{ '/study/' | relative_url }}">学习计划与周报</a>
       <a class="allen-text-link" href="{{ '/publications/' | relative_url }}">找官方真题</a>
     </div>
   </header>
@@ -65,6 +66,10 @@ redirect_from:
           <button type="button" data-review-filter="due" aria-pressed="false">待复习</button>
           <button type="button" data-review-filter="mastered" aria-pressed="false">已掌握</button>
         </div>
+        <label class="study-field"><span>错因</span><select data-review-reason>
+          <option value="">全部错因</option><option value="concept">概念与公式</option><option value="reading">审题与条件</option>
+          <option value="calculation">计算失误</option><option value="steps">步骤与表达</option><option value="time">时间分配</option><option value="other">其他</option>
+        </select></label>
         <label class="study-field study-list-search"><span>搜索错题</span><input type="search" data-review-search placeholder="题号、知识点或错因"></label>
       </div>
       <div tabindex="-1" class="study-records" data-review-list aria-label="错题记录"></div>
