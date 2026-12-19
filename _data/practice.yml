@@ -84,6 +84,7 @@
       hint: '分别比较两个零点左右两边的导数符号。平方因子过零时会变号吗？'
       solution: '$(x+2)^2$ 在 $-2$ 两侧都为正，导数两侧均为负。经过 $x=1$ 时，$x-1$ 由负变正，于是 $f$ 在 $x=1$ 处取得局部极小值。'
       fix: '先找导数为零的点，再检查左右符号。导数由负变正才对应局部极小。'
+      variant: ap-calculus-graphs/critical-point
     - id: speed
       skill: 速度与速率
       en: 'A particle has velocity $v(t)=t^2-4t+1$. At $t=1$, in which direction is it moving and how is its speed changing?'
@@ -127,6 +128,7 @@
       hint: '先令积分上限为 $u$。对 $u$ 求导，再乘上 $u$ 关于 $x$ 的导数。'
       solution: '由微积分基本定理，$F^\prime(x)=\sqrt{1+(x^2)^3}\cdot(x^2)^\prime=2x\sqrt{1+x^6}$。'
       fix: '将整个上限代入被积函数，并乘上限的导数。积分内的变量是哑变量。'
+      variant: ap-calculus-graphs/accumulation-slope
     - id: distance
       skill: 区分总路程与位移
       en: 'A particle has velocity $v(t)=t-2$ metres per second for $0\le t\le5$. Find the total distance travelled in metres.'
@@ -136,6 +138,7 @@
       hint: '速度在什么时候换号？总路程要把两段走过的距离相加。'
       solution: '速度在 $t=2$ 变号。前后两段速度图像与横轴围成的三角形面积分别为 $\frac12(2)(2)=2$ 和 $\frac12(3)(3)=4.5$，总路程为 $6.5\,\mathrm m$。'
       fix: '求总路程先按速度零点分段，再将各段位移取绝对值后相加。'
+      variant: ap-calculus-graphs/signed-area
     - id: mean-value
       skill: 函数平均值
       en: 'Given $\int_2^6 f(x)\,\mathrm dx=18$, what is the average value of $f$ on $[2,6]$?'
@@ -328,6 +331,7 @@
       hint: '一个周期内，波形前进一个波长。'
       solution: '每秒通过 $4.0$ 个波长，因此 $v=f\lambda=(4.0)(0.75)=3.0\,\mathrm{m\,s^{-1}}$。'
       fix: '先把每秒的周期数对应到频率，再乘每个周期传播的距离。'
+      variant: cie-wave-graphs/shift-speed
     - id: phase
       skill: 用距离差求相位差
       en: 'Two points on a sinusoidal progressive wave are separated by $\lambda/4$ along the direction of travel. Find the magnitude of their smaller phase difference in degrees.'
@@ -337,6 +341,7 @@
       hint: '相隔一个波长对应一整圈的相位变化。'
       solution: '两点相隔四分之一波长，较小相位差为 $360^\circ\cdot\frac14=90^\circ$。'
       fix: '先写距离差占波长的比例，再换算成角度。注意题目要求的是度还是弧度。'
+      variant: cie-wave-graphs/spatial-phase
     - id: standing-wave
       skill: 固定端弦的驻波
       en: 'A string of length $0.90\,\mathrm m$ is fixed at both ends and vibrates in its third harmonic. Find the wavelength.'
@@ -346,6 +351,7 @@
       hint: '把第三谐波画成三个相邻的波腹。相邻波节的距离是半个波长。'
       solution: '固定端都是波节。第三谐波沿弦长有三个半波长，$0.90=3\lambda/2$，所以 $\lambda=0.60\,\mathrm m$。'
       fix: '每相邻两个波节之间只有半个波长。先数弦上有几个半波长。'
+      variant: cie-superposition/node-gap
     - id: diffraction
       skill: 孔径对衍射角的影响
       en: 'A water wave of fixed wavelength $\lambda$ passes through a gap. Which gap width produces the greatest spreading past the gap?'
@@ -364,6 +370,7 @@
       hint: '先扣掉整数个波长。剩余的半波长对应什么相位关系？'
       solution: '路程差 $\tfrac32\lambda$ 等于一个整波长再加半波长，等效相位差为 $\pi$。等振幅的两列波反相叠加，完全相消。'
       fix: '同相波源中，半奇数个波长的路程差对应相消。整数个波长的路程差对应相长。'
+      variant: cie-superposition/residual-amplitude
 
 - id: ap-statistics
   title: 概率、抽样与推断
@@ -416,3 +423,288 @@
       hint: '解释时先写明假定原假设成立，再说明什么样的结果被计入概率。'
       solution: '在原假设成立时，得到与观测值一样极端或更极端的检验统计量的概率为 $0.032$。双侧检验要按所用检验的两侧极端程度定义计算。'
       fix: '写 p 值时同时保留原假设成立和至少同样极端这两个条件。'
+
+
+- id: cie-wave-graphs
+  title: 波形读图与波速
+  course: Cambridge 9702 · AS Physics
+  subject: physics
+  format: graph
+  description: 分辨位置图和时间图，从波峰、过零点和两帧位移读出波的量。
+  papers: /publications/?q=9702
+  lab: /physics-lab/#standing-wave
+  lab_label: 观察行波如何形成驻波
+  questions:
+    - id: wavelength-graph
+      skill: 在位置图上读波长
+      en: 'The graph shows vertical displacement against position at a fixed instant. Find the wavelength in metres.'
+      zh: '图中给出同一时刻的竖直位移与位置。求波长，单位为米。'
+      unit: m
+      answer: 2
+      graph:
+        caption: 某一时刻的位移–位置图
+        x: {label: x (m), ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]}
+        y: {label: y (cm), ticks: [-4, -2, 0, 2, 4]}
+        curves:
+          - {name: 波形, wave: {amplitude: 4, period: 2, crest: 0.5}}
+        description: '横轴为位置，纵轴为竖直位移。连续两个波峰分别在 $x=0.5\,\mathrm m$ 和 $x=2.5\,\mathrm m$，波峰的纵坐标均为 $4\,\mathrm{cm}$。'
+      hint: '在横轴上找连续两个波峰的位置。'
+      solution: '相邻波峰的横坐标差为 $2.5-0.5=2.0\,\mathrm m$，这就是波长。$4\,\mathrm{cm}$ 是波峰相对平衡位置的高度，即振幅。'
+      fix: '先看横轴是位置还是时间。位置图上，相邻同相位点的横向距离给出波长。'
+    - id: frequency-graph
+      skill: 从毫秒时间轴算频率
+      en: 'The graph shows displacement against time for one particle. Calculate the frequency in hertz.'
+      zh: '图中给出一个质点的位移随时间的变化。求频率，单位为赫兹。'
+      unit: Hz
+      answer: 125
+      graph:
+        caption: 一个质点的位移–时间图
+        x: {label: t (ms), ticks: [0, 2, 4, 6, 8, 10, 12, 14, 16]}
+        y: {label: y (mm), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: 质点位移, wave: {amplitude: 2, period: 8, crest: 2}}
+        description: '横轴为毫秒，纵轴为毫米。相邻的两个位移极大值分别出现在 $t=2\,\mathrm{ms}$ 和 $t=10\,\mathrm{ms}$。'
+      hint: '先用相邻波峰的时间差求周期，再换成秒。'
+      solution: '周期为 $T=10-2=8\,\mathrm{ms}=0.008\,\mathrm s$。所以 $f=1/T=125\,\mathrm{Hz}$。'
+      fix: '横轴若用毫秒，先换成秒再取倒数。用毫秒直接取倒数会差三个数量级。'
+      variant: cie-waves/wave-speed
+    - id: spatial-phase
+      skill: 从位置图确定相位差
+      en: 'At this instant, particles $P$ and $Q$ are at $x=0.20\,\mathrm m$ and $x=0.60\,\mathrm m$. Find the magnitude of their smaller phase difference in degrees.'
+      zh: '此刻质点 $P$、$Q$ 分别位于 $x=0.20\,\mathrm m$ 和 $x=0.60\,\mathrm m$。求二者较小相位差的大小，用度表示。'
+      unit: '°'
+      answer: 90
+      graph:
+        caption: 同一时刻的位移–位置图
+        x: {label: x (m), ticks: [0, 0.4, 0.8, 1.2, 1.6, 2, 2.4]}
+        y: {label: y (cm), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: 行波, wave: {amplitude: 2, period: 1.6, crest: 0}}
+        description: '波峰在 $x=0$ 和 $x=1.60\,\mathrm m$，两个波峰之间波形完成一次重复。'
+      hint: '先从图读出波长，计算两点间距占一个波长的比例。'
+      solution: '图上 $\lambda=1.60\,\mathrm m$，两点相距 $0.60-0.20=0.40\,\mathrm m$。相位差为 $360^\circ(0.40/1.60)=90^\circ$。'
+      fix: '从图上读波长，再用横坐标差除以波长。两个质点的竖直位移差不能代替位置差。'
+      variant: cie-waves/phase
+    - id: particle-motion
+      skill: 从过零处切线判断质点方向
+      en: 'Positive displacement is vertically upward. In which direction is the particle moving at $t=2\,\mathrm s$?'
+      zh: '约定竖直向上为位移正方向。$t=2\,\mathrm s$ 时，图中的这个质点朝哪个方向运动？'
+      options: ['Upward（向上）', 'Downward（向下）', 'To the right（向右）', 'Instantaneously at rest（瞬时静止）']
+      answer: 1
+      graph:
+        caption: 一个质点的位移–时间图
+        x: {label: t (s), ticks: [0, 1, 2, 3, 4, 5]}
+        y: {label: y (cm), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: 质点位移, wave: {amplitude: 2, period: 4, crest: 1}}
+        description: '质点在 $t=1\,\mathrm s$ 位于波峰，$t=2\,\mathrm s$ 过零，$t=3\,\mathrm s$ 到达波谷。'
+      hint: '查看这一刻前后，竖直位移是增大还是减小。'
+      solution: '时间图在 $t=2\,\mathrm s$ 处向下穿过横轴，斜率为负，即竖直速度为负，质点向下运动。'
+      fix: '位移为零说明质点经过平衡位置。运动方向要由位移–时间图的斜率判断。'
+    - id: shift-speed
+      skill: 从两帧波形的水平移动读波速
+      en: 'The curves show the same wave $0.10\,\mathrm s$ apart. The wave travels in the positive $x$ direction and advances by less than one wavelength. Find the wave speed.'
+      zh: '两条曲线是同一列波相隔 $0.10\,\mathrm s$ 的位置图。波沿 $x$ 正方向传播，这段时间移动小于一个波长。求波速。'
+      unit: m/s
+      answer: 5
+      graph:
+        caption: 同一列波在两个时刻的位置图
+        x: {label: x (m), ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3]}
+        y: {label: y (cm), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: 先拍摄, wave: {amplitude: 2, period: 2, crest: 0.5}}
+          - {name: 后拍摄, wave: {amplitude: 2, period: 2, crest: 1}}
+        description: '第一帧左侧波峰在 $x=0.5\,\mathrm m$，第二帧对应波峰在 $x=1.0\,\mathrm m$。两条曲线波长相同。'
+      hint: '追踪同一个波峰在两帧里的横坐标。'
+      solution: '一个波峰向右从 $0.5\,\mathrm m$ 移到 $1.0\,\mathrm m$，所以 $v=\frac{1.0-0.5}{0.10}=5.0\,\mathrm{m\,s^{-1}}$。'
+      fix: '两帧位置图的波速对应波形的水平移动。纵坐标是质点相对于平衡位置的位移。'
+      variant: cie-waves/wave-speed
+
+- id: cie-superposition
+  title: 波的叠加、驻波与干涉
+  course: Cambridge 9702 · AS Physics
+  subject: physics
+  format: graph
+  description: 叠加带符号的位移，读波节、相位差和干涉条纹。
+  papers: /publications/?q=9702
+  lab: /physics-lab/#interference
+  lab_label: 在物理实验室观察干涉条纹
+  questions:
+    - id: pulse-addition
+      skill: 在同一点叠加两个脉冲
+      en: 'The curves show two pulses at the same instant. Find the resultant displacement at $x=2\,\mathrm m$, taking upward displacement as positive.'
+      zh: '两条曲线表示同一时刻的两个脉冲。以向上为正，求 $x=2\,\mathrm m$ 处的合位移。'
+      unit: cm
+      answer: 1
+      graph:
+        caption: 两脉冲在同一时刻重叠
+        x: {label: x (m), ticks: [0, 1, 2, 3, 4]}
+        y: {label: y (cm), ticks: [-3, -2, -1, 0, 1, 2, 3, 4]}
+        curves:
+          - {name: 脉冲 A, points: [[0, 0], [1, 0], [2, 3], [3, 0], [4, 0]]}
+          - {name: 脉冲 B, points: [[0, 0], [1, 0], [2, -2], [3, 0], [4, 0]]}
+        description: '两脉冲都在 $x=2\,\mathrm m$ 达到各自的极值。此处 A 的纵坐标为 $+3\,\mathrm{cm}$，B 的纵坐标为 $-2\,\mathrm{cm}$。'
+      hint: '在同一个横坐标下读取两条曲线，给位移保留正负号。'
+      solution: '在 $x=2\,\mathrm m$ 处，叠加得到 $y=(+3)+(-2)=+1\,\mathrm{cm}$，方向向上。'
+      fix: '叠加时要在同一位置、同一时刻把位移带符号相加。'
+      variant: cie-superposition/residual-amplitude
+    - id: residual-amplitude
+      skill: 判断反相而不等振幅的叠加
+      en: 'The graph shows the displacements at one point due to two overlapping waves. What is the amplitude of the resultant motion?'
+      zh: '图中两条曲线分别表示两列波在同一位置引起的位移。合振动的振幅是多少？'
+      options: ['$0\,\mathrm{cm}$', '$1\,\mathrm{cm}$', '$2\,\mathrm{cm}$', '$4\,\mathrm{cm}$']
+      answer: 2
+      graph:
+        caption: 两列波在同一点引起的位移
+        x: {label: t (s), ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3]}
+        y: {label: y (cm), ticks: [-3, -2, -1, 0, 1, 2, 3]}
+        curves:
+          - {name: 波 A, wave: {amplitude: 3, period: 2, crest: 0}}
+          - {name: 波 B, wave: {amplitude: 1, period: 2, crest: 1}}
+        description: 'A 的振幅为 $3\,\mathrm{cm}$，B 的振幅为 $1\,\mathrm{cm}$。两者周期均为 $2\,\mathrm s$，A 到达波峰时 B 到达波谷。'
+      hint: 'A 达到峰值时，B 的位移是什么？两列波一直反相。'
+      solution: '两列波同频反相，合振动的振幅为两振幅之差 $3-1=2\,\mathrm{cm}$。例如 $t=0$ 时合位移为 $3+(-1)=2\,\mathrm{cm}$。'
+      fix: '反相时先比较振幅。等幅才会完全相消。'
+      variant: cie-waves/path-difference
+    - id: node-gap
+      skill: 从驻波的相邻波节求半波长
+      en: 'Both ends of the string are fixed. The curve shows a standing wave at the instant when the antinodes have their greatest displacement. Find the wavelength of the component travelling waves.'
+      zh: '弦的两端固定。图为各波腹达到最大位移时的驻波。求形成驻波的行波波长。'
+      unit: m
+      answer: 0.8
+      graph:
+        caption: 驻波在波腹位移达到极值时的形状
+        x: {label: x (m), ticks: [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2]}
+        y: {label: y (cm), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: 弦的瞬时形状, wave: {amplitude: 2, period: 0.8, crest: 0.2}}
+        description: '弦在 $x=0$、$0.4$、$0.8$、$1.2\,\mathrm m$ 有节点。波腹在相邻节点的中间。'
+      hint: '相邻两个波节之间形成半个波长。'
+      solution: '相邻波节间距为 $0.40\,\mathrm m$，所以 $\lambda=2(0.40)=0.80\,\mathrm m$。整段弦长 $1.20\,\mathrm m$ 恰好包含三个半波长。'
+      fix: '在驻波图上先找相邻波节，再把波节间距乘二。'
+      variant: cie-waves/standing-wave
+    - id: coherence
+      skill: 用时间图辨认恒定的相位差
+      en: 'These sinusoidal signals continue with the relationship shown. Which feature of the graphs shows that the signals are coherent?'
+      zh: '两列正弦信号始终保持图中的关系。图中什么特征说明它们是相干的？'
+      options: ['They have the same amplitude.（振幅相同）', 'Their phase difference remains constant.（相位差恒定）', 'They always have the same displacement.（任何时刻位移均相同）', 'Their phase difference increases with time.（相位差随时间增大）']
+      answer: 1
+      graph:
+        caption: 同一点接收到的两路信号
+        x: {label: t (s), ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3]}
+        y: {label: y (cm), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: 信号 A, wave: {amplitude: 2, period: 2, crest: 0.5}}
+          - {name: 信号 B, wave: {amplitude: 1, period: 2, crest: 1}}
+        description: 'A 的两个连续峰值时刻为 $0.5\,\mathrm s$ 和 $2.5\,\mathrm s$，B 的为 $1.0\,\mathrm s$ 和 $3.0\,\mathrm s$。两者峰值高度不同。'
+      hint: '比较第一对波峰和第二对波峰的时间差。'
+      solution: '两信号周期相同，每组对应波峰始终相差 $0.5\,\mathrm s$。这对应恒定相位差 $360^\circ(0.5/2)=90^\circ$，所以信号相干。'
+      fix: '判断相干性要看相位差是否随时间保持恒定。'
+    - id: fringe-spacing
+      skill: 从强度图读条纹间距并求波长
+      en: 'The graph shows intensity across a double-slit pattern. The slit separation is $0.20\,\mathrm{mm}$ and the screen distance is $1.20\,\mathrm m$. Using the small-angle approximation, find the wavelength in nanometres.'
+      zh: '图中给出双缝干涉屏上的光强分布。两缝间距为 $0.20\,\mathrm{mm}$，屏距为 $1.20\,\mathrm m$。按小角近似求波长，单位为纳米。'
+      unit: nm
+      answer: 500
+      graph:
+        caption: 双缝干涉在屏上的光强分布
+        x: {label: x (mm), ticks: [-6, -3, 0, 3, 6]}
+        y: {label: 相对光强, ticks: [0, 0.5, 1, 1.5, 2]}
+        curves:
+          - {name: 光强, wave: {amplitude: 1, period: 3, crest: 0, offset: 1}}
+        description: '横轴是屏上位置，光强最大值依次出现在 $x=-6,-3,0,3,6\,\mathrm{mm}$。'
+      hint: '相邻亮纹的间距从两个光强峰值读出。计算前统一用米。'
+      solution: '条纹间距 $w=3.0\times10^{-3}\,\mathrm m$。由 $w=\lambda D/a$，可得 $\lambda=\frac{(3.0\times10^{-3})(2.0\times10^{-4})}{1.20}=5.0\times10^{-7}\,\mathrm m=500\,\mathrm{nm}$。'
+      fix: '读相邻两个亮纹的中心距。亮纹到相邻暗纹的距离是条纹间距的一半。'
+
+- id: ap-calculus-graphs
+  title: 从图像读导数与积分
+  course: AP Calculus AB / BC
+  subject: math
+  format: graph
+  description: 在同一组题里练斜率、导数变号、凹凸性、有符号面积与累积量。
+  papers: /publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86
+  lab: /year-archive/#secant-tangent
+  lab_label: 在数学实验室观察割线变成切线
+  questions:
+    - id: line-slope
+      skill: 从函数图像读一段直线的斜率
+      en: 'The graph of $f$ is piecewise linear. Find $f^\prime(-1)$.'
+      zh: '图中 $f$ 由两段直线组成。求 $f^\prime(-1)$。'
+      answer: 2
+      graph:
+        caption: 函数 f 的图像
+        x: {label: x, ticks: [-2, -1, 0, 1, 2]}
+        y: {label: f(x), ticks: [-1, 0, 1, 2, 3, 4]}
+        curves:
+          - {name: f, points: [[-2, -1], [0, 3], [2, 1]]}
+        description: '相邻顶点 $(-2,-1)$、$(0,3)$、$(2,1)$ 用直线连接。'
+      hint: '找到 $x=-1$ 所在的线段。用该段的纵坐标变化除以横坐标变化。'
+      solution: '$x=-1$ 处位于 $(-2,-1)$ 与 $(0,3)$ 之间，因此 $f^\prime(-1)=\frac{3-(-1)}{0-(-2)}=2$。'
+      fix: '题目给的是函数图，导数要读切线斜率。折线的每个直线段内部可直接用端点求斜率。'
+    - id: critical-point
+      skill: 从导数图像判断局部极小
+      en: 'The graph shown is $f^\prime$, the derivative of $f$. Where does $f$ have a local minimum in the interior of the plotted interval?'
+      zh: '图中画出的是 $f$ 的导数 $f^\prime$。在所画区间的内部，$f$ 在哪里取得局部极小值？'
+      options: ['$x=-1$', '$x=0$', '$x=1$', '$x=2$']
+      answer: 3
+      graph:
+        caption: 导函数 f′ 的图像
+        x: {label: x, ticks: [-2, -1, 0, 1, 2, 3]}
+        y: {label: f′(x), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: f′, points: [[-2, 1], [-1, 0], [0.5, -1.5], [2, 0], [3, 1]]}
+        description: '导数在 $x=-1$ 从正变负，在 $x=2$ 从负变正。两个交点之间的图像位于横轴下。'
+      hint: '哪个过零点对应原函数先减后增？'
+      solution: '在 $x=2$ 的左侧，$f^\prime$ 为负，在右侧为正。因此 $f$ 先减后增，在 $x=2$ 处取得局部极小值。'
+      fix: '使用导数图时，局部极小看导数从负到正。导数图的最低点描述的是最负的斜率。'
+      variant: ap-derivatives/sign-change
+    - id: concavity
+      skill: 同时检查递增和向上凹
+      en: 'The graph shows $f^\prime$. On which open interval is $f$ both increasing and concave up?'
+      zh: '给出导函数 $f^\prime$ 的图像。$f$ 在哪个开区间内既递增又向上凹？'
+      options: ['$(0,2)$', '$(2,4)$', '$(4,6)$', '$(0,6)$']
+      answer: 0
+      graph:
+        caption: 导函数 f′ 的图像
+        x: {label: x, ticks: [0, 1, 2, 3, 4, 5, 6]}
+        y: {label: f′(x), ticks: [0, 1, 2, 3, 4]}
+        curves:
+          - {name: f′, points: [[0, 1], [2, 3], [4, 3], [6, 1]]}
+        description: '导数在 $(0,2)$ 从 $1$ 线性增到 $3$，在 $(2,4)$ 恒为 $3$，在 $(4,6)$ 从 $3$ 线性降到 $1$。'
+      hint: '先检查导数的正负，再检查导数是在上升还是下降。'
+      solution: '三段的 $f^\prime$ 均为正，所以 $f$ 都递增。只有 $(0,2)$ 上 $f^\prime$ 递增，即该段斜率越来越大，$f$ 向上凹。'
+      fix: '原函数的单调性读导数的符号，原函数的凹凸性读导数的变化方向。两项要分别判断。'
+    - id: signed-area
+      skill: 从函数图像累计有符号面积
+      en: 'The figure shows the graph of $f$. Evaluate $\int_0^6 f(x)\,\mathrm dx$.'
+      zh: '根据 $f$ 的图像求 $\int_0^6 f(x)\,\mathrm dx$。'
+      answer: 4
+      graph:
+        caption: 函数 f 的图像
+        x: {label: x, ticks: [0, 1, 2, 3, 4, 5, 6]}
+        y: {label: f(x), ticks: [-2, -1, 0, 1, 2]}
+        curves:
+          - {name: f, points: [[0, -2], [2, 0], [4, 2], [6, 2]]}
+        description: '图像由线段连接 $(0,-2)$、$(2,0)$、$(4,2)$ 和 $(6,2)$。'
+      hint: '分成横轴下的三角形、横轴上的三角形和矩形。'
+      solution: '前两个区域的有符号面积为 $-\frac12\cdot2\cdot2=-2$ 和 $\frac12\cdot2\cdot2=2$，彼此抵消。最后一个矩形贡献 $2\cdot2=4$，积分值为 $4$。'
+      fix: '曲线在横轴下时相应面积贡献负值。计算定积分要累计有符号面积。'
+      variant: ap-integrals/distance
+    - id: accumulation-slope
+      skill: 从图像读累积函数的瞬时变化率
+      en: 'Let $A(x)=\int_0^x f(t)\,\mathrm dt$, where the graph shows $f$. Find $A^\prime(3)$.'
+      zh: '设 $A(x)=\int_0^x f(t)\,\mathrm dt$，图中给出 $f$。求 $A^\prime(3)$。'
+      options: ['$0$', '$2$', '$4$', '$8$']
+      answer: 2
+      graph:
+        caption: 被积函数 f 的图像
+        x: {label: x, ticks: [0, 1, 2, 3, 4, 5, 6]}
+        y: {label: f(x), ticks: [0, 1, 2, 3, 4, 5]}
+        curves:
+          - {name: f, points: [[0, 0], [2, 4], [4, 4], [6, 0]]}
+        description: '从 $(0,0)$ 沿直线上升到 $(2,4)$，水平到 $(4,4)$，随后沿直线下降到 $(6,0)$。'
+      hint: '微积分基本定理把累积函数的导数变成被积函数在上限处的值。'
+      solution: '由微积分基本定理，$A^\prime(3)=f(3)$。在 $x=3$ 处从图上读到的纵坐标为 $4$，因此 $A^\prime(3)=4$。'
+      fix: '先看题目问累积量还是累积量的变化率。累积量读面积，瞬时变化率读上限处被积函数的值。'
+      variant: ap-integrals/variable-limit

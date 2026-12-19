@@ -309,6 +309,71 @@
 .practice-page .practice-local { margin-top: 16px; font-size: .9rem; }
 .practice-page .allen-tex mjx-container { max-width: 100%; }
 
+.practice-plot {
+  --practice-series-first: #11796d;
+  --practice-series-second: #8051ab;
+  padding: 12px 13px 4px;
+  margin: 13px 0 6px;
+  border: 1px solid var(--allen-line);
+  border-radius: 11px;
+  background: var(--allen-soft);
+}
+
+[data-theme="dark"] .practice-plot {
+  --practice-series-first: #87debf;
+  --practice-series-second: #d1acef;
+}
+
+.practice-plot figcaption { color: var(--allen-ink); font-weight: 680; }
+.practice-plot-axes,
+.practice-plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 5px 0 2px;
+  padding: 0;
+  color: var(--allen-muted);
+  font-size: .84rem;
+}
+
+.practice-plot-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(198px, 30vw, 255px);
+  margin-top: 2px;
+}
+
+.practice-plot-legend { list-style: none; }
+.practice-plot-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.practice-plot-legend li::before {
+  content: "";
+  width: 22px;
+  border-top: 2px solid var(--practice-series-first);
+}
+
+.practice-plot-legend li[data-series="1"]::before {
+  border-top-color: var(--practice-series-second);
+  border-top-style: dashed;
+}
+
+.practice-plot .practice-disclosure { margin-block: 0; }
+.practice-plot .practice-disclosure summary { padding-block: 7px; }
+.practice-plot .practice-disclosure[open] > p { background: var(--allen-surface); }
+.practice-plot-slider { display: grid; gap: 4px; margin: 1px 4px 3px; }
+.practice-plot-slider input { width: 100%; min-height: 34px; accent-color: var(--allen-primary); cursor: pointer; }
+.practice-plot-values {
+  display: block;
+  margin: 0 4px 9px;
+  color: var(--allen-ink);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1060px) {
   .practice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -1,4 +1,5 @@
 import {setMath} from "./math-renderer.mjs?v=school3";
+import {mountPracticePlot} from "./practice-plot.mjs?v=1";
 import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs";
 import {dateKey, isDue, newReview, readReviews, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
 
@@ -108,6 +109,7 @@ function startPractice(page) {
   const topicCards = [...catalog.querySelectorAll("[data-topic]")];
   const notice = $("[data-storage-notice]");
   const memory = new Map();
+  let disposePlot;
   let storage = true;
   let topics;
   try {
@@ -151,9 +153,21 @@ function startPractice(page) {
       : Promise.resolve().then(apply);
   }
 
-  function papersLink(topic) {
+  function localLink(label, path) {
     const base = new URL(page.dataset.siteRoot, location.href);
-    return link("找本课程的官方资料", new URL(topic.papers.slice(1), base).href);
+    return link(label, new URL(path.slice(1), base).href);
+  }
+
+  function papersLink(topic) {
+    return localLink("找本课程的官方资料", topic.papers);
+  }
+
+  function variantLink(question) {
+    if (!question.variant) return null;
+    const [topicId, questionId] = question.variant.split("/");
+    const target = topics.get(topicId)?.questions.find(item => item.id === questionId);
+    if (!target || target === question) return null;
+    return link("练一道同考点题", "#variant/" + topicId + "/" + questionId, "allen-button allen-button-outline");
   }
 
   function refreshCatalog() {
@@ -167,10 +181,11 @@ function startPractice(page) {
       const action = card.querySelector("[data-topic-link]");
       action.textContent = full ? "查看小结" : progress.attempted ? "继续练习" : "开始练习";
       action.setAttribute("aria-label", action.textContent + " " + topic.title);
-      card.querySelector("[data-topic-progress]").textContent = full
+      const work = full
         ? "已答对 " + progress.correct + " / " + topic.questions.length
         : progress.attempted ? "已作答 " + progress.attempted + " / " + topic.questions.length
         : topic.questions.length + " 题";
+      card.querySelector("[data-topic-progress]").textContent = (topic.format === "graph" ? "读图 · " : "") + work;
       if (!full && progress.last > (recent?.last ?? 0)) recent = {topic, last: progress.last};
     }
     $("[data-topic-total]").textContent = finished + " / " + topics.size;
@@ -189,12 +204,20 @@ function startPractice(page) {
     $("[data-practice-overview]").hidden = false;
   }
 
-  function fillGuide(topic, responses, question, replay) {
+  function fillGuide(topic, responses, question, mode) {
     guide.replaceChildren();
-    if (replay) {
+    const heading = mode === "review" ? "按期复做" : mode === "variant" ? "同考点变式" : "本组进度";
+    guide.setAttribute("aria-label", heading);
+    if (mode === "review") {
       guide.append(create("h2", "", "按期复做"),
         create("p", "", "到期的错题提交后会更新复习日期。使用提示后可在次日再练。"),
         link("返回错题本", page.dataset.reviewUrl));
+      return;
+    }
+    if (mode === "variant") {
+      guide.append(create("h2", "", "同考点变式"),
+        create("p", "", "独立完成这一题，再用解析检查刚才的方法。"),
+        link("进入完整专题", topicUrl(topic)));
       return;
     }
     const progress = progressFor(topic, responses);
@@ -219,6 +242,7 @@ function startPractice(page) {
     guide.append(create("h2", "", "本组进度"), label, meter, steps);
     if (question) {
       if (progress.attempted) guide.append(link("查看本组小结", topicUrl(topic, "result")));
+      if (topic.lab) guide.append(localLink(topic.lab_label, topic.lab));
       guide.append(papersLink(topic));
     }
   }
@@ -271,12 +295,13 @@ function startPractice(page) {
       }));
     }
     actions.append(papersLink(topic));
+    if (topic.lab) actions.append(localLink(topic.lab_label, topic.lab));
     panel.append(actions, status);
     area.replaceChildren(panel);
-    fillGuide(topic, responses, null, false);
+    fillGuide(topic, responses);
   }
 
-  function showQuestion(topic, question, replay, responses) {
+  function showQuestion(topic, question, mode, responses) {
     const skeleton = $("[data-question-template]").content.cloneNode(true);
     area.replaceChildren(skeleton);
     const q = selector => area.querySelector(selector);
@@ -286,10 +311,12 @@ function startPractice(page) {
     const answerActions = q("[data-answer-actions]");
     const answerField = form.elements.namedItem("numeric");
     const step = topic.questions.indexOf(question) + 1;
-    q("[data-question-skill]").textContent = (replay ? "错题复做" : "第 " + step + " 题") + " · " + question.skill;
+    const label = mode === "review" ? "错题复做" : mode === "variant" ? "同考点变式" : "第 " + step + " 题";
+    q("[data-question-skill]").textContent = label + " · " + question.skill;
     math(q("[data-prompt]"), question.en);
     math(q("[data-translation]"), question.zh);
     math(q("[data-hint]"), question.hint);
+    if (question.graph) disposePlot = mountPracticePlot(q("[data-question-plot]"), question.graph, math);
     q("[data-choice-group]").hidden = !question.options;
     q("[data-number-group]").hidden = Boolean(question.options);
     q("[data-unit]").textContent = question.unit ?? "";
@@ -336,17 +363,23 @@ function startPractice(page) {
       q("[data-fix]").textContent = question.fix;
       answerActions.hidden = true;
       answerError.textContent = "";
-      if (replay) {
+      if (mode === "review") {
         resultActions.append(link("返回错题本", page.dataset.reviewUrl, "allen-button"));
+      } else if (mode === "variant") {
+        resultActions.append(link("进入完整专题", topicUrl(topic), "allen-button"));
       } else {
         const next = progressFor(topic, current).remaining[0];
         resultActions.append(link(next ? "继续答题" : "查看本组小结", topicUrl(topic, next ? next.id : "result"), "allen-button"));
+      }
+      if (mode !== "variant") {
+        const variant = variantLink(question);
+        if (variant) resultActions.append(variant);
       }
       if (result !== "correct" || response.hint) {
         resultActions.append(button("加入错题本", control => addReviewQuestions(topic, [question], reviewStatus, control)));
       }
       feedback.hidden = false;
-      fillGuide(topic, current, question, replay);
+      fillGuide(topic, current, question, mode);
       if (focus) verdict.focus();
     }
 
@@ -362,9 +395,9 @@ function startPractice(page) {
       checking = true;
       const response = {answer, hint: hintUsed || hintBox.open, checkedAt: Date.now()};
       try {
-        if (replay) {
+        if (mode) {
           giveFeedback(response, responses, true);
-          await recordReplay(topic, question, response, reviewStatus);
+          if (mode === "review") await recordReplay(topic, question, response, reviewStatus);
           return;
         }
         const current = await updateResponses(topic, existing =>
@@ -378,19 +411,21 @@ function startPractice(page) {
 
     form.addEventListener("submit", event => { event.preventDefault(); submit(false); });
     q("[data-skip]").addEventListener("click", () => submit(true));
-    if (!replay && responses[question.id]) {
+    if (!mode && responses[question.id]) {
       checking = true;
       giveFeedback(responses[question.id], responses, false);
-    } else fillGuide(topic, responses, question, replay);
+    } else fillGuide(topic, responses, question, mode);
   }
 
   function showRoute(focus = false) {
+    disposePlot?.();
+    disposePlot = undefined;
     const [first, second, third] = location.hash.slice(1).split("/");
-    const replay = first === "review";
-    const topic = topics.get(replay ? second : first);
-    const id = replay ? third : second;
+    const mode = first === "review" || first === "variant" ? first : undefined;
+    const topic = topics.get(mode ? second : first);
+    const id = mode ? third : second;
     const item = topic?.questions.find(question => question.id === id);
-    const useSession = Boolean(topic && (!replay || item));
+    const useSession = Boolean(topic && (!mode || item));
     session.hidden = !useSession;
     catalog.hidden = useSession;
     if (!useSession) {
@@ -403,7 +438,7 @@ function startPractice(page) {
     const responses = loadResponses(topic);
     const question = item ?? progressFor(topic, responses).remaining[0];
     if (!question || id === "result") showSummary(topic, responses);
-    else showQuestion(topic, question, replay, responses);
+    else showQuestion(topic, question, mode, responses);
     if (focus) title.focus();
   }
 
@@ -414,7 +449,7 @@ function startPractice(page) {
       for (const item of filters) item.setAttribute("aria-pressed", String(item === control));
       let count = 0;
       for (const card of topicCards) {
-        card.hidden = chosen !== "all" && card.dataset.subject !== chosen;
+        card.hidden = chosen !== "all" && card.dataset.subject !== chosen && card.dataset.format !== chosen;
         count += Number(!card.hidden);
       }
       $("[data-filter-count]").textContent = "显示 " + count + " 个专题";

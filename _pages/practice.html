@@ -1,7 +1,7 @@
 ---
 layout: learning
 title: 专题练习
-description: 按课程练习数学、物理和统计学。每组五道原创题，含英文题面、中文题意、提示与逐题解析。
+description: 按课程练习数学、物理和统计学，支持图像读数、同考点变式、双语题面与逐题解析。
 permalink: /practice/
 author_profile: false
 practice: true
@@ -23,22 +23,23 @@ practice: true
     <noscript><p class="practice-empty">启用 JavaScript 即可作答、查看解析和保存练习进度。</p></noscript>
     <div class="practice-catalog-head">
       <h2>选一个专题</h2>
-      <div class="practice-filters" role="group" aria-label="筛选科目" data-practice-filters hidden>
+      <div class="practice-filters" role="group" aria-label="筛选专题" data-practice-filters hidden>
         <button type="button" data-filter="all" aria-pressed="true">全部</button>
         <button type="button" data-filter="math" aria-pressed="false">数学</button>
         <button type="button" data-filter="physics" aria-pressed="false">物理</button>
         <button type="button" data-filter="stats" aria-pressed="false">统计学</button>
+        <button type="button" data-filter="graph" aria-pressed="false">读图题</button>
       </div>
     </div>
     <p class="practice-filter-count" role="status" data-filter-count></p>
     <div class="practice-grid">
       {% for topic in site.data.practice %}
-      <article class="practice-topic" data-topic="{{ topic.id | escape }}" data-subject="{{ topic.subject | escape }}">
+      <article class="practice-topic" data-topic="{{ topic.id | escape }}" data-subject="{{ topic.subject | escape }}" data-format="{{ topic.format | escape }}">
         <p class="practice-course">{{ topic.course | escape }}</p>
         <h3>{{ topic.title | escape }}</h3>
         <p class="practice-topic-description">{{ topic.description | escape }}</p>
         <footer class="practice-topic-footer">
-          <span data-topic-progress>{{ topic.questions.size }} 题</span>
+          <span data-topic-progress>{% if topic.format == "graph" %}读图 · {% endif %}{{ topic.questions.size }} 题</span>
           <a class="practice-topic-link" href="#{{ topic.id | escape }}" data-topic-link aria-label="开始练习 {{ topic.title | escape }}">开始练习</a>
         </footer>
       </article>
@@ -68,6 +69,7 @@ practice: true
         <summary>查看中文题意</summary>
         <p data-translation></p>
       </details>
+      <div data-question-plot hidden></div>
       <form data-answer-form>
         <fieldset class="practice-options" data-choice-group>
           <legend>选择一个答案</legend>
