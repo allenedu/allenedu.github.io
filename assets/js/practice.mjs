@@ -1,3 +1,5 @@
+import {feedbackForm} from "./question-feedback.mjs";
+import {relatedQuestions} from "./exam-plan.mjs";
 import {mountQuestionImage} from "./catalog-content.mjs";
 import {loadPracticeCatalog} from "./practice-catalog.mjs";
 import {appendMath as math} from "./question-math.mjs?v=3";
@@ -191,14 +193,6 @@ async function startPractice(page) {
     return topic.papers
       ? localLink("找本课程的官方资料", topic.papers)
       : localLink("打开官方真题目录", "/publications/");
-  }
-
-  function variantLink(question) {
-    if (!question.variant) return null;
-    const [topicId, questionId] = question.variant.split("/");
-    const target = topics.get(topicId)?.questions.find(item => item.id === questionId);
-    if (!target || target === question) return null;
-    return link("练一道同考点题", "#variant/" + topicId + "/" + questionId, "allen-button allen-button-outline");
   }
 
   function refreshCatalog() {
@@ -427,6 +421,7 @@ async function startPractice(page) {
     feedbackLink.href = "mailto:" + page.dataset.feedbackEmail + "?subject="
       + encodeURIComponent("Allen智学题目反馈 · " + reference) + "&body=" + encodeURIComponent(details);
     feedbackLink.title = "打开邮件草稿，填写后由你发送";
+    form.after(feedbackForm(reference,page.dataset.catalog.split("?v=").at(-1)));
     math(q("[data-prompt]"), question.en);
     math(q("[data-translation]"), question.zh);
     math(q("[data-hint]"), question.hint);
@@ -494,9 +489,11 @@ async function startPractice(page) {
         const label = next ? "继续答题" : topic.taskRoute ? "查看任务小结" : "查看本组小结";
         resultActions.append(link(label, topicUrl(topic, next ? next.id : "result"), "allen-button"));
       }
-      if (mode !== "variant" && !topic.taskRoute) {
-        const variant = variantLink(question);
-        if (variant) resultActions.append(variant);
+      if (mode !== "variant" && !topic.taskRoute && (result !== "correct" || response.hint || question.variant)) {
+        for (const related of relatedQuestions(topics,reference,sourceQuestion)) {
+          resultActions.append(link(related.kind === "variant" ? "练一道同考点题" : "同专题 · " + related.title,
+            "#variant/" + related.ref,"allen-button allen-button-outline"));
+        }
       }
       if (result !== "correct" || response.hint) {
         const field = create("label", "practice-review-reason", "这题卡在哪里？");

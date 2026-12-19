@@ -56,6 +56,29 @@ sitemap: false
         <button class="study-minor" type="button" data-class-backup>下载教师备份</button>
         <label class="study-field">导入教师备份<input type="file" accept=".json,application/json" data-class-restore></label>
       </div>
+      <details class="classroom-report" data-cross-report>
+        <summary>筛选作业与生成家长周报</summary>
+        <form class="classroom-fields" data-teacher-filters>
+          <label class="study-field">班级<select name="group"><option value="">全部班级</option></select></label>
+          <label class="study-field">匿名学生编号<input name="code" maxlength="16" autocomplete="off"></label>
+          <label class="study-field">学科<select name="subject"><option value="">全部</option>
+            <option value="math">数学</option><option value="physics">物理</option><option value="stats">统计</option></select></label>
+          <label class="study-field">考试体系<select name="system"><option value="">全部</option><option value="ap">AP</option>
+            <option value="ib">IB</option><option value="alevel">A-Level</option><option value="other">其他</option></select></label>
+          <label class="study-field">截止日期起<input type="date" name="from"></label>
+          <label class="study-field">截止日期止<input type="date" name="to"></label>
+          <button type="button" class="study-minor" data-week-filter>近 7 天</button>
+          <button type="reset" class="study-minor">清除筛选</button>
+        </form>
+        <p class="hub-muted">日期按作业截止日筛选。学科和体系按题单归属匹配，成绩仍按整份作业计算。家长报告需同时指定班级和一个匿名编号，不能用来识别同班重新分配过的编号。</p>
+        <p role="status" data-cross-status></p><div data-cross-results></div>
+        <div class="study-actions">
+          <button type="button" class="study-minor" data-cross-csv>下载筛选结果 CSV</button>
+          <button type="button" class="study-minor" data-parent-preview>预览单人家长报告</button>
+          <button type="button" class="study-minor" data-parent-download disabled>下载家长报告</button>
+        </div>
+        <textarea data-parent-text rows="10" aria-label="仅含所选学生的家长报告" readonly hidden></textarea>
+      </details>
       <div data-class-reports></div>
     </section>
   </div>

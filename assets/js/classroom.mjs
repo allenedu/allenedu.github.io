@@ -1,3 +1,4 @@
+import {parentNote, reportingCSV, statusText, teacherReport, teacherSummary} from "./teacher-reports.mjs";
 import {mountQuestionImage} from "./catalog-content.mjs";
 import {indexQuestions} from "./adaptive-study.mjs";
 import {answerStatus} from "./practice-state.mjs?v=4";
@@ -9,7 +10,7 @@ import {copyTaskText} from "./task-state.mjs?v=1";
 import {loadPracticeCatalog} from "./practice-catalog.mjs";
 import {addSubmission, classBackupLimit, classFileLimit, classReport, createAssignment, gradesCSV, maxAssignments,
   maxQuestions, mergeTeacherBackup, openAssignment, parseRoster, readStudent, readTeacher, storeStudent,
-  studentKey, studentRecord, submissionFile, teacherKey} from "./classroom-model.mjs";
+  studentKey, studentRecord, submissionFile, teacherKey} from "./classroom-model.mjs?v=4";
 
 const root = document.querySelector("[data-classroom]");
 if (root) void start(root);
@@ -204,6 +205,7 @@ async function start(page) {
   });
 
   function renderReports() {
+    refreshCrossReport();
     reportArea.replaceChildren();
     if (readOnlyTeacher) {reportArea.append(el("p", "本机教师记录无法读取。", "study-empty")); return;}
     if (!teacher.length) {reportArea.append(el("p", "发布作业后，在这里导入答卷并查看班级数据。", "study-empty")); return;}
@@ -291,6 +293,37 @@ async function start(page) {
       const roster = el("details");
       roster.append(el("summary", "逐人查看"), table("作业成绩", ["匿名编号","班级","状态","得分"], report.students.map(row =>
         [row.code, row.group, row.submission ? row.late ? "逾期" : "按时" : "未导入", row.submission ? row.correct : "—"])));
+      const reviewForm = el("fieldset");
+      reviewForm.append(el("legend","教师复核"));
+      for (const row of report.students.filter(row=>row.submission)) {
+        const label = el("label",undefined,"classroom-check");
+        const checkbox = el("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = record.classified?.[row.code] === true;
+        label.append(checkbox,el("span",row.code+" · "+(checkbox.checked ? "已复核" : "待复核")));
+        checkbox.addEventListener("change",async ()=>{
+          const checked = checkbox.checked;
+          await handle(checkbox,async ()=>{
+            await changeTeacher(old=>old.map(item=>{
+              if (item.assignment.id!==assignment.id) return item;
+              if (!item.submissions.some(submission=>submission.code===row.code && submission.updatedAt===row.submission.updatedAt)) {
+                throw new Error("该答卷已更新，请重新核对。");
+              }
+              const classified={...item.classified};
+              if (checked) classified[row.code]=true;
+              else delete classified[row.code];
+              return {...item,classified};
+            }));
+            label.querySelector("span").textContent = row.code+" · "+(checked ? "已复核" : "待复核");
+            refreshCrossReport();
+            show(checked ? "已保存复核状态。" : "已改为待复核。");
+          });
+          const current = teacher.find(item=>item.assignment.id===assignment.id);
+          checkbox.checked = current?.classified?.[row.code] === true;
+        });
+        reviewForm.append(label);
+      }
+      if (reviewForm.children.length > 1) details.append(reviewForm);
       const remove = button("从本机移除这份作业", event => {
         if (!confirm("移除这份作业及本机成绩？如需保留，请先下载教师备份。")) return;
         void handle(event.currentTarget, async () => {
@@ -304,6 +337,57 @@ async function start(page) {
       reportArea.append(details);
     }
   }
+
+  const filters = $("[data-teacher-filters]");
+  const parent = $("[data-parent-text]");
+  const parentDownload = $("[data-parent-download]");
+  const crossStatus = $("[data-cross-status]");
+  const downloadFiltered = $("[data-cross-csv]");
+  let filtered = [];
+  function refreshCrossReport() {
+    parent.hidden = true;
+    parent.value = "";
+    parentDownload.disabled = true;
+    const oldGroup = filters.elements.group.value;
+    const names = [...new Set(teacher.flatMap(row=>row.roster.map(student=>student.group)))].sort();
+    filters.elements.group.replaceChildren(new Option("全部班级",""),...names.map(name=>new Option(name,name)));
+    if (names.includes(oldGroup)) filters.elements.group.value = oldGroup;
+    const input = Object.fromEntries(new FormData(filters));
+    input.code = input.code.trim().toUpperCase();
+    const badRange = input.from && input.to && input.from > input.to;
+    filtered = badRange || readOnlyTeacher ? [] : teacherReport(teacher,index,input);
+    const total = teacherSummary(filtered);
+    const area = $("[data-cross-results]");
+    area.replaceChildren();
+    downloadFiltered.disabled = !filtered.length;
+    if (badRange) {crossStatus.textContent = "开始日期应早于或等于结束日期。"; return;}
+    if (!filtered.length) {crossStatus.textContent = "此范围暂无作业记录。"; return;}
+    crossStatus.textContent = "应交 " + total.assigned + " 份 · 已收 " + total.submitted + " 份 · 已复核 " +
+      total.checked + " 份 · 完成率 " + percentage(total.submitted,total.assigned) +
+      " · 正确率 " + percentage(total.correct,total.total);
+    area.append(table("筛选后的作业",["作业","截止日期","班级","编号","批改状态","得分"],
+      filtered.map(row=>[row.title,row.due,row.group,row.code,statusText(row),row.submission ? row.correct+"/"+row.max : "—"])));
+  }
+  filters.addEventListener("input",refreshCrossReport);
+  filters.addEventListener("submit",event=>event.preventDefault());
+  filters.addEventListener("reset",()=>queueMicrotask(refreshCrossReport));
+  $("[data-week-filter]").addEventListener("click",()=>{
+    filters.elements.from.value = dateKey(new Date(),-6);
+    filters.elements.to.value = dateKey();
+    refreshCrossReport();
+  });
+  downloadFiltered.addEventListener("click",()=>download("Allen-筛选成绩-"+dateKey()+".csv",reportingCSV(filtered),"text/csv;charset=utf-8"));
+  $("[data-parent-preview]").addEventListener("click",()=>{
+    try {
+      parent.value = parentNote(filtered,filters.elements.code.value.trim().toUpperCase(),filters.elements.group.value);
+      parent.hidden = false;
+      parentDownload.disabled = false;
+      parent.focus();
+    } catch (error) {crossStatus.textContent = error.message;}
+  });
+  parentDownload.addEventListener("click",()=>{
+    if (parent.value && !parent.hidden) download("Allen-家长报告-"+dateKey()+".txt",parent.value,"text/plain;charset=utf-8");
+  });
 
   function renderStudentHistory() {
     history.replaceChildren();

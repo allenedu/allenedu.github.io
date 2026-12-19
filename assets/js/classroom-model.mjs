@@ -148,7 +148,13 @@ function validateClass(value) {
   const codes = new Set(roster.map(row => row.code));
   if (new Set(submissions.map(row => row.code)).size !== submissions.length ||
     submissions.some(row => !codes.has(row.code))) throw new Error("提交含重复或未知编号。");
-  return {assignment, roster, keys, submissions};
+  let classified;
+  if (value.classified !== undefined) {
+    if (!object(value.classified) || Object.entries(value.classified).some(([code,marked]) =>
+      marked !== true || !submissions.some(row=>row.code===code))) throw new Error("复核记录无效。");
+    classified = {...value.classified};
+  }
+  return classified ? {assignment, roster, keys, submissions, classified} : {assignment, roster, keys, submissions};
 }
 
 export function readTeacher(value) {
@@ -168,7 +174,13 @@ export function addSubmission(record, raw) {
     return {record, action: "conflict"};
   }
   if (candidate.updatedAt <= old.updatedAt) return {record, action: "duplicate"};
-  return {record: {...record, submissions: record.submissions.map(row => row.code === candidate.code ? candidate : row)}, action: "updated"};
+  const updated = {...record, submissions:record.submissions.map(row=>row.code===candidate.code ? candidate : row)};
+  if (updated.classified?.[candidate.code]) {
+    const classified = {...updated.classified};
+    delete classified[candidate.code];
+    updated.classified = classified;
+  }
+  return {record:updated,action:"updated"};
 }
 
 export function mergeTeacherBackup(current, input) {
@@ -187,7 +199,13 @@ export function mergeTeacherBackup(current, input) {
         if (candidate.action === "conflict") throw new Error("同一编号有两份不同的作答。本机数据已保留。");
         merged = candidate.record;
       }
-      result.set(id, merged);
+      const classified = {...merged.classified};
+      for (const [code, checked] of Object.entries(row.classified ?? {})) {
+        const imported = row.submissions.find(answer=>answer.code===code);
+        const saved = merged.submissions.find(answer=>answer.code===code);
+        if (checked && imported?.updatedAt === saved?.updatedAt) classified[code] = true;
+      }
+      result.set(id,Object.keys(classified).length ? {...merged,classified} : merged);
     }
   }
   if (result.size > maxAssignments) throw new Error("导入后会超过 15 份作业。请先备份并移除已归档作业。");

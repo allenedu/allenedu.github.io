@@ -1,3 +1,5 @@
+import {sprintPanel} from "./sprint-ui.mjs";
+import {checkinKey} from "./exam-plan.mjs";
 import {mountQuestionImage} from "./catalog-content.mjs";
 import {requestMath, renderMath} from "./math-renderer.mjs?v=study2";
 import {appendMath as math} from "./question-math.mjs?v=3";
@@ -10,7 +12,7 @@ import {indexQuestions, makeDiagnosis, currentStreak} from "./adaptive-study.mjs
 import {loadPracticeCatalog} from "./practice-catalog.mjs";
 import {studyPath} from "./study-path.mjs";
 import {loadMocks, mockEvidence, mockKey, scoreMock} from "./mock-state.mjs";
-import {backupLimit, exportBackup, parseBackup, reminderCalendar, restoreBackup} from "./study-backup.mjs?v=3";
+import {backupLimit, exportBackup, parseBackup, reminderCalendar, restoreBackup} from "./study-backup.mjs?v=4";
 
 const page = document.querySelector("[data-study-hub]");
 if (page) void startHub(page);
@@ -42,6 +44,7 @@ async function startHub(root) {
   let diagnosis = [];
   let mocks = {active: null, papers: []};
   let pathRows = [];
+  const renderSprint = sprintPanel(root,topics,practiceUrl,root.dataset.mockUrl,practiceUrl,refresh);
 
   function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -232,6 +235,19 @@ async function startHub(root) {
     const mockDates = new Set(mocks.papers.filter(paper => paper.finishedAt !== null)
       .map(paper => dateKey(new Date(paper.finishedAt))));
     const activity = safeRec(activityKey, {});
+    const finishedToday = mocks.papers.filter(paper=>paper.finishedAt!==null && dateKey(new Date(paper.finishedAt))===today);
+    const byCourse = new Map();
+    for (const topic of topics) {
+      const total = activity?.[today]?.[topic.id]?.attempts;
+      byCourse.set(topic.course,(byCourse.get(topic.course) ?? 0)+(Number.isSafeInteger(total) ? total : 0));
+    }
+    for (const paper of finishedToday) {
+      for (const course of new Set(paper.refs.map(ref=>questions.get(ref)?.topic.course).filter(Boolean))) {
+        byCourse.set(course,(byCourse.get(course) ?? 0)+1);
+      }
+    }
+    renderSprint({exam:plan.exam,today,diagnosis,byCourse,
+      attempts:(week.find(row=>row.day===today)?.attempts ?? 0)+finishedToday.length});
     const recent = Array.from({length: 56}, (_, i) => {
       const day = dateKey(new Date(), i - 55);
       return {day, active: Object.values(activity?.[day] ?? {}).some(row => row?.attempts > 0) || mockDates.has(day)};
@@ -616,7 +632,7 @@ async function startHub(root) {
   const fromPaper = new URLSearchParams(location.search).get("paper");
   if (fromPaper) paperForm.elements.namedItem("title").value = fromPaper.slice(0, 100);
   window.addEventListener("storage", event => {
-    if (event.key === null || [activityKey, favoritesKey, mockKey, paperLogKey, planKey, reviewStorageKey].includes(event.key)
+    if (event.key === null || [activityKey, favoritesKey, mockKey, paperLogKey, planKey, reviewStorageKey, checkinKey].includes(event.key)
       || event.key.startsWith(topicProgressPrefix)) refresh();
   });
   window.addEventListener("pageshow", refresh);

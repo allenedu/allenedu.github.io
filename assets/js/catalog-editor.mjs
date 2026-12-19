@@ -1,5 +1,8 @@
+import {mountQuestionFeedback} from "./question-feedback.mjs";
+import {prepareBatch} from "./catalog-audit.mjs";
+import {mountCatalogReview, verifyFormulas} from "./catalog-review-ui.mjs";
 import {indexQuestions} from "./adaptive-study.mjs?v=3";
-import {mountQuestionImage, practiceProblems, questionProblems} from "./catalog-content.mjs";
+import {mountQuestionImage, questionProblems} from "./catalog-content.mjs";
 import {loadPracticeCatalog} from "./practice-catalog.mjs";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
 import {appendMath} from "./question-math.mjs?v=3";
@@ -25,6 +28,8 @@ async function start(page) {
     check("题库无法读取，请刷新后重试。");
     return;
   }
+  mountCatalogReview(page, topics);
+  mountQuestionFeedback(page,index);
   const known = new URLSearchParams(location.search).get("question");
   for (const [ref,{topic,question}] of index) {
     const item = document.createElement("option");
@@ -77,12 +82,10 @@ async function start(page) {
     if (errors.length) throw new Error(errors.join("；"));
     const {topic, question: original} = index.get(query.value);
     if (mode.value === "edit" && question.id !== original.id) throw new Error("修改已发题目时，题目 ID 必须保持不变。");
-    const history = topic.questions.map(old => mode.value === "edit" && old.id === original.id ? question : old);
-    if (mode.value === "add") history.push(question);
-    const next = topics.map(item => item.id === topic.id ? {...item, questions:history} : item);
-    const problems = practiceProblems(next);
-    if (problems.length) throw new Error(problems.slice(0,5).join("；"));
-    return {next, question, topic};
+    if (mode.value === "edit" && JSON.stringify(question) === JSON.stringify(original)) return {next:topics,question,topic};
+    const result = prepareBatch(topics,{format:"allen-catalog-changes",version:1,baseVersion:page.dataset.release,
+      items:[{topic:topic.id,operation:mode.value,question,note:"单题编辑"}]},page.dataset.release);
+    return {next:result.topics,question,topic};
   }
 
   form.addEventListener("submit", async event => {
@@ -96,6 +99,7 @@ async function start(page) {
     const operation = mode.value;
     try {
       const {next,question,topic} = candidate();
+      await verifyFormulas([question]);
       if (question.image) {
         const url = new URL(question.image.src.slice(1), new URL(page.dataset.siteRoot, location.href));
         const result = await fetch(url, {method:"HEAD",credentials:"same-origin"});

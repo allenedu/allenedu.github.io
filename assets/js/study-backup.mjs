@@ -1,3 +1,4 @@
+import {checkinKey, mergeCheckins, readCheckins} from "./exam-plan.mjs";
 import {readResponses} from "./practice-state.mjs?v=4";
 import {dateKey, mergeReviews, readReviews, reviewStorageKey} from "./study-state.mjs?v=2";
 import {readTask, recentTaskKey, taskProgressPrefix} from "./task-state.mjs?v=1";
@@ -47,6 +48,7 @@ function normalizeRecords(raw, data, pairs, warnings, strict = false) {
 function verifyRecord(key, value, {topics, allTopics, index}) {
   if (key === reviewStorageKey) return readReviews(value);
   if (key === studentKey) return readStudent(value);
+  if (key === checkinKey) return readCheckins(value);
   if (key === favoritesKey) {
     if (!Array.isArray(value) || !value.every(ref => index.has(ref))) throw new TypeError("Invalid favorites");
     return [...new Set(value)];
@@ -117,7 +119,7 @@ function verifyRecord(key, value, {topics, allTopics, index}) {
 
 const dataFor = allTopics => ({topics: new Map(allTopics.map(topic => [topic.id, topic])), allTopics, index: indexQuestions(allTopics)});
 const known = key => key !== null && ([activityKey, favoritesKey, mockKey, paperLogKey, planKey,
-  recentTaskKey, reviewStorageKey, studentKey].includes(key) || [challengePrefix, taskProgressPrefix, topicProgressPrefix].some(prefix => key.startsWith(prefix)));
+  recentTaskKey, reviewStorageKey, studentKey, checkinKey].includes(key) || [challengePrefix, taskProgressPrefix, topicProgressPrefix].some(prefix => key.startsWith(prefix)));
 
 export function exportBackup(allTopics, storage = localStorage) {
   const data = dataFor(allTopics);
@@ -190,6 +192,7 @@ function combine(key, current, incoming) {
   }
   if (key === reviewStorageKey) return mergeReviews(current, incoming);
   if (key === studentKey) return mergeStudentRecords(current, incoming);
+  if (key === checkinKey) return mergeCheckins(current, incoming);
   if (key === favoritesKey) return [...new Set([...current, ...incoming])];
   if (key === paperLogKey) return mergeList(current, incoming).slice(0,2000);
   if (key === planKey) return {exam: current.exam || incoming.exam, examName: current.exam ? current.examName : incoming.examName,

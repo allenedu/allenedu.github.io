@@ -28,7 +28,7 @@ redirect_from:
       </div>
       <div class="allen-hero-visual">
         <span class="allen-doodle allen-doodle-one" aria-hidden="true" data-tex="\sum"></span><span class="allen-doodle allen-doodle-two" aria-hidden="true" data-tex="x^2+y^2"></span>
-        <div class="allen-illustration"><div class="allen-illustration-caption"><span class="allen-mini-mark" aria-hidden="true">✳</span><span>A LITTLE CURIOSITY. A WORLD OF POSSIBILITIES.</span></div><img src="{{ '/images/discussys.png' | relative_url }}" alt="学生们围坐在一起，讨论黑板上的数学问题" width="1024" height="546" fetchpriority="high"><div class="allen-illustration-bottom"><span>理解 · 探索 · 发现</span><span aria-hidden="true" data-tex="\infty"></span></div></div>
+        <div class="allen-illustration"><div class="allen-illustration-caption"><span class="allen-mini-mark" aria-hidden="true">✳</span><span>A LITTLE CURIOSITY. A WORLD OF POSSIBILITIES.</span></div><img src="{{ '/images/discussys.webp' | relative_url }}" alt="学生们围坐在一起，讨论黑板上的数学问题" width="684" height="364" fetchpriority="high" decoding="async"><div class="allen-illustration-bottom"><span>理解 · 探索 · 发现</span><span aria-hidden="true" data-tex="\infty"></span></div></div>
         <div class="allen-floating-note"><span class="allen-note-icon" aria-hidden="true">✦</span><div><strong>每一个「为什么」</strong><span>都可以成为进步的起点</span></div></div>
       </div>
     </div>

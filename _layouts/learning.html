@@ -25,39 +25,39 @@
     {% endif %}
     {% include allen-assets.html %}
     {% if page.study_hub or page.site_search or page.classroom or page.editor %}
-    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=2' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/study-hub.css?v=3' | relative_url }}">
     {% endif %}
     {% if page.study_hub %}
-    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=6' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/study-hub.mjs?v=3' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-hub.mjs?v=4' | relative_url }}"></script>
     {% endif %}
     {% if page.mock_exam %}
-    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=2' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=6' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/mock-exam.css?v=3' | relative_url }}">
     <script type="module" src="{{ '/assets/js/mock-exam.mjs?v=3' | relative_url }}"></script>
     {% endif %}
     {% if page.classroom or page.editor %}
-    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=6' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/classroom.css?v=3' | relative_url }}">
     {% endif %}
-    {% if page.classroom %}<script type="module" src="{{ '/assets/js/classroom.mjs?v=3' | relative_url }}"></script>{% endif %}
-    {% if page.editor %}<script type="module" src="{{ '/assets/js/catalog-editor.mjs?v=3' | relative_url }}"></script>{% endif %}
+    {% if page.classroom %}<script type="module" src="{{ '/assets/js/classroom.mjs?v=4' | relative_url }}"></script>{% endif %}
+    {% if page.editor %}<script type="module" src="{{ '/assets/js/catalog-editor.mjs?v=4' | relative_url }}"></script>{% endif %}
     {% if page.diagnostics == 'help' %}<script type="module" src="{{ '/assets/js/site-diagnostics.mjs?v=3' | relative_url }}"></script>{% endif %}
     {% if page.diagnostics == 'help' %}
-    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=2' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
     {% endif %}
     {% if page.site_search %}
     <script type="module" src="{{ '/assets/js/site-search.mjs?v=1' | relative_url }}"></script>
     {% endif %}
     {% if page.study_tools %}
-    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=2' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=3' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=4' | relative_url }}"></script>
     {% endif %}
     {% if page.practice %}
-    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=6' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/practice.mjs?v=6' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/practice.mjs?v=7' | relative_url }}"></script>
     {% endif %}
     {% if page.tasks %}
     <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">

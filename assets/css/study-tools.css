@@ -367,3 +367,12 @@
 .exam-filters { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
 .exam-filters .paper-filter-status { grid-column: 1 / -1; }
 .exam-more { display: block; margin: 18px auto 0; }
+
+@media print {
+  body:has([data-print-reviews]) > :not(main),
+  main:has([data-print-reviews]) > :not(:has([data-print-reviews])),
+  main :has(> [data-print-reviews]) > :not([data-print-reviews]),
+  [data-print-reviews] > :not([data-review-print-sheet]) { display: none !important; }
+  [data-print-reviews] { border: none; margin: 0; padding: 0; color: #111; }
+  [data-review-print-sheet] section { break-inside: avoid; margin-top: 1em; white-space: pre-wrap; }
+}

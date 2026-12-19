@@ -1,3 +1,4 @@
+import {printableReviews} from "./print-reviews.mjs";
 import {clockText, dateKey, isDue, mergeReviews, newReview, readReviews, readTimer, reasons,
   remainingTime, resetTimer, reviewResult, reviewStorageKey, subjects, toggleTimer, withReviewLock} from "./study-state.mjs?v=2";
 
@@ -253,7 +254,8 @@ function startReviews(root) {
   const fileField = $("[data-review-file]");
   const filters = Array.from(root.querySelectorAll("[data-review-filter]"));
   const dateFormat = new Intl.DateTimeFormat("zh-CN", {month:"long", day:"numeric"});
-  let entries = [], filter = "all", editing = null, today = dateKey(), persist = true;
+  let entries = [], visible = [], filter = "all", editing = null, today = dateKey(), persist = true;
+  printableReviews(root,()=>visible);
 
   function loadEntries() {
     if (!persist) return;
@@ -374,6 +376,8 @@ function startReviews(root) {
       && matchesQuery(normalize([entry.title, entry.note, reasons[entry.reason], subjects[entry.subject]].join(" ")), query));
     view.sort((a, b) => (a.next ?? "9999-12-31").localeCompare(b.next ?? "9999-12-31") || b.updatedAt - a.updatedAt);
     $("[data-due-count]").textContent = "待复习 " + entries.filter(item => isDue(item, today)).length + " 题";
+    visible = view;
+    $("[data-review-print]").disabled = !visible.length;
     list.replaceChildren(...view.map(makeCard));
     empty.hidden = view.length > 0;
     empty.textContent = entries.length === 0 ? "错题本还是空的。记一道你下次想独立做对的题。"
