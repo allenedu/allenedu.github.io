@@ -1,0 +1,33 @@
+---
+layout: learning
+title: 题库编辑与预览
+description: 预览双语题面、公式、答案、解析和本地题图库。
+permalink: /catalog-editor/
+editor: true
+needs_math: true
+noindex: true
+sitemap: false
+---
+<main id="main" class="allen-container allen-inner-main study-page classroom-page" data-catalog-editor
+  data-site-root="{{ '/' | relative_url }}"
+  data-catalog="{{ '/assets/data/practice.json' | relative_url }}?v={{ site.github.build_revision | default: site.data.catalog_release.version | escape }}" tabindex="-1">
+  <header class="allen-page-heading"><h1>题库编辑与预览</h1>
+    <p>打开现有题目，修改题面与解析，检查公式和图示，再下载供复核的题库更新。</p></header>
+  <p class="hub-muted">编辑在本页完成。下载后由维护者审查并提交到代码仓库。</p>
+  <noscript><p>开启 JavaScript 后可以预览与导出变更。</p></noscript>
+  <p class="classroom-status" role="status" data-editor-status></p>
+  <form class="study-surface classroom-form" data-editor-form hidden>
+    <label class="study-field">已有题目<select name="question"></select></label>
+    <label class="study-field">题目 JSON<textarea name="data" rows="14" maxlength="30000" required spellcheck="false"></textarea></label>
+    <div class="study-actions">
+      <button class="allen-button allen-button-small" type="submit">校验并预览</button>
+      <button class="study-minor" type="button" data-editor-export disabled>下载更新后的题库</button>
+    </div>
+    <section aria-label="题目预览" data-editor-preview></section>
+  </form>
+  <details class="study-surface classroom-details">
+    <summary>录入新题或管理图片</summary>
+    <p>新题须在所属专题使用新 ID。更新旧题、改变选项顺序或评分时，请保留既有数据和评分影响记录。段落内的公式用左右各一个美元符号包裹。</p>
+    <p>将自有或已获授权的 PNG、JPEG、WebP、AVIF 放在仓库 <code>images/questions/</code>。在题目添加 <code>image</code> 对象，填 <code>src</code>（例如 <code>/images/questions/graph.webp</code>）、<code>alt</code>、<code>width</code>、<code>height</code>。此处预览和检查已入库的图片。</p>
+  </details>
+</main>

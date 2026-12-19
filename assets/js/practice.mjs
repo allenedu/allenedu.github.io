@@ -1,4 +1,6 @@
-import {appendMath as math} from "./question-math.mjs";
+import {mountQuestionImage} from "./catalog-content.mjs";
+import {loadPracticeCatalog} from "./practice-catalog.mjs";
+import {appendMath as math} from "./question-math.mjs?v=3";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
 import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs?v=4";
 import {clockText, dateKey, isDue, newReview, readReviews, reasons, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
@@ -108,7 +110,7 @@ async function recordReplay(topic, question, response, status) {
   }
 }
 
-function startPractice(page) {
+async function startPractice(page) {
   const $ = selector => page.querySelector(selector);
   const catalog = $("[data-practice-catalog]");
   const session = $("[data-practice-session]");
@@ -126,7 +128,7 @@ function startPractice(page) {
   let storage = true;
   let topics;
   try {
-    const loaded = JSON.parse($("[data-practice-data]").textContent);
+    const loaded = await loadPracticeCatalog(page.dataset.catalog);
     topics = new Map(loaded.map(topic => [topic.id, topic]));
     if (!topics.size) throw new Error("Empty practice catalog");
   } catch (error) {
@@ -420,7 +422,7 @@ function startPractice(page) {
     });
     const feedbackLink = q("[data-question-report]");
     const details = ["题目：" + sourceTopic.title + " · " + sourceQuestion.skill,
-      "题号：" + reference, "链接：" + new URL("#variant/" + reference, location.href).href,
+      "题号：" + reference, "题库版本：" + page.dataset.catalog.split("?v=").at(-1), "链接：" + new URL("#variant/" + reference, location.href).href,
       "", "请描述问题（题面、答案、计算或排版）："].join("\n");
     feedbackLink.href = "mailto:" + page.dataset.feedbackEmail + "?subject="
       + encodeURIComponent("Allen智学题目反馈 · " + reference) + "&body=" + encodeURIComponent(details);
@@ -428,7 +430,9 @@ function startPractice(page) {
     math(q("[data-prompt]"), question.en);
     math(q("[data-translation]"), question.zh);
     math(q("[data-hint]"), question.hint);
+    mountQuestionImage(q("[data-question-plot]"), question.image, page.dataset.siteRoot);
     if (question.graph) disposePlot = mountPracticePlot(q("[data-question-plot]"), question.graph, math);
+    if (question.image) q("[data-question-plot]").hidden = false;
     q("[data-choice-group]").hidden = !question.options;
     q("[data-number-group]").hidden = Boolean(question.options);
     q("[data-unit]").textContent = question.unit ?? "";
@@ -624,4 +628,4 @@ function startPractice(page) {
 }
 
 const root = document.querySelector("[data-practice]");
-if (root) startPractice(root);
+if (root) void startPractice(root);

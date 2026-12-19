@@ -1,20 +1,30 @@
+import {mountQuestionImage} from "./catalog-content.mjs";
 import {requestMath, renderMath} from "./math-renderer.mjs?v=study2";
-import {appendMath as math} from "./question-math.mjs";
+import {appendMath as math} from "./question-math.mjs?v=3";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
 import {dateKey, isDue, readReviews, reasons, reviewStorageKey, subjects} from "./study-state.mjs?v=2";
 import {copyTaskText, recentTaskKey, taskFragment} from "./task-state.mjs?v=1";
 import {changePapers, changePlan, challengePrefix, csvCell, dayDistance, durationText, readLocal, weekActivity,
   activityKey, favoritesKey, paperLogKey, planKey, practiceEvidence, sampleRefs, topicProgressPrefix, topicStats} from "./learning-progress.mjs?v=2";
-import {indexQuestions, makeDiagnosis} from "./adaptive-study.mjs";
+import {indexQuestions, makeDiagnosis, currentStreak} from "./adaptive-study.mjs?v=3";
+import {loadPracticeCatalog} from "./practice-catalog.mjs";
+import {studyPath} from "./study-path.mjs";
 import {loadMocks, mockEvidence, mockKey, scoreMock} from "./mock-state.mjs";
-import {backupLimit, exportBackup, parseBackup, reminderCalendar, restoreBackup} from "./study-backup.mjs";
+import {backupLimit, exportBackup, parseBackup, reminderCalendar, restoreBackup} from "./study-backup.mjs?v=3";
 
 const page = document.querySelector("[data-study-hub]");
-if (page) startHub(page);
+if (page) void startHub(page);
 
-function startHub(root) {
+async function startHub(root) {
   const $ = selector => root.querySelector(selector);
-  const topics = JSON.parse($("[data-hub-topics-source]").textContent);
+  let topics;
+  try {topics = await loadPracticeCatalog(root.dataset.catalog);}
+  catch {
+    const notice = $("[data-hub-status]");
+    notice.textContent = "题库暂时无法读取。请刷新页面重试；本机学习记录已保留。";
+    notice.hidden = false;
+    return;
+  }
   const notes = JSON.parse($("[data-hub-notes-source]").textContent) ?? {};
   const questions = indexQuestions(topics);
   const practice = new URL(root.dataset.practiceUrl, location.href);
@@ -31,6 +41,7 @@ function startHub(root) {
   let report;
   let diagnosis = [];
   let mocks = {active: null, papers: []};
+  let pathRows = [];
 
   function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -123,6 +134,31 @@ function startHub(root) {
     if (!rows.length) list.append(node("li", "今天的站内题已有独立答对记录。可用小测检验保持情况。", "hub-muted"));
   }
 
+  function renderPath() {
+    const course = $("[data-path-course]").value;
+    pathRows = studyPath(diagnosis, topics, practiceUrl, new URL(root.dataset.mockUrl, location.href), course);
+    $("[data-path-results]").replaceChildren(...pathRows.map(row => {
+      const card = node("article", undefined, "hub-topic");
+      const mastery = row.seen ? "最近独立答对 " + row.independent + "/" + row.seen : "该考点暂无答题证据";
+      card.append(node("p", row.course, "practice-course"), node("h3", row.title), node("p", mastery),
+        node("p", "覆盖 " + row.seen + "/" + row.total + " · 到期 " + row.due + " · 答错或跳过 " + row.wrong
+          + " · 借助提示答对 " + row.assisted, "hub-muted"));
+      const counts = Object.entries(row.reasons).map(([reason, count]) => (reasons[reason] ?? "") + " " + count);
+      if (counts.length) card.append(node("p", "已记录的错因 " + counts.join(" · "), "hub-muted"));
+      if (row.steps.length) {
+        const steps = node("ol", undefined, "hub-path-steps");
+        for (const step of row.steps) {
+          const line = node("li");
+          line.append(link(step.label, step.href), node("span", " · " + step.explanation, "hub-muted"));
+          steps.append(line);
+        }
+        card.append(steps);
+      }
+      card.append(link("按这门课做考前小测", row.mock));
+      return card;
+    }));
+  }
+
   function renderTopics() {
     const state = $("[data-topic-subject]").value;
     const cards = topics.filter(topic => !state || state === topic.subject).map(topic => {
@@ -193,6 +229,17 @@ function startHub(root) {
     add("提交真题记录后可随周报导出。", "#paper-log", "记一次真题");
     const next = reviews.filter(entry => entry.next && entry.next > today).map(entry => entry.next).sort()[0];
     const active = week.filter(day => day.attempts > 0).length;
+    const mockDates = new Set(mocks.papers.filter(paper => paper.finishedAt !== null)
+      .map(paper => dateKey(new Date(paper.finishedAt))));
+    const activity = safeRec(activityKey, {});
+    const recent = Array.from({length: 56}, (_, i) => {
+      const day = dateKey(new Date(), i - 55);
+      return {day, active: Object.values(activity?.[day] ?? {}).some(row => row?.attempts > 0) || mockDates.has(day)};
+    });
+    const streak = currentStreak(recent, today, dateKey(new Date(), -1));
+    const days = recent.slice(-28).filter(row => row.active).length;
+    $("[data-study-streak]").textContent = "连续学习 " + (streak === 56 ? "56+" : streak) + " 天 · 近 28 天活跃 " + days
+      + " 天（提交专题或小测）" + (days >= 7 ? " · 已累计完成 7 天练习" : "");
     $("[data-due-next]").textContent = "过去七天练习 " + active + " 天"
       + (next ? " · 下个复习日 " + next : "");
   }
@@ -381,6 +428,7 @@ function startHub(root) {
     diagnosis = makeDiagnosis(topics, saved, snapshot.reviews, [...history, ...mockEvidence(mocks, questions)]);
     currentDay = dateKey();
     renderDiagnosis();
+    renderPath();
     renderToday();
     renderTopics();
     renderPlan();
@@ -445,6 +493,22 @@ function startHub(root) {
   });
 
   $("[data-topic-subject]").addEventListener("change", renderTopics);
+  $("[data-path-course]").addEventListener("change", renderPath);
+  $("[data-path-print]").addEventListener("click", () => {
+    const sheet = node("div");
+    for (const row of pathRows) {
+      const card = node("section");
+      card.append(node("h2", row.title), node("p", row.course + " · 覆盖 " + row.seen + "/" + row.total
+        + " · 独立答对 " + row.independent + " · 到期 " + row.due));
+      if (row.steps.length) {
+        const list = node("ol");
+        for (const step of row.steps) list.append(node("li", step.label + " · " + step.explanation));
+        card.append(list);
+      }
+      sheet.append(card);
+    }
+    void print("薄弱考点与复习路径", sheet);
+  });
   $("[data-favorite-copy]").addEventListener("click", async () => {
     const fragment = taskFragment("我的收藏题单", Array.from(selected));
     if (!fragment) return;
@@ -463,6 +527,7 @@ function startHub(root) {
       const prompt = node("p");
       math(prompt, question.en);
       row.append(prompt);
+      mountQuestionImage(row, question.image, root.dataset.siteRoot);
       if (question.graph) {
         const chart = node("div", undefined, "hub-print-chart");
         plots.push([chart, question.graph]);

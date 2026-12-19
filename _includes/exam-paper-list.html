@@ -1,6 +1,7 @@
 <section class="paper-directory exam-directory" id="exam-pairs" data-exam-directory aria-labelledby="exam-pairs-title">
   <h2 id="exam-pairs-title">按年份与卷别找真题</h2>
   <p>每条记录配对同一场次的试题和评分标准。未编入的课程或场次可继续查下方的考试局总目录。</p>
+  <p class="paper-guide">来源目录版本 {{ site.data.catalog_release.version | escape }} · 核对日期 <time datetime="{{ site.data.catalog_release.checked_on | escape }}">{{ site.data.catalog_release.checked_on | escape }}</time>。各卷均附考试局入口。</p>
   <form class="paper-filters study-surface exam-filters" data-exam-filters hidden>
     <label class="study-field"><span>搜索课程或卷号</span><input name="q" type="search" maxlength="100" placeholder="例如 9702/11、Calculus AB"></label>
     <label class="study-field"><span>考试体系</span><select name="system"><option value="">全部</option><option value="ap">AP</option><option value="alevel">A-Level</option></select></label>

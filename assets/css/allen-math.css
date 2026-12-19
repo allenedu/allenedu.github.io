@@ -35,3 +35,8 @@
 .allen-site :is(.practice-panel, .hub-note, .mock-explanation, .allen-course-body)
   mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .allen-math-fallback .allen-site [data-tex] { overflow-wrap: anywhere; }
+.classroom-page :is(.practice-panel, .classroom-review, [data-editor-preview]) .allen-tex {
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}

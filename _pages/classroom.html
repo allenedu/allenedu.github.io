@@ -1,0 +1,62 @@
+---
+layout: learning
+title: 班级作业
+description: 领取站内作业、提交结果，或在教师台查看班级学情。
+permalink: /classroom/
+classroom: true
+needs_math: true
+noindex: true
+sitemap: false
+---
+<main id="main" class="allen-container allen-inner-main study-page classroom-page" data-classroom
+  data-site-root="{{ '/' | relative_url }}"
+  data-catalog="{{ '/assets/data/practice.json' | relative_url }}?v={{ site.github.build_revision | default: site.data.catalog_release.version | escape }}" tabindex="-1">
+  <header class="allen-page-heading">
+    <h1>班级作业</h1>
+    <p>用专题题库布置作业、收集答卷，查看学生容易失分的考点。</p>
+  </header>
+  <nav class="hub-jump" aria-label="班级作业导航"><a href="#student">学生答题</a><a href="#teacher">教师台</a><a href="{{ '/terms/#learning-data' | relative_url }}">学习数据说明</a></nav>
+  <noscript><p class="study-empty">开启 JavaScript 后可导入文件、作答和汇总成绩。</p></noscript>
+  <p class="classroom-status" role="status" data-class-status></p>
+  <div data-class-content hidden>
+    <section class="study-surface hub-card classroom-section" id="student" aria-labelledby="class-student-title">
+      <h2 id="class-student-title">学生答题</h2>
+      <p class="hub-muted">打开老师发来的作业 JSON，输入老师分配的匿名编号。完成后下载答卷文件，通过你们已有的渠道交给老师。</p>
+      <form class="classroom-fields" data-student-form>
+        <label class="study-field">作业文件<input type="file" name="assignment" accept=".json,application/json" required></label>
+        <label class="study-field">匿名编号<input type="text" name="code" maxlength="16" autocomplete="off" required></label>
+        <button class="allen-button allen-button-small" type="submit">打开作业</button>
+      </form>
+      <div data-student-history></div>
+      <div data-student-work></div>
+    </section>
+    <section class="study-surface hub-card classroom-section" id="teacher" aria-labelledby="class-teacher-title">
+      <h2 id="class-teacher-title">教师台</h2>
+      <p class="hub-muted">发布时只下载题单。请自行分发作业文件和匿名编号。名单、评分规则和导入的答卷保存在本浏览器。</p>
+      <details class="classroom-details" open>
+        <summary>布置一份作业</summary>
+        <form data-teacher-form>
+          <div class="classroom-fields">
+            <label class="study-field">作业名称<input name="title" maxlength="96" required></label>
+            <label class="study-field">截止日期<input name="due" type="date" min="2000-01-01" max="2100-12-31" required></label>
+          </div>
+          <label class="study-field">班级与匿名编号
+            <textarea name="roster" rows="3" maxlength="2800" required aria-describedby="class-roster-help"></textarea>
+          </label>
+          <p class="hub-muted" id="class-roster-help">每行一个班级，例如「甲班 | A01 A02」和「乙班 | B01 B02」。同一份作业上的编号须互不相同。请勿填写姓名或邮箱。</p>
+          <fieldset class="classroom-picker">
+            <legend>从题库选题（最多 15 道）</legend>
+            <p class="hub-muted" data-class-choice-count role="status"></p>
+            <div data-class-questions></div>
+          </fieldset>
+          <button class="allen-button allen-button-small" type="submit">生成并下载作业</button>
+        </form>
+      </details>
+      <div class="study-actions classroom-files">
+        <button class="study-minor" type="button" data-class-backup>下载教师备份</button>
+        <label class="study-field">导入教师备份<input type="file" accept=".json,application/json" data-class-restore></label>
+      </div>
+      <div data-class-reports></div>
+    </section>
+  </div>
+</main>

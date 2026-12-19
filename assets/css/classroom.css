@@ -1,0 +1,31 @@
+.classroom-page [data-class-content] { display: grid; gap: 1.35rem; }
+.classroom-page [data-class-status]:empty { display: none; }
+.classroom-status { color: var(--allen-primary); margin-block: .6rem !important; }
+.classroom-section { min-width: 0; overflow-wrap: anywhere; }
+.classroom-section > * + *, [data-class-reports] > * + *, [data-student-work] > * + * { margin-top: .9rem; }
+.classroom-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: .85rem; align-items: end; }
+.classroom-fields input, .classroom-page input[type="file"], .classroom-page textarea { width: 100%; min-width: 0; }
+.classroom-page textarea { padding: .55rem .7rem; background: var(--allen-page); color: var(--allen-ink); border: 1px solid var(--allen-line); border-radius: .6rem; }
+.classroom-details, .classroom-picker, .classroom-report, .classroom-review { border: 1px solid var(--allen-line); border-radius: .85rem; padding: .85rem; min-width: 0; }
+.classroom-details summary, .classroom-review summary { cursor: pointer; color: var(--allen-primary); }
+.classroom-picker { margin-block: 1rem; }
+.classroom-picker details { border-bottom: 1px solid var(--allen-line); padding: .35rem 0; }
+.classroom-check { display: flex; align-items: baseline; gap: .6rem; padding-block: .35rem; cursor: pointer; }
+.classroom-check input { flex: none; }
+.classroom-files { align-items: end; }
+.classroom-files > * { min-width: 0; max-width: 100%; }
+.classroom-report p, .classroom-review p { margin-block: .45rem; }
+.classroom-report > .study-actions { align-items: end; }
+.classroom-table-wrap { overflow-x: auto; }
+.classroom-table { width: 100%; border-collapse: collapse; font-size: .94rem; text-align: left; }
+.classroom-table :is(th, td) { border-bottom: 1px solid var(--allen-line); padding: .4rem; overflow-wrap: anywhere; }
+.classroom-table tr > :not(:first-child) { text-align: right; }
+.classroom-form { display: grid; gap: .85rem; }
+.classroom-form .practice-panel { min-width: 0; }
+.classroom-form .practice-options { padding-inline: 0; margin-block: .65rem; border: 0; }
+.classroom-form fieldset > p { margin-block: .45rem; }
+.classroom-form .practice-number input { width: min(100%, 20rem); }
+.classroom-page :is(button, a, input, select, summary) { scroll-margin-block: .65rem; }
+.classroom-page :is(select, summary, .classroom-table-wrap):focus-visible { outline: 3px solid var(--allen-primary); outline-offset: 2px; }
+@media (max-width: 760px) { .classroom-fields { grid-template-columns: 1fr; } .classroom-section, .classroom-details { padding: .7rem; } }
+@media print { .classroom-page :is(nav, button, [data-teacher-form], [data-student-form], .classroom-files) { display: none !important; } }

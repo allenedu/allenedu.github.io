@@ -412,3 +412,5 @@
 .practice-challenge-time { color: var(--allen-primary); font-weight: 700; }
 
 @media (max-width: 570px) { .practice-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.practice-figure { margin-block: .65rem; }
+.practice-figure img { max-width: min(100%, 40rem); height: auto; }

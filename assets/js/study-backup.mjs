@@ -5,6 +5,7 @@ import {activityKey, challengePrefix, dayDistance, favoritesKey, paperLogKey, pl
   readLocal} from "./learning-progress.mjs?v=2";
 import {mockKey, mockLimit, readMockBook, submitMock} from "./mock-state.mjs";
 import {indexQuestions} from "./adaptive-study.mjs";
+import {mergeStudentRecords, readStudent, studentKey} from "./classroom-model.mjs";
 
 export const backupLimit = 2000000;
 const recordId = /^[\w-]{1,100}$/;
@@ -45,6 +46,7 @@ function normalizeRecords(raw, data, pairs, warnings, strict = false) {
 
 function verifyRecord(key, value, {topics, allTopics, index}) {
   if (key === reviewStorageKey) return readReviews(value);
+  if (key === studentKey) return readStudent(value);
   if (key === favoritesKey) {
     if (!Array.isArray(value) || !value.every(ref => index.has(ref))) throw new TypeError("Invalid favorites");
     return [...new Set(value)];
@@ -115,7 +117,7 @@ function verifyRecord(key, value, {topics, allTopics, index}) {
 
 const dataFor = allTopics => ({topics: new Map(allTopics.map(topic => [topic.id, topic])), allTopics, index: indexQuestions(allTopics)});
 const known = key => key !== null && ([activityKey, favoritesKey, mockKey, paperLogKey, planKey,
-  recentTaskKey, reviewStorageKey].includes(key) || [challengePrefix, taskProgressPrefix, topicProgressPrefix].some(prefix => key.startsWith(prefix)));
+  recentTaskKey, reviewStorageKey, studentKey].includes(key) || [challengePrefix, taskProgressPrefix, topicProgressPrefix].some(prefix => key.startsWith(prefix)));
 
 export function exportBackup(allTopics, storage = localStorage) {
   const data = dataFor(allTopics);
@@ -187,6 +189,7 @@ function combine(key, current, incoming) {
     return incoming;
   }
   if (key === reviewStorageKey) return mergeReviews(current, incoming);
+  if (key === studentKey) return mergeStudentRecords(current, incoming);
   if (key === favoritesKey) return [...new Set([...current, ...incoming])];
   if (key === paperLogKey) return mergeList(current, incoming).slice(0,2000);
   if (key === planKey) return {exam: current.exam || incoming.exam, examName: current.exam ? current.examName : incoming.examName,

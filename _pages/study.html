@@ -1,5 +1,6 @@
 ---
 layout: learning
+diagnostics: study
 title: 学习台
 description: 看专题进度、做今日复习和真题、排备考计划，并导出给老师的学习反馈。
 permalink: /study/
@@ -7,7 +8,9 @@ author_profile: false
 study_hub: true
 needs_math: true
 ---
-<main id="main" class="allen-container allen-inner-main study-page hub" data-study-hub
+<main id="main" tabindex="-1" class="allen-container allen-inner-main study-page hub" data-study-hub
+  data-site-root="{{ '/' | relative_url }}"
+  data-catalog="{{ '/assets/data/practice.json' | relative_url }}?v={{ site.github.build_revision | default: site.data.catalog_release.version | escape }}"
   data-practice-url="{{ '/practice/' | relative_url }}"
   data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
   data-paper-url="{{ '/publications/' | relative_url }}" data-mock-url="{{ '/mock/' | relative_url }}">
@@ -19,17 +22,20 @@ needs_math: true
     <a class="allen-button allen-button-outline" href="{{ '/search/' | relative_url }}">搜索全站</a>
   </header>
   <nav class="hub-jump" aria-label="学习台内容">
+    <a href="#study-path">复习路径</a>
     <a href="#recommendations">薄弱点</a><a href="#topic-progress">专题进度</a><a href="#my-plan">我的计划</a>
     <a href="#question-list">收藏与题单</a><a href="#paper-log">真题记录</a><a href="#weekly">学习周报</a><a href="#backup">备份与提醒</a>
   </nav>
   <noscript><p class="study-empty">开启 JavaScript 后可以记录进度和制定计划。</p></noscript>
   <p class="hub-status" role="status" data-hub-status hidden></p>
   <div data-hub-content hidden>
+    <p class="hub-muted"><a class="allen-text-link" href="{{ '/classroom/' | relative_url }}">领取班级作业或打开教师台</a></p>
     <div class="hub-grid hub-top">
       <section class="study-surface hub-card" aria-labelledby="today-title">
         <h2 id="today-title">今天先做这些</h2>
         <ol class="hub-today" data-hub-today></ol>
         <p class="hub-muted" data-due-next></p>
+        <p class="hub-muted" data-study-streak></p>
       </section>
       <section class="study-surface hub-card" id="exam-countdown" aria-labelledby="exam-title">
         <h2 id="exam-title">考试倒计时</h2>
@@ -50,6 +56,17 @@ needs_math: true
       <p class="hub-muted">先排到期错题，再看最近一次作答。没有记录的考点归为待测。</p>
       <p class="hub-note-summary" data-diagnosis-totals></p>
       <ul class="hub-list hub-recommendations" data-diagnosis-list></ul>
+    </section>
+    <section class="study-surface hub-card" id="study-path" aria-labelledby="study-path-title">
+      <div class="hub-section-head"><h2 id="study-path-title">薄弱考点与复习路径</h2>
+        <button type="button" class="study-minor" data-path-print>打印报告 / PDF</button></div>
+      <p class="hub-muted">先复做已到期的题，再巩固答错或借助提示的题，最后补测。独立答对率按各题最近记录计算。</p>
+      <label class="study-field hub-narrow">按课程查看<select data-path-course>
+        <option value="">全部课程</option>
+        {% assign practice_courses = site.data.practice | map: 'course' | uniq %}
+        {% for course in practice_courses %}<option value="{{ course | escape }}">{{ course | escape }}</option>{% endfor %}
+      </select></label>
+      <div class="hub-topics" data-path-results></div>
     </section>
     <section class="study-surface hub-card" id="topic-progress" aria-labelledby="topic-title">
       <div class="hub-section-head"><h2 id="topic-title">课程考点与专题进度</h2><a class="allen-text-link" href="{{ '/teaching/' | relative_url }}">看课程大纲</a></div>
@@ -113,7 +130,7 @@ needs_math: true
     </section>
     <section class="study-surface hub-card" id="backup" aria-labelledby="backup-title">
       <h2 id="backup-title">学习数据备份与提醒</h2>
-      <p class="hub-muted">JSON 可在另一台设备合并恢复。导入时保留本机有效记录。日历文件包含复习和考试日期，可在自己的日历 App 设置提醒。</p>
+      <p class="hub-muted">学习备份包含本机学生作业，可在另一台设备合并。班级成绩在教师台单独备份。日历文件包含复习和考试日期，可在自己的日历 App 设置提醒。</p>
       <div class="study-actions">
         <button type="button" class="study-minor" data-study-export>下载学习备份 JSON</button>
         <button type="button" class="study-minor" data-study-import>导入学习备份</button>
@@ -125,6 +142,5 @@ needs_math: true
   </div>
   <div class="hub-print" data-hub-print aria-hidden="true"></div>
   <p class="hub-muted hub-storage">学习记录默认只保存在当前浏览器。清除站点数据或换设备前，可下载 JSON 备份。</p>
-  <script type="application/json" data-hub-topics-source>{{ site.data.practice | jsonify | replace: '<', '\u003c' }}</script>
   <script type="application/json" data-hub-notes-source>{{ site.data.study_notes | jsonify | replace: '<', '\u003c' }}</script>
 </main>

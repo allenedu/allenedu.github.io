@@ -1,13 +1,15 @@
 import {setMath} from "./math-renderer.mjs?v=study2";
 
+import {questionMathSegments} from "./catalog-content.mjs";
+
 export function appendMath(node, text = "") {
-  node.replaceChildren(...text.split("$").map((part, index) => {
-    if (index % 2 === 0) return document.createTextNode(part);
+  node.replaceChildren(...questionMathSegments(text).map(part => {
+    if (!part.math) return document.createTextNode(part.text);
     const formula = document.createElement("span");
     formula.className = "allen-tex";
-    formula.setAttribute("aria-label", part);
-    setMath(formula, part);
-    if (!formula.dataset.mathRendered) formula.textContent = part;
+    formula.setAttribute("aria-label", part.text);
+    setMath(formula, part.text);
+    if (!formula.dataset.mathRendered) formula.textContent = part.text;
     return formula;
   }));
 }

@@ -495,3 +495,4 @@ body.allen-site {
   :root { scroll-behavior: auto; }
   .allen-site *, .allen-site *::before, .allen-site *::after { transition: none !important; animation: none !important; }
 }
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }

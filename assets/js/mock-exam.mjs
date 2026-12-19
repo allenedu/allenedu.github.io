@@ -1,13 +1,15 @@
+import {mountQuestionImage} from "./catalog-content.mjs";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
-import {appendMath} from "./question-math.mjs";
+import {appendMath} from "./question-math.mjs?v=3";
 import {answerStatus, practiceReviewId} from "./practice-state.mjs?v=4";
 import {clockText, dateKey, newReview, readReviews, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
 import {readLocal, practiceEvidence, sampleRefs, topicProgressPrefix} from "./learning-progress.mjs?v=2";
-import {indexQuestions, makeDiagnosis, selectAdaptive} from "./adaptive-study.mjs";
+import {buildExam, examTopics, indexQuestions, makeDiagnosis, selectAdaptive} from "./adaptive-study.mjs?v=3";
+import {loadPracticeCatalog} from "./practice-catalog.mjs";
 import {changeMock, changeMocks, createMock, loadMocks, mockEvidence, mockKey, scoreMock, submitMock} from "./mock-state.mjs";
 
 const root = document.querySelector("[data-mock-page]");
-if (root) startMock(root);
+if (root) void startMock(root);
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -27,9 +29,16 @@ function link(label, href) {
   return a;
 }
 
-function startMock(page) {
+async function startMock(page) {
   const $ = selector => page.querySelector(selector);
-  const topics = JSON.parse($("[data-mock-data]").textContent);
+  let topics;
+  try {topics = await loadPracticeCatalog(page.dataset.catalog);}
+  catch {
+    const notice = $("[data-mock-status]");
+    notice.textContent = "题库暂时无法读取。请刷新页面重试；本机小测记录已保留。";
+    notice.hidden = false;
+    return;
+  }
   const index = indexQuestions(topics);
   const setup = $("[data-mock-setup]");
   const form = $("[data-mock-form]");
@@ -119,6 +128,7 @@ function startMock(page) {
     translation.append(element("summary", "查看中文题意"), translationText);
     const graph = element("div");
     section.append(heading, element("p", topic.course, "practice-course"), prompt, translation, graph);
+    mountQuestionImage(graph, question.image, page.dataset.siteRoot);
     const answer = element("fieldset", undefined, "practice-options");
     answer.append(element("legend", question.options ? "选择一个答案" : "填写数值" + (question.unit ? "（" + question.unit + "）" : "")));
     const current = paper.answers[ref];
@@ -272,10 +282,38 @@ function startMock(page) {
     resultHost.replaceChildren(result);
   }
 
+  const {subject, course, strategy, count, minutes} = form.elements;
+  const query = new URLSearchParams(location.search);
+  if (topics.some(topic => topic.course === query.get("course"))) course.value = query.get("course");
+  if (query.get("mode") === "exam") strategy.value = "exam";
+  const countOptions = [...count.options];
+  const offered = () => examTopics(topics, subject.value, course.value);
+
+  function syncCoverage() {
+    const selectedSubject = subject.value;
+    for (const option of [...course.options].slice(1)) {
+      option.disabled = !!selectedSubject && !topics.some(topic => topic.course === option.value && topic.subject === selectedSubject);
+    }
+    if (course.selectedOptions[0]?.disabled) course.value = "";
+    const group = offered();
+    const size = group.reduce((total, topic) => total + topic.questions.length, 0);
+    for (const option of countOptions) option.disabled = Number(option.value) > size;
+    if (count.selectedOptions[0]?.disabled) {
+      const option = [...countOptions].reverse().find(option => !option.disabled);
+      count.value = option?.value ?? "";
+    }
+    $("[data-mock-coverage]").textContent = "当前题库有 " + size + " 道可用题，覆盖 " + group.length + " 个专题。"
+      + (strategy.value === "exam" ? "试卷先覆盖不同专题，再补充同专题中的薄弱题。" : "");
+  }
+
+  for (const control of [subject, course, strategy]) control.addEventListener("change", syncCoverage);
+  syncCoverage();
+
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const {subject, strategy, count, minutes} = form.elements;
-    const available = [...index].filter(([, row]) => !subject.value || row.topic.subject === subject.value).map(([ref]) => ref);
+    const group = offered();
+    const options = new Set(group.map(topic => topic.id));
+    const available = [...index].filter(([, row]) => options.has(row.topic.id)).map(([ref]) => ref);
     const size = Number(count.value);
     if (available.length < size) {
       showMessage("所选学科只有 " + available.length + " 道可用题，请减少题数或扩大范围。");
@@ -285,14 +323,16 @@ function startMock(page) {
     try {
       const saved = new Map(topics.map(topic => [topic.id, readLocal(topicProgressPrefix + topic.id, {})]));
       const reviews = readReviews(readLocal(reviewStorageKey, []));
-      refs = strategy.value === "random" ? sampleRefs(available, size)
-        : selectAdaptive(makeDiagnosis(topics, saved, reviews, [...practiceEvidence(), ...mockEvidence(book, index)], dateKey()), size, subject.value);
+      const rows = makeDiagnosis(group, saved, reviews, [...practiceEvidence(), ...mockEvidence(book, index)], dateKey());
+      if (strategy.value === "random") refs = sampleRefs(available, size);
+      else if (strategy.value === "exam") refs = buildExam(rows, size);
+      else refs = selectAdaptive(rows, size);
     } catch {
       if (strategy.value === "adaptive") {
         showMessage("部分学习记录无法读取。可选择随机组卷继续练习。");
         return;
       }
-      refs = sampleRefs(available, size);
+      refs = strategy.value === "exam" ? buildExam(makeDiagnosis(group, new Map(), []), size) : sampleRefs(available, size);
     }
     const id = globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
     const start = form.querySelector("button[type=submit]");

@@ -1,5 +1,6 @@
 ---
 layout: learning
+diagnostics: practice
 title: 专题练习
 description: 按课程练习数学、物理和统计学，支持图像读数、同考点变式、双语题面与逐题解析。
 permalink: /practice/
@@ -7,7 +8,8 @@ author_profile: false
 practice: true
 needs_math: true
 ---
-<main id="main" class="allen-container allen-inner-main practice-page" data-practice
+<main id="main" tabindex="-1" class="allen-container allen-inner-main practice-page" data-practice
+  data-catalog="{{ '/assets/data/practice.json' | relative_url }}?v={{ site.github.build_revision | default: site.data.catalog_release.version | escape }}"
   data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
   data-tasks-url="{{ '/tasks/' | relative_url }}"
   data-study-url="{{ '/study/' | relative_url }}" data-feedback-email="{{ site.author.email | escape }}">
@@ -24,7 +26,7 @@ needs_math: true
         <a class="practice-resume" data-practice-resume hidden></a>
       </aside>
     </header>
-    <p class="practice-storage-copy">进度保存在当前浏览器。专题题目为 Allen智学 原创。官方真题和评分标准见考试局来源。</p>
+    <p class="practice-storage-copy">进度保存在当前浏览器。专题题目为 Allen智学 原创。官方真题和评分标准见考试局来源。<a class="allen-text-link" href="{{ '/catalog-editor/' | relative_url }}">题库编辑与预览</a></p>
     <noscript><p class="practice-empty">启用 JavaScript 即可作答、查看解析和保存练习进度。</p></noscript>
     <p class="practice-empty" data-task-invalid role="status" hidden>
       这条任务链接无法打开。可以<a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">重新选择学习任务</a>。
@@ -114,5 +116,4 @@ needs_math: true
       </section>
     </article>
   </template>
-  <script type="application/json" data-practice-data>{{ site.data.practice | jsonify | replace: '<', '\u003c' }}</script>
 </main>

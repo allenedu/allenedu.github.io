@@ -77,3 +77,5 @@
 .hub-recommendations .hub-row { grid-template-columns: minmax(0, 1fr) auto; }
 .hub-recommendations .hub-row a { display: inline-flex; align-items: center; min-height: 42px; }
 .hub-note-summary { color: var(--allen-primary); font-weight: 650; }
+.hub-path-steps { margin: .35rem 0; padding-inline-start: 1.25rem; }
+.hub-path-steps li + li { margin-top: .35rem; }

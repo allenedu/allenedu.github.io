@@ -3,6 +3,13 @@ import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=study2";
 (function () {
   "use strict";
   var root = document.documentElement;
+  if (root.dataset.diagnosticsPage && root.dataset.diagnosticsPage !== "help") {
+    try {
+      if (localStorage.getItem("allen-diagnostics-enabled-v1") === "yes") {
+        void import("./site-diagnostics.mjs?v=3").catch(() => {});
+      }
+    } catch { /* Statistics remain disabled when local storage is unavailable. */ }
+  }
   var themeButton = document.querySelector("[data-theme-toggle]");
   function updateThemeLabel() {
     if (themeButton) themeButton.setAttribute("aria-label", root.dataset.theme === "dark" ? "切换至浅色模式" : "切换至深色模式");

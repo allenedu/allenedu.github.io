@@ -63,3 +63,61 @@ export function selectAdaptive(rows, count, subject = "") {
   }
   return result;
 }
+
+export function examTopics(topics, subject = "", course = "") {
+  return topics.filter(topic => (!subject || topic.subject === subject) && (!course || topic.course === course));
+}
+
+export function buildExam(rows, count, random = Math.random) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.topic.id)) groups.set(row.topic.id, []);
+    groups.get(row.topic.id).push(row.ref);
+  }
+  const queue = [...groups.values()];
+  for (let i = queue.length - 1; i > 0; i--) {
+    const position = Math.floor(random() * (i + 1));
+    [queue[position], queue[i]] = [queue[i], queue[position]];
+  }
+  const result = [];
+  while (queue.length && result.length < count) {
+    const group = queue.shift();
+    result.push(group.shift());
+    if (group.length) queue.push(group);
+  }
+  return result;
+}
+
+export function topicDiagnosis(rows, topics) {
+  const groups = new Map(topics.map(topic => [topic.id, {
+    topic, total: 0, seen: 0, independent: 0, wrong: 0, assisted: 0, due: 0, path: [], reasons: {}
+  }]));
+  for (const row of rows) {
+    const data = groups.get(row.topic.id);
+    if (!data) continue;
+    data.total++;
+    data.seen += Number(row.known);
+    data.independent += Number(row.known && row.outcome === "correct");
+    data.wrong += Number(row.outcome === "missed");
+    data.assisted += Number(row.outcome === "assisted");
+    data.due += Number(row.status === "due");
+    if (row.status !== "correct" && data.path.length < 3) data.path.push(row);
+    if ((row.status === "due" || row.outcome === "missed") && row.review) {
+      const reason = row.review.reason;
+      data.reasons[reason] = (data.reasons[reason] ?? 0) + 1;
+    }
+  }
+  return [...groups.values()].sort((a,b) => b.due - a.due || b.wrong + b.assisted - a.wrong - a.assisted ||
+    Number(!a.seen) - Number(!b.seen));
+}
+
+export function currentStreak(week, today, yesterday) {
+  const latest = week.findIndex(({day,active}) => day === today && active);
+  let index = latest >= 0 ? latest : week.findIndex(({day}) => day === yesterday);
+  let days = 0;
+  while (index >= 0 && week[index].active) {
+    days++;
+    index--;
+  }
+  return days;
+}
