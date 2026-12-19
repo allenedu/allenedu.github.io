@@ -1,0 +1,90 @@
+---
+layout: learning
+title: 学习任务
+description: 选取现成练习或自选组题，生成可发给学生的任务链接。答题后可以查看并复制练习小结。
+permalink: /tasks/
+author_profile: false
+tasks: true
+---
+<main id="main" class="allen-container allen-inner-main practice-page task-page" data-task-page
+  data-practice-url="{{ '/practice/' | relative_url }}">
+  <header class="practice-intro">
+    <div class="allen-page-heading">
+      <h1>学习任务</h1>
+      <p>直接做一组练习，或从题库选题生成任务链接。做完可以复制小结，查看哪些知识点需要再练。</p>
+    </div>
+    <aside class="practice-overview task-overview" aria-label="学习入口">
+      <a class="allen-text-link" href="#build-task">自选组题</a>
+      <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}" data-task-review>打开错题本</a>
+      <a class="practice-resume" data-task-resume hidden>继续上次任务</a>
+    </aside>
+  </header>
+
+  <section class="task-section" aria-labelledby="task-ready-title">
+    <h2 id="task-ready-title">直接开始</h2>
+    <div class="task-sets">
+      {% for set in site.data.task_sets %}
+      <article class="practice-topic" data-subject="{{ set.subject | escape }}">
+        <p class="practice-course">{{ set.course | escape }}</p>
+        <h3>{{ set.title | escape }}</h3>
+        <p class="practice-topic-description">{{ set.description | escape }}</p>
+        <footer class="practice-topic-footer">
+          <span>{{ set.questions.size }} 题</span>
+          <div class="task-preset-actions">
+            <a class="practice-topic-link" href="{{ '/practice/' | relative_url }}#{{ set.topic | escape }}"
+              aria-label="开始 {{ set.title | escape }}" data-task-preset="{{ set.title | escape }}"
+              data-selection="{{ set.questions | join: ',' | escape }}">开始任务</a>
+            <button type="button" class="task-preset-copy" aria-label="复制 {{ set.title | escape }} 的任务链接" data-task-preset-copy hidden>复制链接</button>
+          </div>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="task-section task-builder" id="build-task" aria-labelledby="task-build-title">
+    <h2 id="task-build-title">自选组题</h2>
+    <p class="task-help">展开专题并勾选题目，可跨专题组合。生成的链接可以直接发给学生。</p>
+    <noscript><p class="task-help">开启 JavaScript 即可组题并生成任务链接。</p></noscript>
+    <form data-task-form hidden>
+      <label class="task-field">
+        <span>任务名称（可选）</span>
+        <input type="text" maxlength="60" name="title" placeholder="例如 9702 波动课后练习">
+      </label>
+      <div class="task-picker">
+        {% for topic in site.data.practice %}
+        <details class="task-group">
+          <summary>
+            <span>{{ topic.title | escape }}</span>
+            <small>{{ topic.course | escape }} · <span data-task-topic-count>{{ topic.questions.size }} 题</span></small>
+          </summary>
+          <div class="task-questions">
+            {% for question in topic.questions %}
+            <label>
+              <input type="checkbox" name="question" value="{{ topic.id | escape }}/{{ question.id | escape }}">
+              <span>{{ question.skill | escape }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+      <div class="allen-button-row task-actions">
+        <button class="allen-button" type="submit" data-task-generate disabled>生成任务链接</button>
+        <span class="task-help" role="status" data-task-count>已选 0 题</span>
+      </div>
+    </form>
+
+    <section class="task-share" data-task-share hidden aria-label="任务链接">
+      <label class="task-field">
+        <span>任务链接</span>
+        <input type="url" data-task-link readonly>
+      </label>
+      <div class="allen-button-row task-actions">
+        <button type="button" class="allen-button allen-button-small" data-task-copy>复制链接</button>
+        <a class="allen-text-link" data-task-open>打开任务</a>
+      </div>
+      <p class="task-help" data-task-status role="status"></p>
+    </section>
+  </section>
+</main>

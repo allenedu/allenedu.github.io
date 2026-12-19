@@ -1,0 +1,49 @@
+- title: 9702 波动与叠加课后练习
+  course: Cambridge AS Physics
+  subject: physics
+  description: 读波形、相位差和波速，再练脉冲叠加、驻波和干涉。
+  topic: cie-wave-graphs
+  questions:
+    - cie-wave-graphs/wavelength-graph
+    - cie-wave-graphs/frequency-graph
+    - cie-wave-graphs/spatial-phase
+    - cie-wave-graphs/particle-motion
+    - cie-wave-graphs/shift-speed
+    - cie-superposition/pulse-addition
+    - cie-superposition/residual-amplitude
+    - cie-superposition/node-gap
+    - cie-superposition/coherence
+    - cie-superposition/fringe-spacing
+- title: P4 空间直线巩固
+  course: Edexcel IAL Mathematics
+  subject: math
+  description: 从方向向量练到判点、夹角、交点与点线距离。
+  topic: p4-vectors
+  questions:
+    - p4-vectors/direction
+    - p4-vectors/point
+    - p4-vectors/angle
+    - p4-vectors/intersection
+    - p4-vectors/projection
+- title: AP 微积分读图
+  course: AP Calculus AB / BC
+  subject: math
+  description: 从函数图读斜率，从导数图判单调性和凹凸性，再算有符号面积。
+  topic: ap-calculus-graphs
+  questions:
+    - ap-calculus-graphs/line-slope
+    - ap-calculus-graphs/critical-point
+    - ap-calculus-graphs/concavity
+    - ap-calculus-graphs/signed-area
+    - ap-calculus-graphs/accumulation-slope
+- title: AP 统计推断基础
+  course: AP Statistics
+  subject: stats
+  description: 练随机分组、条件概率和二项分布，检查置信水平与 p 值的解释。
+  topic: ap-statistics
+  questions:
+    - ap-statistics/experiment
+    - ap-statistics/conditional
+    - ap-statistics/binomial
+    - ap-statistics/confidence
+    - ap-statistics/p-value

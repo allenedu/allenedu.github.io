@@ -5,6 +5,9 @@ main:
   - title: "专题练习"
     en: "Topic practice"
     url: /practice/
+  - title: "学习任务"
+    en: "Learning tasks"
+    url: /tasks/
   - title: "历年真题"
     en: "Past papers"
     url: /publications/

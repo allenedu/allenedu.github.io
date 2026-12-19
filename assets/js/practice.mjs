@@ -2,6 +2,7 @@ import {setMath} from "./math-renderer.mjs?v=school3";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
 import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs";
 import {dateKey, isDue, newReview, readReviews, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
+import {copyTaskText, readTask, recentTaskKey, taskProgressPrefix, taskReport} from "./task-state.mjs?v=1";
 
 function create(tag, className, text) {
   const node = document.createElement(tag);
@@ -35,8 +36,8 @@ function math(node, text) {
   node.replaceChildren(...parts);
 }
 
-const topicUrl = (topic, question = "") => "#" + topic.id + (question ? "/" + question : "");
-const progressKey = topic => "allen-practice-v1-" + topic.id;
+const topicUrl = (topic, question = "") => (topic.taskRoute ?? "#" + topic.id) + (question ? "/" + question : "");
+const progressKey = topic => topic.taskRoute ? taskProgressPrefix + topic.taskRoute : "allen-practice-v1-" + topic.id;
 
 function savedReviews() {
   return readReviews(JSON.parse(localStorage.getItem(reviewStorageKey) || "[]"));
@@ -55,15 +56,17 @@ async function addReviewQuestions(topic, questions, status, control) {
       const byId = new Map(current.map(entry => [entry.id, entry]));
       let count = 0;
       for (const question of questions) {
-        const id = practiceReviewId(topic, question);
+        const sourceTopic = question.origin?.topic ?? topic;
+        const item = question.origin?.question ?? question;
+        const id = practiceReviewId(sourceTopic, item);
         const saved = byId.get(id);
         if (saved?.next) continue;
         const entry = saved ? reviewResult(saved, false) : newReview({
-          title: topic.title + " · " + question.skill,
-          subject: topic.subject,
+          title: sourceTopic.title + " · " + item.skill,
+          subject: sourceTopic.subject,
           reason: "other",
-          note: question.fix,
-          source: {topic: topic.id, question: question.id}
+          note: item.fix,
+          source: {topic: sourceTopic.id, question: item.id}
         }, id);
         byId.set(id, entry);
         count++;
@@ -106,6 +109,7 @@ function startPractice(page) {
   const area = $("[data-question-area]");
   const guide = $("[data-session-guide]");
   const title = $("[data-session-title]");
+  const back = $("[data-practice-back]");
   const topicCards = [...catalog.querySelectorAll("[data-topic]")];
   const notice = $("[data-storage-notice]");
   const memory = new Map();
@@ -128,28 +132,34 @@ function startPractice(page) {
   }
 
   function loadResponses(topic) {
+    const key = progressKey(topic);
     if (storage) {
       try {
-        const raw = localStorage.getItem(progressKey(topic));
+        const raw = localStorage.getItem(key);
         const responses = readResponses(topic, raw ? JSON.parse(raw) : null);
-        memory.set(topic.id, responses);
+        memory.set(key, responses);
       } catch { unavailable(); }
     }
-    return memory.get(topic.id) ?? {};
+    return memory.get(key) ?? {};
   }
 
   function updateResponses(topic, change) {
+    const key = progressKey(topic);
     const apply = () => {
       const updated = change(loadResponses(topic));
-      memory.set(topic.id, updated);
+      memory.set(key, updated);
       if (storage) {
-        try { localStorage.setItem(progressKey(topic), JSON.stringify(updated)); }
+        try { localStorage.setItem(key, JSON.stringify(updated)); }
         catch { unavailable(); }
+        if (storage && topic.taskRoute) {
+          try { localStorage.setItem(recentTaskKey, topic.taskRoute); }
+          catch { /* Keep the answers saved even if the shortcut cannot be saved. */ }
+        }
       }
       return updated;
     };
     return navigator.locks
-      ? navigator.locks.request(progressKey(topic), apply)
+      ? navigator.locks.request(key, apply)
       : Promise.resolve().then(apply);
   }
 
@@ -159,7 +169,9 @@ function startPractice(page) {
   }
 
   function papersLink(topic) {
-    return localLink("找本课程的官方资料", topic.papers);
+    return topic.papers
+      ? localLink("找本课程的官方资料", topic.papers)
+      : localLink("打开官方真题目录", "/publications/");
   }
 
   function variantLink(question) {
@@ -240,8 +252,11 @@ function startPractice(page) {
       steps.append(step);
     }
     guide.append(create("h2", "", "本组进度"), label, meter, steps);
+    if (topic.taskRoute) guide.append(create("p", "", "任务进度保存在当前浏览器，可以稍后继续。"));
     if (question) {
-      if (progress.attempted) guide.append(link("查看本组小结", topicUrl(topic, "result")));
+      if (progress.attempted) {
+        guide.append(link(topic.taskRoute ? "查看任务小结" : "查看本组小结", topicUrl(topic, "result")));
+      }
       if (topic.lab) guide.append(localLink(topic.lab_label, topic.lab));
       guide.append(papersLink(topic));
     }
@@ -250,7 +265,7 @@ function startPractice(page) {
   function showSummary(topic, responses) {
     const progress = progressFor(topic, responses);
     const panel = create("article", "practice-panel practice-summary");
-    panel.append(create("h2", "", "本组小结"));
+    panel.append(create("h2", "", topic.taskRoute ? "任务小结" : "本组小结"));
     const measures = create("div", "practice-measures");
     for (const [value, label] of [[progress.attempted + " / " + topic.questions.length, "已作答"],
       [progress.correct, "答对"], [progress.independent, "无提示答对"]]) {
@@ -265,14 +280,15 @@ function startPractice(page) {
       const missed = create("ul", "practice-missed");
       for (const question of progress.review) {
         const item = create("li");
-        item.append(link(question.skill, topicUrl(topic, question.id)));
+        const label = question.origin ? question.origin.topic.title + " · " + question.skill : question.skill;
+        item.append(link(label, topicUrl(topic, question.id)));
         missed.append(item);
       }
       panel.append(missed);
     } else if (progress.attempted) {
       panel.append(create("p", "", progress.remaining.length
         ? "已作答的题都独立做对了，可以继续完成本组。"
-        : "本组已全部独立做对，可以练本课程的官方真题。"));
+        : "本组已全部独立做对，可以继续练对应课程的官方真题。"));
     }
     const actions = create("div", "allen-button-row practice-actions");
     const status = create("p", "practice-status");
@@ -283,7 +299,7 @@ function startPractice(page) {
     if (progress.remaining.length) {
       actions.append(link("继续答题", topicUrl(topic, progress.remaining[0].id), "allen-button allen-button-outline"));
     } else {
-      actions.append(button("重新练一组", async control => {
+      actions.append(button(topic.taskRoute ? "重做此任务" : "重新练一组", async control => {
         control.disabled = true;
         try {
           await updateResponses(topic, () => ({}));
@@ -294,9 +310,29 @@ function startPractice(page) {
         }
       }));
     }
+    let report;
+    if (topic.taskRoute && progress.attempted) {
+      report = create("textarea", "practice-task-report");
+      report.rows = 7;
+      report.readOnly = true;
+      report.hidden = true;
+      report.setAttribute("aria-label", "任务小结文本");
+      report.value = taskReport(topic, progress, new URL(topic.taskRoute, location.href).href);
+      actions.append(button("复制任务小结", async () => {
+        if (await copyTaskText(report.value)) {
+          status.textContent = "任务小结已复制。";
+        } else {
+          report.hidden = false;
+          report.focus();
+          report.select();
+          status.textContent = "已选中小结文本，可以手动复制。";
+        }
+      }));
+    }
     actions.append(papersLink(topic));
     if (topic.lab) actions.append(localLink(topic.lab_label, topic.lab));
     panel.append(actions, status);
+    if (report) panel.append(report);
     area.replaceChildren(panel);
     fillGuide(topic, responses);
   }
@@ -369,9 +405,10 @@ function startPractice(page) {
         resultActions.append(link("进入完整专题", topicUrl(topic), "allen-button"));
       } else {
         const next = progressFor(topic, current).remaining[0];
-        resultActions.append(link(next ? "继续答题" : "查看本组小结", topicUrl(topic, next ? next.id : "result"), "allen-button"));
+        const label = next ? "继续答题" : topic.taskRoute ? "查看任务小结" : "查看本组小结";
+        resultActions.append(link(label, topicUrl(topic, next ? next.id : "result"), "allen-button"));
       }
-      if (mode !== "variant") {
+      if (mode !== "variant" && !topic.taskRoute) {
         const variant = variantLink(question);
         if (variant) resultActions.append(variant);
       }
@@ -420,12 +457,14 @@ function startPractice(page) {
   function showRoute(focus = false) {
     disposePlot?.();
     disposePlot = undefined;
-    const [first, second, third] = location.hash.slice(1).split("/");
+    const [first, second, third, fourth] = location.hash.slice(1).split("/");
     const mode = first === "review" || first === "variant" ? first : undefined;
-    const topic = topics.get(mode ? second : first);
-    const id = mode ? third : second;
+    const taskRoute = first === "task";
+    const topic = taskRoute ? readTask(second, third, topics) : topics.get(mode ? second : first);
+    const id = taskRoute ? fourth : mode ? third : second;
     const item = topic?.questions.find(question => question.id === id);
     const useSession = Boolean(topic && (!mode || item));
+    $("[data-task-invalid]").hidden = !taskRoute || useSession;
     session.hidden = !useSession;
     catalog.hidden = useSession;
     if (!useSession) {
@@ -435,6 +474,8 @@ function startPractice(page) {
     }
     title.textContent = topic.title;
     $("[data-session-course]").textContent = topic.course;
+    back.textContent = taskRoute ? "返回学习任务" : "返回专题";
+    back.href = taskRoute ? page.dataset.tasksUrl : "#topics";
     const responses = loadResponses(topic);
     const question = item ?? progressFor(topic, responses).remaining[0];
     if (!question || id === "result") showSummary(topic, responses);

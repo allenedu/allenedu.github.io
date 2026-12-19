@@ -308,6 +308,18 @@
 .practice-empty, .practice-local { margin-top: 12px; color: var(--allen-muted); }
 .practice-page .practice-local { margin-top: 16px; font-size: .9rem; }
 .practice-page .allen-tex mjx-container { max-width: 100%; }
+.practice-task-report {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--allen-line);
+  border-radius: 8px;
+  background: var(--allen-soft);
+  color: var(--allen-ink);
+  font: inherit;
+  resize: vertical;
+}
 
 .practice-plot {
   --practice-series-first: #11796d;

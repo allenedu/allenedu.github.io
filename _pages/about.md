@@ -20,6 +20,7 @@ redirect_from:
         <div class="allen-button-row">
           <a class="allen-button" href="{{ '/practice/' | relative_url }}">做专题练习</a>
           <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+          <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
           <a class="allen-text-link" href="{{ '/portfolio/' | relative_url }}">计时与错题</a>
         </div>
         <div class="allen-hero-footnote"><span class="allen-check" aria-hidden="true">✓</span> 公益分享 <span aria-hidden="true">·</span> 免费开放 <span aria-hidden="true">·</span> 一起进步</div>

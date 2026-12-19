@@ -7,7 +7,8 @@ author_profile: false
 practice: true
 ---
 <main id="main" class="allen-container allen-inner-main practice-page" data-practice
-  data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}">
+  data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
+  data-tasks-url="{{ '/tasks/' | relative_url }}">
   <section id="topics" data-practice-catalog>
     <header class="practice-intro">
       <div class="allen-page-heading">
@@ -17,10 +18,14 @@ practice: true
       <aside class="practice-overview" aria-label="我的学习进度" data-practice-overview hidden>
         <div><span>已完成专题</span><strong data-topic-total>0 / {{ site.data.practice.size }}</strong></div>
         <div><span>今日待复习</span><a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}" data-review-count>打开错题本</a></div>
+        <div><span>学完做一组</span><a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a></div>
         <a class="practice-resume" data-practice-resume hidden></a>
       </aside>
     </header>
     <noscript><p class="practice-empty">启用 JavaScript 即可作答、查看解析和保存练习进度。</p></noscript>
+    <p class="practice-empty" data-task-invalid role="status" hidden>
+      这条任务链接无法打开。可以<a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">重新选择学习任务</a>。
+    </p>
     <div class="practice-catalog-head">
       <h2>选一个专题</h2>
       <div class="practice-filters" role="group" aria-label="筛选专题" data-practice-filters hidden>
@@ -48,7 +53,7 @@ practice: true
   </section>
 
   <section data-practice-session hidden>
-    <a class="allen-text-link practice-back" href="#topics">返回专题</a>
+    <a class="allen-text-link practice-back" href="#topics" data-practice-back>返回专题</a>
     <div class="practice-session-heading">
       <p class="practice-course" data-session-course></p>
       <h1 tabindex="-1" data-session-title></h1>
