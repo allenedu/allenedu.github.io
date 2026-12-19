@@ -27,7 +27,9 @@ export function readResponses(topic, stored) {
     const entry = stored?.[question.id];
     if (!entry || typeof entry.hint !== "boolean" || !Number.isSafeInteger(entry.checkedAt)
       || entry.checkedAt < 0 || answerStatus(question, entry.answer) === "invalid") continue;
-    result[question.id] = {answer: entry.answer, hint: entry.hint, checkedAt: entry.checkedAt};
+    const response = {answer: entry.answer, hint: entry.hint, checkedAt: entry.checkedAt};
+    if (Number.isSafeInteger(entry.durationMs) && entry.durationMs >= 0) response.durationMs = entry.durationMs;
+    result[question.id] = response;
   }
   return result;
 }

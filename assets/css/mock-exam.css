@@ -1,0 +1,17 @@
+.mock-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 10px; align-items: end; padding: 16px; }
+.mock-note, .mock-status { color: var(--allen-muted); font-size: .9rem; margin: 8px 0 !important; }
+.mock-status { border-inline-start: 3px solid var(--allen-primary); padding: 7px 12px !important; }
+.mock-steps { margin-block: 14px; }
+.mock-steps button { cursor: pointer; }
+.mock-actions { margin-block: 12px; }
+.mock-number { min-height: 44px; width: min(100%, 16rem); padding-inline: 10px; border: 1px solid var(--allen-line); border-radius: 8px; color: var(--allen-ink); background: var(--allen-surface); }
+.mock-explanation { padding: 10px 0; border-top: 1px solid var(--allen-line); }
+.mock-explanation summary { cursor: pointer; font-weight: 650; }
+.mock-explanation p { margin-top: 7px; overflow-wrap: anywhere; }
+.mock-history { padding-inline-start: 20px; }
+.mock-history li { min-height: 42px; }
+@media (max-width: 880px) { .mock-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .mock-fields { grid-template-columns: minmax(0, 1fr); } }
+.mock-fields > * { min-width: 0; }
+.mock-fields select { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .mock-page * { scroll-behavior: auto; } }

@@ -19,7 +19,8 @@ redirect_from:
         <p class="allen-hero-description">按课程练习数学、物理和统计学，做一道看一道解析。再用官方真题检验，按复习日期重做错题。</p>
         <div class="allen-button-row">
           <a class="allen-button" href="{{ '/practice/' | relative_url }}">做专题练习</a>
-          <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
+          <a class="allen-button allen-button-outline" href="{{ '/study/' | relative_url }}">打开学习台</a>
+          <a class="allen-text-link" href="{{ '/publications/' | relative_url }}">找官方真题</a>
           <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
           <a class="allen-text-link" href="{{ '/portfolio/' | relative_url }}">计时与错题</a>
         </div>
@@ -27,7 +28,7 @@ redirect_from:
       </div>
       <div class="allen-hero-visual">
         <span class="allen-doodle allen-doodle-one" aria-hidden="true" data-tex="\sum"></span><span class="allen-doodle allen-doodle-two" aria-hidden="true" data-tex="x^2+y^2"></span>
-        <div class="allen-illustration"><div class="allen-illustration-caption"><span class="allen-mini-mark" aria-hidden="true">✳</span><span>A LITTLE CURIOSITY. A WORLD OF POSSIBILITIES.</span></div><img src="{{ '/images/discussys.png' | relative_url }}" alt="学生们围坐在一起，讨论黑板上的数学问题" width="1024" height="546" fetchpriority="high"><div class="allen-illustration-bottom"><span>理解 · 探索 · 发现</span><span aria-hidden="true" data-tex="\infty"></span></div></div>
+        <div class="allen-illustration"><div class="allen-illustration-caption"><span class="allen-mini-mark" aria-hidden="true">✳</span><span>A LITTLE CURIOSITY. A WORLD OF POSSIBILITIES.</span></div><img src="{{ '/images/discussys.webp' | relative_url }}" alt="学生们围坐在一起，讨论黑板上的数学问题" width="684" height="364" fetchpriority="high" decoding="async"><div class="allen-illustration-bottom"><span>理解 · 探索 · 发现</span><span aria-hidden="true" data-tex="\infty"></span></div></div>
         <div class="allen-floating-note"><span class="allen-note-icon" aria-hidden="true">✦</span><div><strong>每一个「为什么」</strong><span>都可以成为进步的起点</span></div></div>
       </div>
     </div>

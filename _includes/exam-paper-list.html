@@ -1,0 +1,37 @@
+<section class="paper-directory exam-directory" id="exam-pairs" data-exam-directory aria-labelledby="exam-pairs-title">
+  <h2 id="exam-pairs-title">按年份与卷别找真题</h2>
+  <p>每条记录配对同一场次的试题和评分标准。未编入的课程或场次可继续查下方的考试局总目录。</p>
+  <p class="paper-guide">来源目录版本 {{ site.data.catalog_release.version | escape }} · 核对日期 <time datetime="{{ site.data.catalog_release.checked_on | escape }}">{{ site.data.catalog_release.checked_on | escape }}</time>。各卷均附考试局入口。</p>
+  <form class="paper-filters study-surface exam-filters" data-exam-filters hidden>
+    <label class="study-field"><span>搜索课程或卷号</span><input name="q" type="search" maxlength="100" placeholder="例如 9702/11、Calculus AB"></label>
+    <label class="study-field"><span>考试体系</span><select name="system"><option value="">全部</option><option value="ap">AP</option><option value="alevel">A-Level</option></select></label>
+    <label class="study-field"><span>科目</span><select name="subject"><option value="">全部</option><option value="math">数学</option><option value="physics">物理</option><option value="stats">统计学</option></select></label>
+    <label class="study-field"><span>年份</span><select name="year"><option value="">全部</option>{% assign paper_years = site.data.exam_papers | map: 'year' | uniq %}{% for year in paper_years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></label>
+    <label class="study-field"><span>考试月份</span><select name="series"><option value="">全部</option>{% assign paper_series = site.data.exam_papers | map: 'series' | uniq %}{% for series in paper_series %}<option value="{{ series | escape }}">{{ series | escape }}</option>{% endfor %}</select></label>
+    <label class="study-field"><span>资料</span><select name="component"><option value="">全部卷别</option>{% assign paper_components = site.data.exam_papers | map: 'component' | uniq | sort %}{% for component in paper_components %}<option value="{{ component | escape }}">{{ component | escape }}</option>{% endfor %}</select></label>
+    <div class="paper-filter-status"><span role="status" data-exam-count></span><button type="reset" class="study-minor">清除筛选</button></div>
+  </form>
+  <div class="paper-grid" data-exam-results>
+    {% for paper in site.data.exam_papers %}
+    <article class="study-surface paper-card" data-exam-card data-system="{{ paper.system | escape }}" data-subject="{{ paper.subject | escape }}"
+      data-year="{{ paper.year }}" data-series="{{ paper.series | escape }}" data-component="{{ paper.component | escape }}"
+      data-search="{{ paper.title | escape }} {{ paper.provider | escape }} {{ paper.year }} {{ paper.series | escape }} {{ paper.component | escape }}">
+      <p class="paper-provider">{{ paper.provider | escape }} · {{ paper.year }} · {{ paper.series | escape }}</p>
+      <h3>{{ paper.title | escape }}</h3>
+      <p class="paper-type">{{ paper.component | escape }}</p>
+      <div class="study-actions">
+        <a class="study-minor" href="{{ paper.paper | escape }}" target="_blank" rel="noopener noreferrer">打开试题</a>
+        <a class="study-minor" href="{{ paper.mark_scheme | escape }}" target="_blank" rel="noopener noreferrer">评分标准</a>
+      </div>
+      {% capture paper_label %}{{ paper.title }} {{ paper.year }} {{ paper.series }} {{ paper.component }}{% endcapture %}
+      <div class="study-actions">
+        <a class="study-text-link" href="{{ '/study/' | relative_url }}?paper={{ paper_label | strip | url_encode }}#paper-log">记录训练</a>
+        <a class="study-text-link" href="{{ '/portfolio/' | relative_url }}?paper={{ paper_label | strip | url_encode }}#mistake-review">记错题</a>
+        <a class="study-text-link" href="{{ paper.source | escape }}" target="_blank" rel="noopener noreferrer">考试局来源</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <button type="button" class="study-minor exam-more" data-exam-more hidden>显示更多真题</button>
+  <p class="study-empty" data-exam-empty hidden>没有匹配的场次。试试清除筛选或打开下方考试局总目录。</p>
+</section>

@@ -1,0 +1,40 @@
+name: Learning site checks
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      verify_official_pdfs:
+        type: boolean
+        description: Check public exam board PDF links
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Run learning logic tests
+        run: node --test tests/*.test.mjs
+      - name: Build the public site
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build
+      - name: Verify site data, public routes, and sitemap
+        run: node scripts/validate-learning-catalog.mjs _site
+      - name: Verify official PDF responses
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_official_pdfs
+        run: python3 scripts/check-official-pdfs.py _site

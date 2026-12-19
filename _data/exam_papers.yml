@@ -1,0 +1,371 @@
+# Official question papers paired with the matching mark scheme.
+- title: AP Calculus AB
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-calculus-ab.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-calculus-ab.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions
+- title: AP Calculus BC
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-calculus-bc.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-calculus-bc.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions
+- title: AP Precalculus
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-precalculus.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-precalculus.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-precalculus/exam/past-exam-questions
+- title: AP Physics 1
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-1.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-1.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-1/exam/past-exam-questions
+- title: AP Physics 2
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-2.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-2.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-2/exam/past-exam-questions
+- title: 'AP Physics C: E&M'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-c-em.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-c-em.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism/exam/past-exam-questions
+- title: 'AP Physics C: Mechanics'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-c-mech.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-c-mech.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/exam/past-exam-questions
+- title: AP Statistics
+  system: ap
+  subject: stats
+  provider: College Board
+  year: 2026
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap26-frq-statistics.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap26-sg-statistics.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-statistics/exam/past-exam-questions
+- title: AP Calculus AB
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-calculus-ab.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-calculus-ab.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions
+- title: AP Calculus BC
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-calculus-bc.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-calculus-bc.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions
+- title: AP Precalculus
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-precalculus.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-precalculus.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-precalculus/exam/past-exam-questions
+- title: AP Physics 1
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-1.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-1.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-1/exam/past-exam-questions
+- title: AP Physics 2
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-2.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-2.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-2/exam/past-exam-questions
+- title: 'AP Physics C: E&M'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-c-em.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-c-em.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism/exam/past-exam-questions
+- title: 'AP Physics C: Mechanics'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-c-mech.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-c-mech.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/exam/past-exam-questions
+- title: AP Statistics
+  system: ap
+  subject: stats
+  provider: College Board
+  year: 2025
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap25-frq-statistics.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap25-sg-statistics.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-statistics/exam/past-exam-questions
+- title: AP Calculus AB
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-calculus-ab.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-calculus-ab.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions
+- title: AP Calculus BC
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-calculus-bc.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-calculus-bc.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions
+- title: AP Precalculus
+  system: ap
+  subject: math
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-precalculus.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-precalculus.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-precalculus/exam/past-exam-questions
+- title: Cambridge AS & A Level Mathematics
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9709/11
+  paper: https://www.cambridgeinternational.org/Images/567744-june-2024-question-paper-11.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567738-june-2024-mark-scheme-paper-11.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+- title: Cambridge AS & A Level Mathematics
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9709/21
+  paper: https://www.cambridgeinternational.org/Images/567745-june-2024-question-paper-21.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567739-june-2024-mark-scheme-paper-21.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+- title: Cambridge AS & A Level Mathematics
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9709/31
+  paper: https://www.cambridgeinternational.org/Images/567746-june-2024-question-paper-31.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567740-june-2024-mark-scheme-paper-31.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+- title: Cambridge AS & A Level Mathematics
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9709/41
+  paper: https://www.cambridgeinternational.org/Images/673793-june-2024-question-paper-41.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/673787-june-2024-mark-scheme-paper-41.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+- title: Cambridge AS & A Level Mathematics
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9709/51
+  paper: https://www.cambridgeinternational.org/Images/673795-june-2024-question-paper-51.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/673789-june-2024-mark-scheme-paper-51.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+- title: Cambridge AS & A Level Mathematics
+  system: alevel
+  subject: math
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9709/61
+  paper: https://www.cambridgeinternational.org/Images/673797-june-2024-question-paper-61.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/673791-june-2024-mark-scheme-paper-61.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-9709/past-papers/
+- title: AP Physics 1
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-1.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-1.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-1/exam/past-exam-questions
+- title: AP Physics 2
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-2.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-2.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-2/exam/past-exam-questions
+- title: 'AP Physics C: E&M'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ Set 1
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-1.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-1.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism/exam/past-exam-questions
+- title: 'AP Physics C: E&M'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ Set 2
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-2.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-2.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism/exam/past-exam-questions
+- title: 'AP Physics C: Mechanics'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ Set 1
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-1.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-1.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/exam/past-exam-questions
+- title: 'AP Physics C: Mechanics'
+  system: ap
+  subject: physics
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ Set 2
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-2.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-2.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/exam/past-exam-questions
+- title: Cambridge AS & A Level Physics
+  system: alevel
+  subject: physics
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9702/11
+  paper: https://www.cambridgeinternational.org/Images/567870-june-2024-question-paper-11.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567865-june-2024-mark-scheme-paper-11.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/past-papers/
+- title: Cambridge AS & A Level Physics
+  system: alevel
+  subject: physics
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9702/21
+  paper: https://www.cambridgeinternational.org/Images/567868-june-2024-question-paper-21.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567863-june-2024-mark-scheme-paper-21.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/past-papers/
+- title: Cambridge AS & A Level Physics
+  system: alevel
+  subject: physics
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9702/41
+  paper: https://www.cambridgeinternational.org/Images/567871-june-2024-question-paper-41.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567866-june-2024-mark-scheme-paper-41.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/past-papers/
+- title: Cambridge AS & A Level Physics
+  system: alevel
+  subject: physics
+  provider: Cambridge International
+  year: 2024
+  series: 6月
+  component: 9702/51
+  paper: https://www.cambridgeinternational.org/Images/567872-june-2024-question-paper-51.pdf
+  mark_scheme: https://www.cambridgeinternational.org/Images/567867-june-2024-mark-scheme-paper-51.pdf
+  source: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-physics-9702/past-papers/
+- title: AP Statistics
+  system: ap
+  subject: stats
+  provider: College Board
+  year: 2024
+  series: 5月
+  component: FRQ
+  paper: https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf
+  mark_scheme: https://apcentral.collegeboard.org/media/pdf/ap24-sg-statistics.pdf
+  source: https://apcentral.collegeboard.org/courses/ap-statistics/exam/past-exam-questions
+- title: Edexcel IAL Pure Mathematics P4
+  system: alevel
+  subject: math
+  provider: Pearson Edexcel
+  year: 2024
+  series: 10月
+  component: WMA14/01
+  paper: https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Mathematics/2018/Exam-materials/wma14-01-que-20241029.pdf
+  mark_scheme: https://qualifications.pearson.com/content/dam/pdf/International-Advanced-Level/Mathematics/2018/Exam-materials/wma14-01-rms-20250116.pdf
+  source: https://qualifications.pearson.com/en/qualifications/edexcel-international-advanced-levels/mathematics-2018.coursematerials.html

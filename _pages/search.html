@@ -1,0 +1,62 @@
+---
+layout: learning
+title: 搜索全站
+description: 搜索 Allen智学 的课程章节、专题、数学词汇、官方真题和互动实验。
+permalink: /search/
+author_profile: false
+site_search: true
+noindex: true
+sitemap: false
+---
+<main class="allen-container allen-inner-main study-page hub" id="main" data-site-search>
+  <header class="allen-page-heading">
+    <h1>搜索全站</h1>
+    <p>搜索课程章节、练习题、真题资源、词汇主题和互动实验。</p>
+  </header>
+  <form class="study-surface hub-card hub-search" action="{{ '/search/' | relative_url }}" data-search-form role="search">
+    <label class="study-field">搜索内容<input type="search" name="q" maxlength="120" placeholder="例如 向量、chain rule、9702/11" autocomplete="off"></label>
+    <label class="study-field">范围<select name="kind">
+      <option value="">全部内容</option><option value="course">课程章节</option><option value="practice">专题与题目</option>
+      <option value="papers">真题资料</option><option value="words">词汇主题</option><option value="lab">交互实验</option><option value="tool">学习工具</option>
+    </select></label>
+    <button class="allen-button allen-button-small">搜索</button>
+  </form>
+  <p class="hub-muted" data-search-status role="status"></p>
+  <section class="hub-search-results" data-search-results aria-label="搜索结果"></section>
+  <button type="button" class="study-minor" data-search-more hidden>显示更多结果</button>
+  <noscript><p>开启 JavaScript 后可以搜索。也可从上方导航直接浏览资源。</p></noscript>
+  <template data-search-index>
+    {% for course in site.teaching %}
+    <i data-kind="course" data-title="{{ course.title | escape }}" data-body="{{ course.description | escape }}" data-href="{{ course.url | relative_url | escape }}"></i>
+    {% for unit in course.units %}
+    <i data-kind="course" data-title="{{ unit.title | escape }}" data-body="{{ course.title | escape }} · {{ unit.english | escape }}" data-href="{{ course.url | relative_url | escape }}#{{ unit.id | escape }}"></i>
+    {% endfor %}
+    {% endfor %}
+    {% for topic in site.data.practice %}
+    <i data-kind="practice" data-title="{{ topic.title | escape }}" data-body="{{ topic.course | escape }} · {{ topic.description | escape }}" data-href="{{ '/practice/' | relative_url }}#{{ topic.id | escape }}"></i>
+    {% for item in topic.questions %}
+    <i data-kind="practice" data-title="{{ item.skill | escape }}" data-body="{{ topic.title | escape }} · {{ topic.course | escape }}" data-keywords="{{ item.en | escape }}" data-href="{{ '/practice/' | relative_url }}#variant/{{ topic.id | escape }}/{{ item.id | escape }}"></i>
+    {% endfor %}
+    {% endfor %}
+    {% for paper in site.data.paper_resources %}
+    <i data-kind="papers" data-title="{{ paper.title | escape }}" data-body="{{ paper.provider | escape }} · {{ paper.type | escape }}" data-keywords="{{ paper.keywords | escape }}" data-href="{{ '/publications/' | relative_url }}?q={{ paper.title | url_encode }}&amp;system={{ paper.system | escape }}#exam-authorities"></i>
+    {% endfor %}
+    {% for paper in site.data.exam_papers %}
+    {% capture title %}{{ paper.title }} {{ paper.year }} {{ paper.series }} {{ paper.component }}{% endcapture %}
+    <i data-kind="papers" data-title="{{ title | strip | escape }}" data-body="{{ paper.provider | escape }} · 试题及评分标准" data-href="{{ '/publications/' | relative_url }}?exam-system={{ paper.system | escape }}&amp;exam-year={{ paper.year }}&amp;exam-component={{ paper.component | url_encode }}&amp;exam-q={{ paper.title | url_encode }}#exam-pairs"></i>
+    {% endfor %}
+    {% for words in site.talks %}
+    <i data-kind="words" data-title="{{ words.title | escape }}" data-body="{{ words.subtitle | escape }} · {{ words.description | escape }}" data-href="{{ words.url | relative_url | escape }}"></i>
+    {% endfor %}
+    {% for experiment in site.data.math_studio.experiments %}
+    <i data-kind="lab" data-title="{{ experiment.title | escape }}" data-body="{{ experiment.summary | escape }}" data-keywords="{{ experiment.keywords | escape }}" data-href="{{ '/year-archive/' | relative_url }}#{{ experiment.id | escape }}"></i>
+    {% endfor %}
+    {% for experiment in site.data.physics_studio.experiments %}
+    <i data-kind="lab" data-title="{{ experiment.title | escape }}" data-body="{{ experiment.summary | escape }}" data-keywords="物理 {{ experiment.category | escape }}" data-href="{{ '/physics-lab/' | relative_url }}#{{ experiment.id | escape }}"></i>
+    {% endfor %}
+    <i data-kind="tool" data-title="学习台" data-body="学习计划、考试倒计时、进度、学习周报与课程反馈" data-href="{{ '/study/' | relative_url }}"></i>
+    <i data-kind="tool" data-title="错题本" data-body="错因分类、错误纠正、按期复习" data-href="{{ '/portfolio/#mistake-review' | relative_url }}"></i>
+    <i data-kind="tool" data-title="学习任务" data-body="自选组题、给学生发练习、任务小结" data-href="{{ '/tasks/' | relative_url }}"></i>
+    <i data-kind="tool" data-title="计时练习" data-body="练习计时器、限时做题" data-href="{{ '/portfolio/#practice-timer' | relative_url }}"></i>
+  </template>
+</main>

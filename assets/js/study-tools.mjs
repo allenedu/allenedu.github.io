@@ -1,10 +1,12 @@
+import {printableReviews} from "./print-reviews.mjs";
 import {clockText, dateKey, isDue, mergeReviews, newReview, readReviews, readTimer, reasons,
   remainingTime, resetTimer, reviewResult, reviewStorageKey, subjects, toggleTimer, withReviewLock} from "./study-state.mjs?v=2";
 
 const normalize = value => value.normalize("NFKC").toLocaleLowerCase().trim();
 const compact = value => value.replace(/[\s\p{P}\p{S}]/gu, "");
 function matchesQuery(text, query) {
-  return query.split(/\s+/).every(word => text.includes(word)) || compact(text).includes(compact(query));
+  const term = compact(query);
+  return query.split(/\s+/).every(word => text.includes(word)) || Boolean(term && compact(text).includes(term));
 }
 
 function create(tag, className, content) {
@@ -77,6 +79,63 @@ function startDirectory(root) {
   window.addEventListener("popstate", restoreFilters);
   form.hidden = false;
   restoreFilters();
+}
+
+function startExamDirectory(root) {
+  const form = root.querySelector("[data-exam-filters]");
+  const cards = [...root.querySelectorAll("[data-exam-card]")];
+  const fields = [...form.querySelectorAll("input, select")];
+  const more = root.querySelector("[data-exam-more]");
+  let limit = 12;
+
+  function render(updateUrl) {
+    const query = normalize(form.elements.q.value);
+    const filters = fields.filter(field => field.name !== "q" && field.value);
+    let matched = 0;
+    for (const card of cards) {
+      const visible = filters.every(field => card.dataset[field.name] === field.value)
+        && matchesQuery(normalize(card.dataset.search), query);
+      if (visible) matched++;
+      card.hidden = !visible || matched > limit;
+    }
+    more.hidden = matched <= limit;
+    root.querySelector("[data-exam-count]").textContent = "显示 " + Math.min(matched, limit) + " / " + matched + " 份";
+    root.querySelector("[data-exam-empty]").hidden = matched !== 0;
+    if (!updateUrl) return;
+    const url = new URL(location.href);
+    for (const field of fields) {
+      const key = "exam-" + field.name;
+      if (field.value.trim()) url.searchParams.set(key, field.value.trim());
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, "", url);
+  }
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+      const value = params.get("exam-" + field.name) ?? "";
+      field.value = field instanceof HTMLSelectElement
+        ? ([...field.options].some(option => option.value === value) ? value : "")
+        : value.slice(0, 100);
+    }
+    limit = 12;
+    render(false);
+  }
+
+  function resetLimit() {limit = 12; render(true);}
+  form.addEventListener("input", resetLimit);
+  form.addEventListener("change", resetLimit);
+  form.addEventListener("submit", event => {event.preventDefault(); resetLimit();});
+  form.addEventListener("reset", event => {
+    event.preventDefault();
+    for (const field of fields) field.value = "";
+    resetLimit();
+  });
+  more.addEventListener("click", () => {limit += 12; render(false);});
+  window.addEventListener("popstate", restore);
+  form.hidden = false;
+  restore();
 }
 
 function startTimer(root) {
@@ -188,13 +247,15 @@ function startReviews(root) {
   const form = $("[data-review-form]");
   const {title, subject, reason, note} = form.elements;
   const search = $("[data-review-search]");
+  const reasonFilter = $("[data-review-reason]");
   const empty = $("[data-review-empty]");
   const status = $("[data-review-status]");
   const exportButton = $("[data-review-export]");
   const fileField = $("[data-review-file]");
   const filters = Array.from(root.querySelectorAll("[data-review-filter]"));
   const dateFormat = new Intl.DateTimeFormat("zh-CN", {month:"long", day:"numeric"});
-  let entries = [], filter = "all", editing = null, today = dateKey(), persist = true;
+  let entries = [], visible = [], filter = "all", editing = null, today = dateKey(), persist = true;
+  printableReviews(root,()=>visible);
 
   function loadEntries() {
     if (!persist) return;
@@ -311,13 +372,16 @@ function startReviews(root) {
     const query = normalize(search.value);
     const view = entries.filter(entry => (filter === "all" || (filter === "due" && isDue(entry, today))
       || (filter === "mastered" && entry.next === null))
+      && (!reasonFilter.value || reasonFilter.value === entry.reason)
       && matchesQuery(normalize([entry.title, entry.note, reasons[entry.reason], subjects[entry.subject]].join(" ")), query));
     view.sort((a, b) => (a.next ?? "9999-12-31").localeCompare(b.next ?? "9999-12-31") || b.updatedAt - a.updatedAt);
     $("[data-due-count]").textContent = "待复习 " + entries.filter(item => isDue(item, today)).length + " 题";
+    visible = view;
+    $("[data-review-print]").disabled = !visible.length;
     list.replaceChildren(...view.map(makeCard));
     empty.hidden = view.length > 0;
     empty.textContent = entries.length === 0 ? "错题本还是空的。记一道你下次想独立做对的题。"
-      : query ? "没有找到匹配的错题。"
+      : query || reasonFilter.value ? "没有找到匹配的错题。"
       : filter === "due" ? "今天的待复习题已清空。" : "还没有标为已掌握的题。";
     exportButton.disabled = !entries.length;
   }
@@ -343,6 +407,7 @@ function startReviews(root) {
   $("[data-editor-cancel]").addEventListener("click", () => {closeEditor(); editorLabel.focus();});
   for (const button of filters) button.addEventListener("click", () => {setFilter(button.dataset.reviewFilter); render();});
   search.addEventListener("input", render);
+  reasonFilter.addEventListener("change", render);
   exportButton.addEventListener("click", () => {
     const filename = "Allen-错题备份-" + dateKey() + ".json";
     const blob = new Blob([JSON.stringify({version: 1, entries}, null, 2)], {type: "application/json;charset=utf-8"});
@@ -375,6 +440,11 @@ function startReviews(root) {
   });
   document.addEventListener("visibilitychange", () => {if (!document.hidden && dateKey() !== today) render();});
   window.setInterval(() => {if (dateKey() !== today) render();}, 60000);
+  const paper = new URLSearchParams(location.search).get("paper");
+  if (paper) {
+    editor.open = true;
+    title.value = paper.slice(0, 86) + " 第__题";
+  }
   loadEntries();
   render();
 }
@@ -389,3 +459,6 @@ if (workspace) {
   const anchor = document.getElementById(location.hash.slice(1));
   if (anchor && workspace.contains(anchor)) anchor.scrollIntoView();
 }
+
+const examDirectory = document.querySelector("[data-exam-directory]");
+if (examDirectory) startExamDirectory(examDirectory);

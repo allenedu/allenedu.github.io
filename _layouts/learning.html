@@ -1,10 +1,16 @@
 <!doctype html>
-<html lang="zh-CN">
+{% assign diagnostic_category = page.diagnostics %}
+{% if page.url == '/' %}{% assign diagnostic_category = 'home' %}
+{% elsif page.course %}{% assign diagnostic_category = 'course' %}
+{% elsif page.math_studio or page.physics_studio %}{% assign diagnostic_category = 'lab' %}
+{% endif %}
+<html lang="zh-CN"{% if diagnostic_category %} data-diagnostics-page="{{ diagnostic_category | escape }}"{% endif %}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
     <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ page.title | escape }} · {{ site.title | escape }}">
@@ -14,14 +20,44 @@
     <meta name="theme-color" content="#127568">
     <link rel="icon" type="image/svg+xml" href="{{ '/images/allen-mark.svg' | relative_url }}">
     {% if page.home_opening %}{% include allen-opening.html %}{% endif %}
+    {% if page.url == "/" %}
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"inLanguage":"zh-CN"}</script>
+    {% endif %}
     {% include allen-assets.html %}
+    {% if page.study_hub or page.site_search or page.classroom or page.editor %}
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/study-hub.css?v=3' | relative_url }}">
+    {% endif %}
+    {% if page.study_hub %}
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-hub.mjs?v=4' | relative_url }}"></script>
+    {% endif %}
+    {% if page.mock_exam %}
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/mock-exam.css?v=3' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/mock-exam.mjs?v=3' | relative_url }}"></script>
+    {% endif %}
+    {% if page.classroom or page.editor %}
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/classroom.css?v=3' | relative_url }}">
+    {% endif %}
+    {% if page.classroom %}<script type="module" src="{{ '/assets/js/classroom.mjs?v=4' | relative_url }}"></script>{% endif %}
+    {% if page.editor %}<script type="module" src="{{ '/assets/js/catalog-editor.mjs?v=4' | relative_url }}"></script>{% endif %}
+    {% if page.diagnostics == 'help' %}<script type="module" src="{{ '/assets/js/site-diagnostics.mjs?v=3' | relative_url }}"></script>{% endif %}
+    {% if page.diagnostics == 'help' %}
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
+    {% endif %}
+    {% if page.site_search %}
+    <script type="module" src="{{ '/assets/js/site-search.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
     {% if page.study_tools %}
-    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=1' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=2' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/study-tools.css?v=4' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/study-tools.mjs?v=4' | relative_url }}"></script>
     {% endif %}
     {% if page.practice %}
-    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/practice.mjs?v=3' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=7' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/practice.mjs?v=7' | relative_url }}"></script>
     {% endif %}
     {% if page.tasks %}
     <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">
@@ -30,12 +66,12 @@
     {% endif %}
     {% if page.math_studio %}
     <link rel="stylesheet" href="{{ '/assets/css/math-studio.css?v=play4' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/math-studio.mjs?v=play4' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/math-studio.mjs?v=study2' | relative_url }}"></script>
     {% endif %}
     {% if page.physics_studio %}
     <link rel="stylesheet" href="{{ '/assets/css/math-studio.css?v=play4' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/physics-studio.css?v=2' | relative_url }}">
-    <script type="module" src="{{ '/assets/js/physics-studio.mjs?v=2' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/physics-studio.mjs?v=study2' | relative_url }}"></script>
     {% endif %}
   </head>
   <body class="allen-site allen-modern" id="top">

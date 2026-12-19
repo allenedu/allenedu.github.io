@@ -6,7 +6,7 @@ permalink: /tasks/
 author_profile: false
 tasks: true
 ---
-<main id="main" class="allen-container allen-inner-main practice-page task-page" data-task-page
+<main id="main" tabindex="-1" class="allen-container allen-inner-main practice-page task-page" data-task-page
   data-practice-url="{{ '/practice/' | relative_url }}">
   <header class="practice-intro">
     <div class="allen-page-heading">
@@ -15,7 +15,9 @@ tasks: true
     </div>
     <aside class="practice-overview task-overview" aria-label="学习入口">
       <a class="allen-text-link" href="#build-task">自选组题</a>
+      <a class="allen-text-link" href="{{ '/study/#question-list' | relative_url }}">收藏题单与随机挑战</a>
       <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}" data-task-review>打开错题本</a>
+      <a class="allen-text-link" href="{{ '/classroom/' | relative_url }}">领取班级作业或打开教师台</a>
       <a class="practice-resume" data-task-resume hidden>继续上次任务</a>
     </aside>
   </header>

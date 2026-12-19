@@ -11,7 +11,7 @@ parent_title: 课程大纲
 parent_url: /teaching/
 nav_parent: /teaching/
 course: true
-practice_url: "/publications/?system=ap&q=AP%E9%A2%84%E5%BE%AE%E7%A7%AF%E5%88%86"
+practice_url: "/publications/?exam-system=ap&exam-q=AP+Precalculus#exam-pairs"
 learning_tools: true
 units:
 - id: unit-1
@@ -36,14 +36,21 @@ related_url: /year-archive/#quadratic
 related_title: 把课程概念放进数学实验
 ---
 ### Course Overview / 课程概述
-This course is designed for international high school students, covering the complete official curriculum of AP Precalculus to bridge the gap between high school mathematics and university-level calculus.
 
-本课程面向国际高中学生，完整覆盖AP预微积分官方考纲内容，衔接高中基础数学与大学微积分体系。
+这份站内大纲按六个学习模块组织，方便衔接 AP 微积分。College Board 将 AP Precalculus 划分为四个官方单元；站内模块顺序与官方单元编号各有用途。
 
-### Course Content / 课程内容
-Covers all core modules of official AP Precalculus: Functions, Polynomial & Rational Functions, Exponential & Logarithmic Functions, Trigonometric & Polar Functions, Parametric Equations, Vectors and Matrices, and Mathematical Modeling.
+### 官方考试范围
 
-全面涵盖AP预微积分核心考点：函数体系、多项式与有理函数、指数与对数函数、三角函数与极坐标函数、参数方程、向量与矩阵、数学建模。
+| 官方单元 | 站内对应内容 | 选择题权重 |
+| --- | --- | --- |
+| 1. Polynomial and Rational Functions | 多项式与有理函数，以及相应的函数概念和建模 | 30%–40% |
+| 2. Exponential and Logarithmic Functions | 指数、对数、函数变换与增长衰减建模 | 25%–40% |
+| 3. Trigonometric and Polar Functions | 三角函数与极函数 | 30%–35% |
+| 4. Functions Involving Parameters, Vectors, and Matrices | 可选拓展，包括参数、向量和矩阵 | AP 年终考试不考 |
+
+自 **2027 年 5 月**起，考试采用 42 道选择题（105 分钟）和 4 道自由作答题（70 分钟）。做往年题时，可用原年份的评分标准练习，并用当年考试说明规划计时。
+
+[College Board 课程框架](https://apcentral.collegeboard.org/courses/ap-precalculus) · [AP Precalculus 考试说明](https://apcentral.collegeboard.org/courses/ap-precalculus/exam)
 
 ### Teaching Focus / 教学重点
 Focus on intuitive understanding of abstract mathematical concepts, standardized exam problem-solving strategies, and logical reasoning training. Effectively help students eliminate knowledge blind spots and adapt to AP exam logic.

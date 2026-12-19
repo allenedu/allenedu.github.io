@@ -1,0 +1,20 @@
+---
+layout: learning
+title: 内容更新记录
+description: 查看 Allen 智学题库、解析与官方真题来源的更新。
+permalink: /updates/
+---
+<main id="main" class="allen-container allen-inner-main allen-prose" tabindex="-1">
+  <header class="allen-page-heading"><h1>内容更新记录</h1>
+    <p>查看题库与解析的版本变化，以及官方真题来源的核对记录。</p></header>
+  {% for item in site.data.content_updates %}
+  <section class="allen-usage">
+    <h2>{{ item.title | escape }}</h2>
+    <p><time datetime="{{ item.date | escape }}">{{ item.date | escape }}</time> · {{ item.version | escape }}</p>
+    <p>{{ item.note | escape }}</p>
+  </section>
+  {% endfor %}
+  <p>如发现问题，请从题目页面点「反馈题目」，把题号和题库版本一并告知维护者。</p>
+  <div class="allen-button-row"><a class="allen-text-link" href="{{ '/practice/' | relative_url }}">专题练习</a>
+  <a class="allen-text-link" href="{{ '/publications/#exam-pairs' | relative_url }}">核对真题来源</a></div>
+</main>
