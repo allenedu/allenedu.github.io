@@ -1,10 +1,10 @@
-import {setMath} from "./math-renderer.mjs?v=school3";
+import {appendMath as math} from "./question-math.mjs";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
 import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs?v=4";
 import {clockText, dateKey, isDue, newReview, readReviews, reasons, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
 import {copyTaskText, readTask, recentTaskKey, taskProgressPrefix, taskReport} from "./task-state.mjs?v=1";
 import {challengePrefix, durationText, favoritesKey, readFavorites, readLocal, recordActivity, toggleFavorite,
-  topicProgressPrefix, topicStats} from "./learning-progress.mjs";
+  topicProgressPrefix, topicStats} from "./learning-progress.mjs?v=2";
 
 function create(tag, className, text) {
   const node = document.createElement(tag);
@@ -26,17 +26,6 @@ function button(text, action, className = "practice-button") {
   return control;
 }
 
-function math(node, text) {
-  const parts = text.split("$").map((part, index) => {
-    if (index % 2 === 0) return document.createTextNode(part);
-    const formula = create("span", "allen-tex");
-    formula.setAttribute("aria-label", part);
-    setMath(formula, part);
-    if (!formula.dataset.mathRendered) formula.textContent = part;
-    return formula;
-  });
-  node.replaceChildren(...parts);
-}
 
 const topicUrl = (topic, question = "") => (topic.taskRoute ?? "#" + topic.id) + (question ? "/" + question : "");
 const progressKey = topic => topic.taskRoute ? taskProgressPrefix + topic.taskRoute : topicProgressPrefix + topic.id;
@@ -133,6 +122,7 @@ function startPractice(page) {
   let disposePlot;
   let challengeClock;
   let stopQuestionTimer;
+  const damaged = new Set();
   let storage = true;
   let topics;
   try {
@@ -145,19 +135,27 @@ function startPractice(page) {
     return;
   }
 
-  function unavailable() {
-    storage = false;
+  function unavailable(disable = false) {
+    if (disable) storage = false;
     notice.hidden = false;
   }
 
   function loadResponses(topic) {
     const key = progressKey(topic);
-    if (storage) {
-      try {
-        const raw = localStorage.getItem(key);
-        const responses = readResponses(topic, raw ? JSON.parse(raw) : null);
-        memory.set(key, responses);
-      } catch { unavailable(); }
+    if (storage && !damaged.has(key)) {
+      let raw;
+      try { raw = localStorage.getItem(key); }
+      catch { unavailable(true); }
+      if (storage) {
+        try {
+          const parsed = raw === null ? {} : JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new TypeError("Invalid practice data");
+          memory.set(key, readResponses(topic, parsed));
+        } catch {
+          damaged.add(key);
+          unavailable();
+        }
+      }
     }
     return memory.get(key) ?? {};
   }
@@ -167,10 +165,10 @@ function startPractice(page) {
     const apply = () => {
       const updated = change(loadResponses(topic));
       memory.set(key, updated);
-      if (storage) {
+      if (storage && !damaged.has(key)) {
         try { localStorage.setItem(key, JSON.stringify(updated)); }
-        catch { unavailable(); }
-        if (storage && topic.taskRoute) {
+        catch { damaged.add(key); unavailable(); }
+        if (!damaged.has(key) && topic.taskRoute) {
           try { localStorage.setItem(recentTaskKey, topic.taskRoute); }
           catch { /* Keep the answers saved even if the shortcut cannot be saved. */ }
         }
@@ -536,7 +534,10 @@ function startPractice(page) {
       stopTiming();
       const response = {answer, hint: hintUsed || hintBox.open, checkedAt: Date.now(), durationMs: Math.round(visibleMs)};
       const log = () => recordActivity(sourceTopic.id, answerStatus(question, answer),
-        response.durationMs, mode).catch(() => {unavailable();});
+        response.durationMs, mode, new Date(response.checkedAt), {...response, ref: reference}).catch(() => {
+          unavailable();
+          reviewStatus.textContent ||= "学习历史无法记录。本题的答题反馈仍可查看。";
+        });
       try {
         if (mode) {
           giveFeedback(response, responses, true);

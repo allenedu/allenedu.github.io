@@ -5,11 +5,12 @@ description: 看专题进度、做今日复习和真题、排备考计划，并�
 permalink: /study/
 author_profile: false
 study_hub: true
+needs_math: true
 ---
 <main id="main" class="allen-container allen-inner-main study-page hub" data-study-hub
   data-practice-url="{{ '/practice/' | relative_url }}"
   data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
-  data-paper-url="{{ '/publications/' | relative_url }}">
+  data-paper-url="{{ '/publications/' | relative_url }}" data-mock-url="{{ '/mock/' | relative_url }}">
   <header class="study-heading">
     <div class="allen-page-heading">
       <h1>学习台</h1>
@@ -18,8 +19,8 @@ study_hub: true
     <a class="allen-button allen-button-outline" href="{{ '/search/' | relative_url }}">搜索全站</a>
   </header>
   <nav class="hub-jump" aria-label="学习台内容">
-    <a href="#topic-progress">专题进度</a><a href="#my-plan">我的计划</a>
-    <a href="#question-list">收藏与题单</a><a href="#paper-log">真题记录</a><a href="#weekly">学习周报</a>
+    <a href="#recommendations">薄弱点</a><a href="#topic-progress">专题进度</a><a href="#my-plan">我的计划</a>
+    <a href="#question-list">收藏与题单</a><a href="#paper-log">真题记录</a><a href="#weekly">学习周报</a><a href="#backup">备份与提醒</a>
   </nav>
   <noscript><p class="study-empty">开启 JavaScript 后可以记录进度和制定计划。</p></noscript>
   <p class="hub-status" role="status" data-hub-status hidden></p>
@@ -41,6 +42,15 @@ study_hub: true
         </form>
       </section>
     </div>
+    <section class="study-surface hub-card" id="recommendations" aria-labelledby="recommend-title">
+      <div class="hub-section-head">
+        <h2 id="recommend-title">先练哪几题</h2>
+        <a class="allen-button allen-button-small" data-mock-resume href="{{ '/mock/' | relative_url }}">开始限时小测</a>
+      </div>
+      <p class="hub-muted">先排到期错题，再看最近一次作答。没有记录的考点归为待测。</p>
+      <p class="hub-note-summary" data-diagnosis-totals></p>
+      <ul class="hub-list hub-recommendations" data-diagnosis-list></ul>
+    </section>
     <section class="study-surface hub-card" id="topic-progress" aria-labelledby="topic-title">
       <div class="hub-section-head"><h2 id="topic-title">课程考点与专题进度</h2><a class="allen-text-link" href="{{ '/teaching/' | relative_url }}">看课程大纲</a></div>
       <p class="hub-muted">正确率按本轮已提交题数计算，跳过计入分母。用时统计本次更新后提交的题，切到后台的时间不计入。</p>
@@ -101,9 +111,20 @@ study_hub: true
       </div>
       <textarea class="hub-copy" rows="8" aria-label="学习反馈文本" data-copy-fallback readonly hidden></textarea>
     </section>
+    <section class="study-surface hub-card" id="backup" aria-labelledby="backup-title">
+      <h2 id="backup-title">学习数据备份与提醒</h2>
+      <p class="hub-muted">JSON 可在另一台设备合并恢复。导入时保留本机有效记录。日历文件包含复习和考试日期，可在自己的日历 App 设置提醒。</p>
+      <div class="study-actions">
+        <button type="button" class="study-minor" data-study-export>下载学习备份 JSON</button>
+        <button type="button" class="study-minor" data-study-import>导入学习备份</button>
+        <button type="button" class="study-minor" data-calendar-export>导出复习日历</button>
+        <input type="file" accept=".json,application/json" data-study-file hidden>
+      </div>
+      <p class="hub-muted" role="status" data-backup-status></p>
+    </section>
   </div>
   <div class="hub-print" data-hub-print aria-hidden="true"></div>
-  <p class="hub-muted hub-storage">计划、收藏和记录保存在当前浏览器。换设备或清除浏览器数据前，可导出周报 CSV 或错题备份。CSV 用于查看周报，错题备份可以导回错题本。</p>
+  <p class="hub-muted hub-storage">学习记录默认只保存在当前浏览器。清除站点数据或换设备前，可下载 JSON 备份。</p>
   <script type="application/json" data-hub-topics-source>{{ site.data.practice | jsonify | replace: '<', '\u003c' }}</script>
   <script type="application/json" data-hub-notes-source>{{ site.data.study_notes | jsonify | replace: '<', '\u003c' }}</script>
 </main>

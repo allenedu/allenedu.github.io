@@ -1,5 +1,5 @@
 import {plainToTex} from "./math-notation.mjs?v=school3";
-import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=school3";
+import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=study2";
 (function () {
   "use strict";
   var root = document.documentElement;

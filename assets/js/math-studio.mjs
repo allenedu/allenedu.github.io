@@ -1,7 +1,7 @@
 import {experiments,getExperiment,renderExperiment,animationControl} from "./math-studio-models.mjs?v=play4";
 import {escape,fmt,stateFor} from "./math-studio-core.mjs?v=school3";
 import {mixedHTML} from "./math-notation.mjs?v=school3";
-import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=school3";
+import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=study2";
 
 const studio=document.querySelector("[data-math-studio]");
 if(studio){

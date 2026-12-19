@@ -5,6 +5,7 @@ description: 按课程练习数学、物理和统计学，支持图像读数、�
 permalink: /practice/
 author_profile: false
 practice: true
+needs_math: true
 ---
 <main id="main" class="allen-container allen-inner-main practice-page" data-practice
   data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}"
@@ -66,7 +67,7 @@ practice: true
     </div>
   </section>
   <p class="practice-empty" data-practice-error hidden>练习暂时加载失败。请刷新页面重试。</p>
-  <p class="practice-local" data-storage-notice hidden>当前浏览器的存储不可用。可以继续作答，关闭页面前请记下练习结果。</p>
+  <p class="practice-local" data-storage-notice hidden>部分学习数据无法读写。已保留原记录，可继续作答。关闭本页前请记下可能尚未保存的结果。</p>
 
   <template data-question-template>
     <article class="practice-panel">

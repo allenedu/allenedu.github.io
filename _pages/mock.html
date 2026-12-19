@@ -1,0 +1,45 @@
+---
+layout: learning
+title: 限时模拟练习
+description: 从原创题库按学科组卷，保存答题进度，到时交卷后核对正确率和解析。
+permalink: /mock/
+author_profile: false
+mock_exam: true
+needs_math: true
+---
+<main id="main" class="allen-container allen-inner-main practice-page study-page mock-page" data-mock-page
+  data-hub-url="{{ '/study/#recommendations' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}">
+  <header class="allen-page-heading">
+    <h1>限时模拟练习</h1>
+    <p>用原创题做一份小卷。作答期间不显示答案，交卷后按每题一分自动评分。</p>
+  </header>
+  <noscript><p class="study-empty">开启 JavaScript 后可以组卷、作答和查看结果。</p></noscript>
+  <p class="mock-status" role="status" data-mock-status hidden></p>
+  <section data-mock-setup hidden>
+    <form class="study-surface mock-fields" data-mock-form>
+      <label class="study-field">学科<select name="subject">
+        <option value="">全部学科</option><option value="math">数学</option><option value="physics">物理</option><option value="stats">统计学</option>
+      </select></label>
+      <label class="study-field">组卷方式<select name="strategy">
+        <option value="adaptive">优先到期错题和薄弱题</option><option value="random">随机组卷</option>
+      </select></label>
+      <label class="study-field">题数<select name="count"><option value="5">5 题</option><option value="10">10 题</option><option value="15">15 题</option></select></label>
+      <label class="study-field">限时<select name="minutes"><option value="8">8 分钟</option><option value="15">15 分钟</option><option value="25">25 分钟</option></select></label>
+      <button class="allen-button allen-button-small" type="submit">组卷并开始</button>
+    </form>
+    <p class="mock-note">仅含可自动评分的选择题与数值题。它是短时原创练习，分数不换算为官方考试等级。</p>
+    <section aria-labelledby="mock-history-title"><h2 id="mock-history-title">最近的小测</h2><ul class="mock-history" data-mock-history></ul></section>
+  </section>
+  <section class="practice-session-grid" data-mock-session hidden>
+    <div data-mock-question></div>
+    <aside class="practice-guide" aria-label="答题与交卷">
+      <h2>本卷进度</h2><p data-mock-clock class="practice-challenge-time" role="timer" aria-label="本卷剩余时间"></p>
+      <p data-mock-progress></p><nav aria-label="跳到题目" class="practice-steps mock-steps" data-mock-nav></nav>
+      <button type="button" class="allen-button allen-button-small" data-mock-submit>交卷</button>
+      <p class="mock-note">离开页面或刷新后仍按原时间倒计时。换题时会保留已输入的答案。</p>
+    </aside>
+  </section>
+  <section data-mock-result hidden></section>
+  <p class="mock-note">成绩和答题草稿保存在本浏览器。站内保留最近 20 份小测，可在学习台导出备份。</p>
+  <script type="application/json" data-mock-data>{{ site.data.practice | jsonify | replace: '<', '\u003c' }}</script>
+</main>

@@ -31,7 +31,7 @@ layout: learning
       <footer class="allen-reader-end">
         {% if page.course %}<p><a class="allen-text-link" href="{{ '/study/#topic-progress' | relative_url }}">看考点速览和练习进度</a></p>{% endif %}
         <div class="allen-button-row">
-          {% if page.practice_url %}<a class="allen-button allen-button-small" href="{{ page.practice_url | relative_url | escape }}">练本课程官方试题</a>{% endif %}
+          {% if page.practice_url %}<a class="allen-button allen-button-small" href="{{ page.practice_url | relative_url | escape }}">查看本课程官方试题</a>{% endif %}
           <a class="{% if page.practice_url %}allen-text-link{% else %}allen-button allen-button-small{% endif %}" href="{{ page.parent_url | relative_url }}">返回{{ page.parent_title }}</a>
           <a class="allen-text-link" href="{{ page.related_url | relative_url }}">{{ page.related_title | escape }}</a>
         </div>

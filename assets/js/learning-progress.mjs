@@ -6,7 +6,7 @@ export const favoritesKey = "allen-question-favorites-v1";
 export const activityKey = "allen-weekly-activity-v1";
 export const topicProgressPrefix = "allen-practice-v1-";
 export const challengePrefix = "allen-timed-run-v1:";
-const paperLogKey = "allen-paper-log-v1";
+export const paperLogKey = "allen-paper-log-v1";
 
 export function readLocal(key, fallback) {
   const value = localStorage.getItem(key);
@@ -45,7 +45,7 @@ export function topicStats(topic, raw) {
   return {attempted, correct, timed, duration, latest, total: topic.questions.length};
 }
 
-function localChange(key, fallback, change) {
+export function changeStored(key, fallback, change) {
   const apply = () => {
     const next = change(readLocal(key, fallback));
     localStorage.setItem(key, JSON.stringify(next));
@@ -61,13 +61,13 @@ export function readFavorites() {
 }
 
 export function toggleFavorite(ref) {
-  return localChange(favoritesKey, [], items => items.includes(ref)
+  return changeStored(favoritesKey, [], items => items.includes(ref)
     ? items.filter(item => item !== ref) : [...items, ref]);
 }
 
-export function recordActivity(topicId, result, durationMs, mode, when = new Date()) {
+export function recordActivity(topicId, result, durationMs, mode, when = new Date(), evidence) {
   const today = dateKey(when);
-  return localChange(activityKey, {}, previous => {
+  return changeStored(activityKey, {}, previous => {
     const recent = Object.fromEntries(Object.entries(previous).filter(([day]) => day >= dateKey(when, -55)));
     const day = recent[today] ?? {};
     const item = day[topicId] ?? {attempts: 0, correct: 0, durationMs: 0, replays: 0};
@@ -75,9 +75,15 @@ export function recordActivity(topicId, result, durationMs, mode, when = new Dat
       attempts: item.attempts + 1,
       correct: item.correct + Number(result === "correct"),
       durationMs: item.durationMs + durationMs,
-      replays: item.replays + Number(mode === "review")
+      replays: item.replays + Number(mode === "review"),
+      items: evidence ? {...item.items, [evidence.ref]: evidence} : item.items
     }}};
   });
+}
+
+export function practiceEvidence() {
+  const days = readLocal(activityKey, {});
+  return Object.values(days).flatMap(day => Object.values(day).flatMap(row => Object.values(row.items ?? {})));
 }
 
 export function weekActivity(end = new Date()) {
@@ -103,11 +109,11 @@ export function studySnapshot() {
 }
 
 export function changePlan(change) {
-  return localChange(planKey, {exam: "", examName: "", items: []}, change);
+  return changeStored(planKey, {exam: "", examName: "", items: []}, change);
 }
 
 export function changePapers(change) {
-  return localChange(paperLogKey, [], change);
+  return changeStored(paperLogKey, [], change);
 }
 
 export function sampleRefs(refs, count, random = Math.random) {

@@ -1,4 +1,4 @@
-import {setMath} from "./math-renderer.mjs?v=school3";
+import {setMath} from "./math-renderer.mjs?v=study2";
 import {formatNumber, parametersFor, physicsModel} from "./physics-studio-models.mjs?v=2";
 import {paintPhysicsScene, sceneWidth, sceneHeight} from "./physics-studio-scenes.mjs?v=2";
 

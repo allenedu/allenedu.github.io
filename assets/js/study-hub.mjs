@@ -1,9 +1,13 @@
-import {mathReady, renderMath, setMath} from "./math-renderer.mjs?v=school3";
+import {requestMath, renderMath} from "./math-renderer.mjs?v=study2";
+import {appendMath as math} from "./question-math.mjs";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
-import {dateKey, isDue, reasons, subjects} from "./study-state.mjs?v=2";
+import {dateKey, isDue, readReviews, reasons, reviewStorageKey, subjects} from "./study-state.mjs?v=2";
 import {copyTaskText, recentTaskKey, taskFragment} from "./task-state.mjs?v=1";
-import {changePapers, changePlan, challengePrefix, csvCell, dayDistance, durationText, readLocal,
-  sampleRefs, studySnapshot, topicProgressPrefix, topicStats} from "./learning-progress.mjs";
+import {changePapers, changePlan, challengePrefix, csvCell, dayDistance, durationText, readLocal, weekActivity,
+  activityKey, favoritesKey, paperLogKey, planKey, practiceEvidence, sampleRefs, topicProgressPrefix, topicStats} from "./learning-progress.mjs?v=2";
+import {indexQuestions, makeDiagnosis} from "./adaptive-study.mjs";
+import {loadMocks, mockEvidence, mockKey, scoreMock} from "./mock-state.mjs";
+import {backupLimit, exportBackup, parseBackup, reminderCalendar, restoreBackup} from "./study-backup.mjs";
 
 const page = document.querySelector("[data-study-hub]");
 if (page) startHub(page);
@@ -12,8 +16,7 @@ function startHub(root) {
   const $ = selector => root.querySelector(selector);
   const topics = JSON.parse($("[data-hub-topics-source]").textContent);
   const notes = JSON.parse($("[data-hub-notes-source]").textContent) ?? {};
-  const questions = new Map(topics.flatMap(topic => topic.questions.map(question =>
-    [topic.id + "/" + question.id, {topic, question}])));
+  const questions = indexQuestions(topics);
   const practice = new URL(root.dataset.practiceUrl, location.href);
   const status = $("[data-hub-status]");
   const examForm = $("[data-exam-form]");
@@ -26,22 +29,14 @@ function startHub(root) {
   let snapshot;
   let currentDay;
   let report;
+  let diagnosis = [];
+  let mocks = {active: null, papers: []};
 
   function node(tag, text, className) {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
     if (className) el.className = className;
     return el;
-  }
-
-  function math(el, value) {
-    el.replaceChildren(...value.split("$").map((part, index) => {
-      if (index % 2 === 0) return document.createTextNode(part);
-      const span = node("span", undefined, "allen-tex");
-      setMath(span, part);
-      if (!span.dataset.mathRendered) span.textContent = part;
-      return span;
-    }));
   }
 
   function url(path) {
@@ -89,6 +84,43 @@ function startHub(root) {
 
   function recordId() {
     return globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+
+  function downloadFile(content, type, filename) {
+    const address = URL.createObjectURL(new Blob(content, {type}));
+    const download = node("a");
+    download.href = address;
+    download.download = filename;
+    download.click();
+    window.setTimeout(() => URL.revokeObjectURL(address), 1000);
+  }
+
+  function safeRec(key, fallback, normalize = value => value) {
+    try { return normalize(readLocal(key, fallback)); }
+    catch {
+      message("有一类本地记录无法读取，其他功能仍可用。原记录已保留。");
+      return fallback;
+    }
+  }
+
+  function renderDiagnosis() {
+    const totals = Object.fromEntries(["due","missed","assisted","unseen","correct"].map(kind =>
+      [kind, diagnosis.filter(row => row.status === kind).length]));
+    $("[data-diagnosis-totals]").textContent = "到期 " + totals.due + " · 待巩固 " + (totals.missed + totals.assisted)
+      + " · 待测 " + totals.unseen + " · 已有独立答对记录 " + totals.correct;
+    const resume = $("[data-mock-resume]");
+    resume.textContent = mocks.active ? "继续上次小测" : "智能组卷与限时小测";
+    const list = $("[data-diagnosis-list]");
+    const rows = diagnosis.filter(row => row.status !== "correct").slice(0, 6);
+    list.replaceChildren(...rows.map(row => {
+      const item = node("li", undefined, "hub-row");
+      const text = node("div");
+      text.append(node("strong", row.question.skill), node("p", row.topic.title + " · " + row.explanation, "hub-muted"));
+      const href = practiceUrl((row.status === "due" ? "review/" : "variant/") + row.ref);
+      item.append(text, link(row.status === "due" ? "开始复做" : "练这道", href));
+      return item;
+    }));
+    if (!rows.length) list.append(node("li", "今天的站内题已有独立答对记录。可用小测检验保持情况。", "hub-muted"));
   }
 
   function renderTopics() {
@@ -245,6 +277,9 @@ function startHub(root) {
     const today = dateKey();
     const start = week[0].day;
     const weekPapers = papers.filter(paper => paper.day >= start && paper.day <= today);
+    const weekMocks = mocks.papers.filter(paper => paper.finishedAt !== null && dateKey(new Date(paper.finishedAt)) >= start
+      && dateKey(new Date(paper.finishedAt)) <= today).map(paper => ({paper, grade: scoreMock(paper, questions)}));
+    const weak = diagnosis.filter(row => row.status !== "unseen" && row.status !== "correct").slice(0, 3);
     const totals = week.reduce((sum, day) => ({
       attempts: sum.attempts + day.attempts, correct: sum.correct + day.correct,
       durationMs: sum.durationMs + day.durationMs, replays: sum.replays + day.replays
@@ -257,7 +292,7 @@ function startHub(root) {
     const accuracy = totals.attempts ? Math.round(totals.correct / totals.attempts * 100) + "%" : "—";
     const lead = "站内提交 " + totals.attempts + " 次 · 正确率 " + accuracy + " · 作答用时 "
       + durationText(totals.durationMs) + " · 复做 " + totals.replays + " 次";
-    const detail = "真题 " + weekPapers.length + " 份 · 到期错题 " + due + " 道 · 计划完成 " + done + "/" + plan.items.length;
+    const detail = "真题 " + weekPapers.length + " 份 · 小测 " + weekMocks.length + " 份 · 到期错题 " + due + " 道 · 计划完成 " + done + "/" + plan.items.length;
     const reasonText = counts.length ? counts.map(([label, count]) => label + " " + count).join(" / ") : "暂无记录";
     const wrap = node("div", undefined, "hub-report-data");
     wrap.append(node("p", start + " 至 " + today, "hub-muted"), node("p", lead), node("p", detail));
@@ -274,6 +309,17 @@ function startHub(root) {
       chart.append(col);
     }
     wrap.append(chart, node("p", "错题本归因汇总"), node("p", reasonText, "hub-muted"));
+    if (weak.length) {
+      const list = node("ul");
+      for (const row of weak) list.append(node("li", row.question.skill + " · " + row.explanation));
+      wrap.append(node("p", "建议下一次先练"), list);
+    }
+    if (weekMocks.length) {
+      const list = node("ul");
+      for (const {paper, grade} of weekMocks) list.append(node("li", dateKey(new Date(paper.finishedAt))
+        + " 小测 " + grade.score + " / " + grade.total));
+      wrap.append(node("p", "本周小测成绩"), list);
+    }
     if (weekPapers.length) {
       const list = node("ul");
       for (const paper of weekPapers) list.append(node("li", paper.day + " " + paperLabel(paper)));
@@ -287,10 +333,15 @@ function startHub(root) {
     report = {
       text: ["Allen智学 · 学习反馈", start + " 至 " + today, lead, detail, "错题本归因 " + reasonText,
         ...weekPapers.map(paper => paper.day + " " + paperLabel(paper)),
+        ...weekMocks.map(({paper, grade}) => dateKey(new Date(paper.finishedAt)) + " 小测 " + grade.score + " / " + grade.total),
+        ...weak.map(row => "建议先练 " + row.question.skill + " · " + row.explanation),
         ...next.map(item => "下一步 " + item.day + " " + item.title)].join("\n"),
       rows: [["类型", "日期", "内容", "提交或得分", "答对或满分", "用时分钟", "复做次数"],
         ...week.map(day => ["专题及复做", day.day, "", day.attempts, day.correct, (day.durationMs / 60000).toFixed(2), day.replays]),
         ...weekPapers.map(paper => ["真题", paper.day, paper.title, paper.score, paper.maximum, paper.minutes, ""]),
+        ...weekMocks.map(({paper, grade}) => ["原创小测", dateKey(new Date(paper.finishedAt)), "", grade.score, grade.total,
+          ((paper.finishedAt - paper.startedAt) / 60000).toFixed(2), ""]),
+        ...weak.map(row => ["建议先练", today, row.question.skill + " · " + row.explanation, "", "", "", ""]),
         ...counts.map(([label, count]) => ["错因", today, label, count, "", "", ""]),
         ...next.map(item => ["下一步", item.day, item.title, "", "", "", ""])]
     };
@@ -298,13 +349,38 @@ function startHub(root) {
   }
 
   function refresh() {
-    try {
-      snapshot = studySnapshot();
-    } catch {
-      message("部分本地记录无法读取。请保留现有数据，检查浏览器是否允许存储。");
-      return;
+    const basePlan = {exam: "", examName: "", items: []};
+    let week;
+    try { week = weekActivity(); }
+    catch {
+      message("最近学习记录无法读取。现有数据已保留。");
+      week = Array.from({length: 7}, (_, i) => ({day: dateKey(new Date(), i - 6), attempts: 0, correct: 0, durationMs: 0, replays: 0}));
     }
+    snapshot = {
+      plan: safeRec(planKey, basePlan, value => {
+        if (!value || !Array.isArray(value.items)) throw new TypeError("Invalid plan");
+        return value;
+      }),
+      favorites: safeRec(favoritesKey, [], value => {
+        if (!Array.isArray(value)) throw new TypeError("Invalid favorites");
+        return value;
+      }),
+      reviews: safeRec(reviewStorageKey, [], readReviews),
+      papers: safeRec(paperLogKey, [], value => {
+        if (!Array.isArray(value)) throw new TypeError("Invalid papers");
+        return value;
+      }),
+      week
+    };
+    try { mocks = loadMocks(topics); }
+    catch {mocks = {active: null, papers: []}; message("小测记录无法读取，其他学习功能仍可用。");}
+    const saved = new Map(topics.map(topic => [topic.id, safeRec(topicProgressPrefix + topic.id, {})]));
+    let history = [];
+    try { history = practiceEvidence(); }
+    catch { /* An unreadable activity store should not hide saved practice or reviews. */ }
+    diagnosis = makeDiagnosis(topics, saved, snapshot.reviews, [...history, ...mockEvidence(mocks, questions)]);
     currentDay = dateKey();
+    renderDiagnosis();
     renderToday();
     renderTopics();
     renderPlan();
@@ -319,7 +395,7 @@ function startHub(root) {
     printArea.setAttribute("aria-hidden", "false");
     root.dataset.printing = "true";
     restorePrint = plots.map(([host, graph]) => mountPracticePlot(host, graph, math));
-    await Promise.race([mathReady.catch(() => {}), new Promise(resolve => setTimeout(resolve, 900))]);
+    await Promise.race([requestMath().catch(() => {}), new Promise(resolve => setTimeout(resolve, 900))]);
     renderMath(printArea);
     requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
   }
@@ -426,14 +502,42 @@ function startHub(root) {
     field.select();
   });
   $("[data-report-csv]").addEventListener("click", () => {
-    const file = new Blob(["\uFEFF", report.rows.map(row => row.map(csvCell).join(",")).join("\r\n")],
-      {type: "text/csv;charset=utf-8"});
-    const address = URL.createObjectURL(file);
-    const download = node("a");
-    download.href = address;
-    download.download = "Allen-学习周报-" + dateKey() + ".csv";
-    download.click();
-    window.setTimeout(() => URL.revokeObjectURL(address), 1000);
+    downloadFile(["\uFEFF", report.rows.map(row => row.map(csvCell).join(",")).join("\r\n")],
+      "text/csv;charset=utf-8", "Allen-学习周报-" + dateKey() + ".csv");
+  });
+
+  const backupStatus = $("[data-backup-status]");
+  const backupFile = $("[data-study-file]");
+  $("[data-study-export]").addEventListener("click", () => {
+    try {
+      const {backup, skipped} = exportBackup(topics);
+      downloadFile([JSON.stringify(backup, null, 2)], "application/json", "Allen-学习备份-" + dateKey() + ".json");
+      backupStatus.textContent = "已生成 " + backup.records.length + " 项备份。"
+        + (skipped.length ? "有 " + skipped.length + " 项无法读取，本机原记录已保留。" : "");
+    } catch { backupStatus.textContent = "无法读取本机学习数据。"; }
+  });
+  $("[data-study-import]").addEventListener("click", () => backupFile.click());
+  backupFile.addEventListener("change", async () => {
+    const file = backupFile.files[0];
+    backupFile.value = "";
+    if (!file) return;
+    if (file.size > backupLimit) {
+      backupStatus.textContent = "文件超过 2 MB，请选择 Allen智学 导出的学习备份。";
+      return;
+    }
+    try {
+      const restored = await restoreBackup(parseBackup(await file.text(), topics), topics);
+      refresh();
+      examForm.elements.namedItem("exam").value = snapshot.plan.exam;
+      examForm.elements.namedItem("examName").value = snapshot.plan.examName;
+      backupStatus.textContent = "已合并 " + restored + " 项学习数据。备份中未提交的小测会按备份里已保存的答案评分。";
+    } catch { backupStatus.textContent = "备份格式无效或本机存储写入失败。现有记录已保留。"; }
+  });
+  $("[data-calendar-export]").addEventListener("click", () => {
+    const calendar = reminderCalendar(snapshot.reviews, snapshot.plan);
+    if (!calendar.count) {backupStatus.textContent = "还没有可导出的复习或考试日期。"; return;}
+    downloadFile([calendar.text], "text/calendar;charset=utf-8", "Allen-复习日历.ics");
+    backupStatus.textContent = "已导出 " + calendar.count + " 个日期。导入后可在日历中设置提醒。";
   });
   $("[data-report-print]").addEventListener("click", () =>
     print("学习周报", $("[data-report-body]").firstElementChild.cloneNode(true)));
@@ -446,7 +550,10 @@ function startHub(root) {
   planForm.elements.namedItem("day").value = paperForm.elements.namedItem("day").value = dateKey();
   const fromPaper = new URLSearchParams(location.search).get("paper");
   if (fromPaper) paperForm.elements.namedItem("title").value = fromPaper.slice(0, 100);
-  window.addEventListener("storage", refresh);
+  window.addEventListener("storage", event => {
+    if (event.key === null || [activityKey, favoritesKey, mockKey, paperLogKey, planKey, reviewStorageKey].includes(event.key)
+      || event.key.startsWith(topicProgressPrefix)) refresh();
+  });
   window.addEventListener("pageshow", refresh);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && dateKey() !== currentDay) refresh();

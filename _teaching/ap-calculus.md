@@ -11,7 +11,7 @@ parent_title: 课程大纲
 parent_url: /teaching/
 nav_parent: /teaching/
 course: true
-practice_url: "/publications/?system=ap&q=AP%E5%BE%AE%E7%A7%AF%E5%88%86"
+practice_url: "/publications/?exam-system=ap&exam-q=AP+Calculus#exam-pairs"
 learning_tools: true
 units:
 - id: unit-1
@@ -48,14 +48,12 @@ related_url: /year-archive/#secant-tangent
 related_title: 把课程概念放进数学实验
 ---
 ### Course Overview / 课程概述
-This course provides comprehensive teaching for AP Calculus AB and BC, following the official College Board curriculum framework. It focuses on systematic learning of calculus concepts and rigorous exam-oriented training for international high school students.
 
-本课程针对AP微积分AB与BC提供系统化教学，严格遵循College Board官方考纲，面向国际高中学生开展完整的微积分知识学习与标准化备考训练。
+站内大纲以函数基础、极限、微分、积分与微分方程为学习主线。College Board 的 AP Calculus AB 课程框架包含单元 1–8；BC 涵盖这些单元并加入 BC 专属主题和单元 9–10。参数、极坐标、向量函数和无穷级数见 BC 范围。下方编号是站内教学顺序。
 
-### Course Content / 课程内容
-Covers all key topics of AP Calculus AB & BC: Limits & Continuity, Derivatives, Applications of Differentiation, Integrals, Applications of Integration, Differential Equations, Sequences & Series (BC only), and Parametric/Polar Functions (BC only).
+自 **2027 年 5 月**起，AB 和 BC 的选择题部分为 42 题、100 分钟。题量与用时请以各自当年的官方考试页面为准。
 
-全面覆盖AP微积分AB/BC全部核心内容：极限与连续性、导数、微分应用、积分、积分应用、微分方程、级数（BC专属）、参数方程与极坐标（BC专属）。
+[AP Calculus AB 课程](https://apcentral.collegeboard.org/courses/ap-calculus-ab) · [AP Calculus BC 课程](https://apcentral.collegeboard.org/courses/ap-calculus-bc) · [AB 考试说明](https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam) · [BC 考试说明](https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam)
 
 ### Teaching Focus / 教学重点
 Focus on logical understanding of calculus principles, standard problem-solving methods, exam question analysis, and step-by-step calculation skills. Help students grasp key scoring points and efficiently improve exam performance.
