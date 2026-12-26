@@ -1,6 +1,6 @@
 import {setMath} from "./math-renderer.mjs?v=school3";
 import {mountPracticePlot} from "./practice-plot.mjs?v=1";
-import {answerStatus, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs";
+import {answerStatus, practiceProgressKey, practiceReviewId, progressFor, readResponses} from "./practice-state.mjs?v=2";
 import {dateKey, isDue, newReview, readReviews, reviewResult, reviewStorageKey, withReviewLock} from "./study-state.mjs?v=2";
 import {copyTaskText, readTask, recentTaskKey, taskProgressPrefix, taskReport} from "./task-state.mjs?v=1";
 
@@ -37,7 +37,7 @@ function math(node, text) {
 }
 
 const topicUrl = (topic, question = "") => (topic.taskRoute ?? "#" + topic.id) + (question ? "/" + question : "");
-const progressKey = topic => topic.taskRoute ? taskProgressPrefix + topic.taskRoute : "allen-practice-v1-" + topic.id;
+const progressKey = topic => topic.taskRoute ? taskProgressPrefix + topic.taskRoute : practiceProgressKey(topic.id);
 
 function savedReviews() {
   return readReviews(JSON.parse(localStorage.getItem(reviewStorageKey) || "[]"));

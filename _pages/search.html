@@ -1,0 +1,44 @@
+---
+layout: learning
+title: 搜索学习资源
+description: 用课程名、中英文考点或试卷代码，搜索 Allen 智学的专题题目、复习卡、官方真题、实验和词汇。
+permalink: /search/
+resource_finder: true
+---
+<main class="allen-container allen-inner-main finder-page" id="main" data-finder
+  data-index="{{ '/search-index.json' | relative_url }}">
+  <header class="finder-heading">
+    <h1>搜索学习资源</h1>
+    <p>输入课程名、中英文考点或试卷代码。</p>
+    {% include allen-search-form.html %}
+  </header>
+  <div class="finder-layout">
+    <div class="finder-controls" aria-label="搜索筛选" data-finder-controls hidden>
+      <div class="finder-filters" role="group" aria-label="资源类型">
+        <button type="button" data-kind="" aria-pressed="true">全部</button>
+        <button type="button" data-kind="course" aria-pressed="false">课程</button>
+        <button type="button" data-kind="practice" aria-pressed="false">练习</button>
+        <button type="button" data-kind="revision" aria-pressed="false">复习</button>
+        <button type="button" data-kind="papers" aria-pressed="false">真题</button>
+        <button type="button" data-kind="lab" aria-pressed="false">实验</button>
+        <button type="button" data-kind="terms" aria-pressed="false">词汇</button>
+        <button type="button" data-kind="tools" aria-pressed="false">工具</button>
+      </div>
+    </div>
+    <section class="finder-results" aria-label="搜索结果" data-finder-results hidden>
+      <p class="finder-status" role="status" data-finder-status></p>
+      <ol class="finder-list" data-finder-list></ol>
+      <button class="allen-button allen-button-outline allen-button-small" type="button" data-finder-more hidden>显示更多结果</button>
+    </section>
+    <section class="finder-browse" aria-labelledby="browse-title" data-finder-browse>
+      <h2 id="browse-title">按资源类型浏览</h2>
+      <ul class="finder-browse-grid">
+        {% assign sections = site.data.learning.resources | concat: site.data.learning.search_sections %}
+        {% for item in sections %}
+        <li><a href="{{ item.url | relative_url }}"><strong>{{ item.title | escape }}</strong><span>{{ item.description | escape }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <noscript><p class="finder-status">开启 JavaScript 后可以搜索，分类入口可直接打开。</p></noscript>
+  </div>
+</main>

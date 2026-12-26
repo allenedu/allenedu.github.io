@@ -1,0 +1,12 @@
+<form class="allen-search-form" role="search" action="{{ '/search/' | relative_url }}" method="get">
+  <label class="allen-visually-hidden" for="allen-site-query">搜索课程、考点或试卷代码</label>
+  <span class="allen-search-icon">{% include allen-icon.html name='search' %}</span>
+  <input type="search" id="allen-site-query" name="q" placeholder="例如 P4 向量、导数、WMA14"
+    maxlength="120" enterkeyhint="search" autocomplete="off" spellcheck="false">
+  <button class="allen-button" type="submit">搜索</button>
+</form>
+<div class="allen-search-suggestions" aria-label="搜索示例">
+  {% for example in site.data.learning.search_examples %}
+    <a href="{{ '/search/' | relative_url }}?q={{ example | url_encode }}">{{ example | escape }}</a>
+  {% endfor %}
+</div>

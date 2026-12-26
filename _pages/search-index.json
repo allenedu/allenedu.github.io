@@ -1,0 +1,83 @@
+---
+layout: null
+permalink: /search-index.json
+sitemap: false
+---
+{
+  "sections": [
+    {%- assign sections = site.data.learning.resources | concat: site.data.learning.search_sections -%}
+    {%- for entry in sections -%}
+      {"kind":{{ entry.kind | jsonify }},"title":{{ entry.title | jsonify }},"detail":{{ entry.description | jsonify }},"href":{{ entry.url | relative_url | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "course": [
+    {%- for course in site.teaching -%}
+      {%- assign course_url = course.url | relative_url -%}
+      {"title":{{ course.title | jsonify }},"detail":{{ course.description | jsonify }},"href":{{ course_url | jsonify }}}
+      {%- for unit in course.units -%}
+        ,{"title":{{ unit.title | jsonify }},"context":{{ course.title | jsonify }},"detail":{{ unit.english | jsonify }},"href":{{ course_url | append: '#' | append: unit.id | jsonify }}}
+      {%- endfor -%}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "practice": [
+    {%- assign practice_url = '/practice/' | relative_url -%}
+    {%- for topic in site.data.practice -%}
+      {"title":{{ topic.title | jsonify }},"context":{{ topic.course | jsonify }},"detail":{{ topic.description | jsonify }},"subject":{{ topic.subject | jsonify }},"href":{{ practice_url | append: '#' | append: topic.id | jsonify }}}
+      {%- for question in topic.questions -%}
+        ,{"title":{{ question.skill | jsonify }},"context":{{ topic.course | jsonify }},"detail":{{ topic.title | jsonify }},"subject":{{ topic.subject | jsonify }},"words":{{ question.en | append: ' ' | append: question.zh | jsonify }},"href":{{ practice_url | append: '#variant/' | append: topic.id | append: '/' | append: question.id | jsonify }}}
+      {%- endfor -%}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "revision": [
+    {%- assign revision_url = '/revision/' | relative_url -%}
+    {%- assign quiz_url = '/quiz/' | relative_url -%}
+    {%- for group in site.data.revision -%}
+      {"kind":"quiz","title":{{ group.title | jsonify }},"context":{{ group.course | jsonify }},"detail":{{ group.description | jsonify }},"subject":{{ group.subject | jsonify }},"href":{{ quiz_url | append: '#take/' | append: group.id | jsonify }}}
+      {%- for item in group.items -%}
+        ,{"title":{{ item.title | jsonify }},"context":{{ group.course | jsonify }},"detail":{{ group.title | jsonify }},"subject":{{ group.subject | jsonify }},"words":{{ item.terms | jsonify }},"href":{{ revision_url | append: '#card-' | append: group.id | append: '-' | append: item.id | jsonify }}}
+      {%- endfor -%}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "papers": [
+    {%- assign papers_url = '/publications/' | relative_url -%}
+    {%- for paper in site.data.paper_resources -%}
+      {%- assign paper_query = paper.title | url_encode -%}
+      {"title":{{ paper.title | jsonify }},"context":{{ paper.provider | jsonify }},"detail":{{ paper.type | jsonify }},"subject":{{ paper.subject | jsonify }},"words":{{ paper.keywords | jsonify }},"href":{{ papers_url | append: '?system=' | append: paper.system | append: '&q=' | append: paper_query | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "math-lab": [
+    {%- assign math_url = '/year-archive/' | relative_url -%}
+    {%- for experiment in site.data.math_studio.experiments -%}
+      {"title":{{ experiment.title | jsonify }},"context":{{ experiment.category | append: ' · ' | append: experiment.level | jsonify }},"detail":{{ experiment.summary | jsonify }},"subject":"math","words":{{ experiment.keywords | jsonify }},"href":{{ math_url | append: '#' | append: experiment.id | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "physics-lab": [
+    {%- assign physics_url = '/physics-lab/' | relative_url -%}
+    {%- for experiment in site.data.physics_studio.experiments -%}
+      {"title":{{ experiment.title | jsonify }},"context":{{ experiment.category | append: ' · ' | append: experiment.level | jsonify }},"detail":{{ experiment.summary | jsonify }},"subject":"physics","words":{{ experiment.keywords | jsonify }},"href":{{ physics_url | append: '#' | append: experiment.id | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "terms": [
+    {%- for topic in site.talks -%}
+      {%- assign topic_url = topic.url | relative_url -%}
+      {"title":{{ topic.title | jsonify }},"context":{{ topic.subtitle | jsonify }},"detail":{{ topic.description | jsonify }},"href":{{ topic_url | jsonify }}}
+      {%- comment -%}Index the published glossary rows and link to their existing in-page search.{%- endcomment -%}
+      {%- assign rows = topic.content | split: '<tr data-glossary-row>' -%}
+      {%- for row in rows offset:1 -%}
+        {%- assign columns = row | split: '</th>' -%}
+        {%- assign term = columns[0] | strip_html | strip | replace: '&amp;', '&' -%}
+        {%- assign definition = columns[1] | split: '</td>' | first | split: '</span>' | last | strip_html | strip | replace: '&amp;', '&' -%}
+        {%- assign term_query = term | url_encode -%}
+        ,{"title":{{ term | jsonify }},"context":{{ topic.title | jsonify }},"detail":{{ definition | jsonify }},"href":{{ topic_url | append: '?q=' | append: term_query | jsonify }}}
+      {%- endfor -%}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}

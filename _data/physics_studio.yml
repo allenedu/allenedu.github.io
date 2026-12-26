@@ -4,6 +4,7 @@ experiments:
     category: 力学
     level: 高中
     title: 斜抛运动
+    keywords: 抛体 平抛 射程 projectile motion
     summary: 改变抛出速度和角度，追踪小球的轨迹、最高点和落点。
     symbol: g
     formula: 'x=v_0t\cos\theta,\quad y=v_0t\sin\theta-\frac12gt^2'
@@ -20,6 +21,7 @@ experiments:
     category: 力学
     level: 高中
     title: 单摆的周期
+    keywords: 单摆周期 小角度 simple pendulum
     summary: 拉开小球再放手，比较长摆和短摆经过最低点的节奏。
     symbol: T
     formula: 'T\approx 2\pi\sqrt{\frac{\ell}{g}}'
@@ -35,6 +37,7 @@ experiments:
     category: 力学
     level: 初中
     title: 漂浮、悬浮与下沉
+    keywords: 浮力 阿基米德原理 密度 buoyancy Archimedes
     summary: 把方块放入液体，观察排开液体的体积与力的变化。
     symbol: F_{\mathrm b}
     formula: 'F_{\mathrm b}=\rho_{\mathrm{液}}gV_{\mathrm{排}},\quad G=mg'
@@ -51,6 +54,7 @@ experiments:
     category: 力学
     level: 高中
     title: 小车碰撞与动量守恒
+    keywords: 弹性碰撞 非弹性碰撞 反弹 elastic collision momentum conservation
     summary: 让两辆小车在轨道上相撞，比较反弹、同速前进以及动能的变化。
     symbol: p
     formula: 'm_1u_1+m_2u_2=m_1v_1+m_2v_2'
@@ -70,6 +74,7 @@ experiments:
     category: 力学
     level: 高中
     title: 弹簧振子与能量
+    keywords: 简谐运动 振动 弹簧 oscillator Hooke
     summary: 拉开弹簧再放手，跟踪小车往返时动能与弹性势能的转换。
     symbol: k
     formula: 'T=2\pi\sqrt{\frac{m}{k}},\qquad E=\frac12mv^2+\frac12kx^2'
@@ -86,6 +91,7 @@ experiments:
     category: 波与声
     level: 高中
     title: 横波怎样传播
+    keywords: 行波 波速 波长 波动 transverse travelling wave
     summary: 跟踪一个彩色质点，分辨质点的振动和波峰的传播。
     symbol: \lambda
     formula: 'v=f\lambda'
@@ -102,6 +108,7 @@ experiments:
     category: 波与声
     level: 高中
     title: 两端固定的驻波
+    keywords: 驻波 共振 谐波 standing stationary wave nodes antinodes
     summary: 切换弦的振动模式，找出不动的波节和振幅最大的波腹。
     symbol: f_n
     formula: '\lambda_n=\frac{2L}{n},\quad f_n=\frac{nv}{2L}'
@@ -118,6 +125,7 @@ experiments:
     category: 波与声
     level: 高中
     title: 多普勒效应
+    keywords: 多普勒频移 波阵面 Doppler effect
     summary: 让声源经过两位观察者，比较前方密集与后方稀疏的波阵面。
     symbol: f'
     formula: 'f_{\mathrm{前}}=\frac{v}{v-v_s}f,\quad f_{\mathrm{后}}=\frac{v}{v+v_s}f'
@@ -133,6 +141,7 @@ experiments:
     category: 波与声
     level: 高中
     title: 双源水波干涉
+    keywords: 相干波源 叠加 相长 相消 wave interference superposition
     summary: 让两处振源同时起波，用彩色波峰和波谷观察水面哪里增强、哪里抵消。
     symbol: '\Delta\phi'
     formula: 'y=y_1+y_2,\quad\Delta\phi=\frac{2\pi}{\lambda}(r_1-r_2)+\phi_0'
@@ -150,6 +159,7 @@ experiments:
     category: 波与声
     level: 初中
     title: 回声测距
+    keywords: 超声 测距 声速 sonar echo sound speed
     summary: 发出一道声脉冲，跟踪它撞上墙面后何时返回接收器。
     symbol: '\Delta t'
     formula: 'd=\frac{v\Delta t}{2}'
@@ -165,6 +175,7 @@ experiments:
     category: 光学
     level: 初中
     title: 平面镜反射
+    keywords: 反射定律 光路图 plane mirror reflection ray diagram
     summary: 转动入射光，比较法线两侧的入射角与反射角。
     symbol: \theta_r
     formula: '\theta_i=\theta_r'
@@ -179,6 +190,7 @@ experiments:
     category: 光学
     level: 高中
     title: 折射与全反射
+    keywords: 折射定律 斯涅尔定律 临界角 全内反射 Snell refraction total internal reflection
     summary: 把光射向两种介质的交界面，寻找折射光消失的条件。
     symbol: n
     formula: 'n_1\sin\theta_1=n_2\sin\theta_2,\quad \theta_c=\arcsin\frac{n_2}{n_1}\ (n_1>n_2)'
@@ -196,6 +208,7 @@ experiments:
     category: 光学
     level: 初中
     title: 凸透镜成像
+    keywords: 薄透镜 焦距 实像 虚像 光路图 converging convex lens focal length ray diagram
     summary: 移动物体，观察光线会聚、平行或反向延长时的成像。
     symbol: f
     formula: '\frac1f=\frac1u+\frac1v,\quad M=-\frac vu'
@@ -213,6 +226,7 @@ experiments:
     category: 光学
     level: 初中
     title: 棱镜与白光色散
+    keywords: 棱镜色散 三棱镜 光谱 颜色 prism dispersion spectrum
     summary: 让一束白光穿过棱镜，看红到紫的光怎样分开。
     symbol: 'n(\lambda)'
     formula: 'n_{\mathrm{紫}}>n_{\mathrm{红}},\quad n_1\sin\theta_1=n_2\sin\theta_2'
@@ -228,6 +242,7 @@ experiments:
     category: 电磁学
     level: 初中
     title: 串联与并联电路
+    keywords: 串并联 欧姆定律 电阻 分流 分压 series parallel circuit resistance
     summary: 用同一电源接入两个电阻，观察电流和电压如何分配。
     symbol: I
     formula: 'I=\frac UR,\quad R_{\mathrm{串}}=R_1+R_2,\quad \frac{1}{R_{\mathrm{并}}}=\frac{1}{R_1}+\frac{1}{R_2}'
@@ -251,6 +266,7 @@ experiments:
     category: 电磁学
     level: 高中
     title: 磁铁与线圈
+    keywords: 电磁感应 楞次定律 法拉第定律 electromagnetic induction Faraday Lenz
     summary: 来回移动磁铁，观察线圈磁通变化和感应电动势的方向。
     symbol: \mathcal{E}
     formula: '\mathcal E=-N\frac{\mathrm d\Phi}{\mathrm dt}'
@@ -267,6 +283,7 @@ experiments:
     category: 电磁学
     level: 高中
     title: 通电导线受力
+    keywords: 安培力 电动机效应 motor effect magnetic force current
     summary: 改变电流方向和导线角度，看磁场中的力指向哪里。
     symbol: BIL
     formula: 'F=B\lvert I\rvert L\sin\theta'
@@ -283,6 +300,7 @@ experiments:
     category: 电磁学
     level: 高中
     title: 带电粒子在磁场中的轨迹
+    keywords: 洛伦兹力 圆周运动 Lorentz force charged particle
     summary: 发射一个粒子，换电荷或磁场方向，观察轨迹在哪一侧弯曲。
     symbol: qvB
     formula: 'r=\frac{mv}{|q|B},\qquad F=|q|vB'
@@ -304,6 +322,7 @@ experiments:
     category: 电磁学
     level: 高中
     title: 旋转线圈发电
+    keywords: 发电机 交流电 磁通 AC generator electromagnetic induction
     summary: 在磁场中转动线圈，用波形对照电动势大小和方向的交替变化。
     symbol: '\mathcal E_{\max}'
     formula: '\Phi=BS\cos(\omega t),\quad\mathcal E=-N\frac{\mathrm d\Phi}{\mathrm dt}'
@@ -320,6 +339,7 @@ experiments:
     category: 热学
     level: 初中
     title: 水的升温与沸腾
+    keywords: 沸点 加热曲线 汽化 heating curve boiling
     summary: 给水持续供热，对照水温曲线、沸腾气泡和蒸发量。
     symbol: Q
     formula: 'Q=Pt,\quad Q_{\mathrm{升温}}=mc\Delta T,\quad Q_{\mathrm{汽化}}=L_{\mathrm v}\Delta m'
@@ -336,6 +356,7 @@ experiments:
     category: 热学
     level: 高中
     title: 等温压缩气体
+    keywords: 玻意耳定律 压强与体积 Boyle isothermal ideal gas
     summary: 推动活塞，比较气体体积、压强以及粒子与器壁的碰撞。
     symbol: pV
     formula: 'pV=p_0V_0\quad(T\ \text{与气体量保持不变})'
@@ -351,6 +372,7 @@ experiments:
     category: 热学
     level: 初中
     title: 热传递与热平衡
+    keywords: 热交换 热平衡 热量 heat transfer thermal equilibrium
     summary: 让一热一冷的物体接触，追踪温度怎样趋向同一个值。
     symbol: T_{\mathrm{eq}}
     formula: 'm_1c(T_1-T_{\mathrm{eq}})=m_2c(T_{\mathrm{eq}}-T_2)'
@@ -368,6 +390,7 @@ experiments:
     category: 热学
     level: 高中
     title: 热气球怎样升降
+    keywords: 热气球 浮力 热空气 密度 hot air balloon buoyancy
     summary: 改变气囊温度和载重，看看气球什么时候升起来、什么时候落回地面。
     symbol: '\rho T'
     formula: '\begin{gathered}\rho_{\mathrm{内}}T_{\mathrm{内}}=\rho_{\mathrm{外}}T_{\mathrm{外}}\\F_0=(\rho_{\mathrm{外}}-\rho_{\mathrm{内}})gV-mg\end{gathered}'

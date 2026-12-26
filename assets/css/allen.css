@@ -75,6 +75,8 @@ body.allen-site {
 .allen-menu-toggle { display: none !important; }
 .allen-icon-button { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--allen-muted); background: transparent; border: 1px solid transparent; border-radius: 50%; padding: 9px; cursor: pointer; }
 .allen-icon-button:hover { background: var(--allen-soft); color: var(--allen-primary); }
+.allen-header-search { border-color: var(--allen-line); }
+.allen-header-search[aria-current="page"] { border-color: var(--allen-primary); background: var(--allen-hero); }
 .allen-icon-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .allen-icon-button .allen-sun, [data-theme="dark"] .allen-moon { display: none; }
 [data-theme="dark"] .allen-icon-button .allen-sun { display: block; }
@@ -332,7 +334,6 @@ body.allen-site {
   .allen-header-inner { gap: 16px; padding-inline: 24px; }
   .allen-nav { gap: 12px; }
   .allen-nav a { font-size: .85rem; }
-  .allen-header-cta { display: none; }
   .allen-hero-grid { gap: 35px; }
   .allen-resource-card { padding: 24px 20px; }
   .allen-course-layout { gap: 45px; }
@@ -340,15 +341,18 @@ body.allen-site {
   .allen-course-band-note { display: none; }
   .allen-footer-main { gap: 32px; }
 }
-@media (max-width: 850px) {
-  .allen-container { width: calc(100% - 48px); }
-  .allen-header-inner { min-height: 75px; padding-inline: 24px; flex-wrap: wrap; gap: 0; }
+@media (max-width: 1040px) {
+  .allen-header-inner { flex-wrap: wrap; gap: 0; }
   .allen-header-actions { margin-left: auto; }
   .allen-nav { order: 3; width: 100%; margin: 0; padding: 6px 0 18px; flex-wrap: wrap; gap: 0; }
   .allen-nav a { padding: 10px 15px 10px 0; flex: 0 0 33.333%; font-size: .95rem; }
   .allen-nav a[aria-current="page"]::after { display: none; }
   .allen-js .allen-menu-toggle { display: flex !important; }
   .allen-js .allen-nav:not(.is-open) { display: none; }
+}
+@media (max-width: 850px) {
+  .allen-container { width: calc(100% - 48px); }
+  .allen-header-inner { min-height: 75px; padding-inline: 24px; }
   .allen-hero-grid { padding-block: 48px 64px; gap: 35px; grid-template-columns: 1fr 1fr; }
   .allen-pill { font-size: .7rem; padding-inline: 9px; }
   .allen-modern .allen-hero h1 { font-size: 2rem; }

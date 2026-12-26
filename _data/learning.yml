@@ -1,29 +1,55 @@
+search_examples:
+  - P4 向量
+  - 9702 波动
+  - AP 微积分
+  - IB 物理
 resources:
-  - title: "课程大纲"
-    en: "COURSE OUTLINES"
-    description: "从知识框架出发，找到每个阶段的学习重点。"
-    action: "梳理知识体系"
+  - title: 课程大纲
+    kind: course
+    description: 按章节查课程范围，确定这一章需要掌握什么。
     url: /teaching/
     icon: book
     color: mint
-  - title: "历年真题"
-    en: "PAST PAPERS"
-    description: "按课程、考试体系或试卷代码找到官方试题、样卷与评分标准。"
-    action: "查找官方试题"
+  - title: 专题练习
+    kind: practice
+    description: 练一道看一道解析，读图题还可以在图上取数。
+    url: /practice/
+    icon: pencil
+    color: blue
+  - title: 考前复习
+    kind: revision
+    description: 做限时自测找薄弱点，再查公式、例题和易错点。
+    url: /revision/
+    icon: checklist
+    color: lilac
+  - title: 历年真题
+    kind: papers
+    description: 按考试体系、科目或试卷代码找官方试题和评分标准。
     url: /publications/
     icon: paper
     color: blue
-  - title: "数学词汇"
-    en: "MATH VOCABULARY"
-    description: "读懂题目里的每一个关键词，跨过语言这道坎。"
-    action: "积累数学表达"
+  - title: 错题本与计时
+    kind: tools
+    description: 记录错因，按复习日期重做，可导出错题备份。
+    url: /portfolio/#mistake-review
+    icon: clock
+    color: peach
+  - title: 数学词汇
+    kind: terms
+    description: 查中英对照和题目指令，点击词汇旁的按钮听发音。
     url: /talks/
     icon: letters
-    color: lilac
-  - title: "学习工具"
-    en: "STUDY TOOLS"
-    description: "计时做一套题，记下错因，按复习日期独立重做。"
-    action: "打开计时器与错题本"
-    url: /portfolio/
-    icon: spark
-    color: peach
+    color: mint
+search_sections:
+  - title: 学习任务
+    kind: tools
+    description: 打开课后任务，也可以自行组题并分享链接。
+    url: /tasks/
+  - title: 数学实验室
+    kind: math-lab
+    description: 调节参数，探索函数、几何、概率、导数和积分。
+    url: /year-archive/
+  - title: 物理实验室
+    kind: physics-lab
+    description: 播放动画，观察力学、波动、光学、电磁和热学现象。
+    url: /physics-lab/

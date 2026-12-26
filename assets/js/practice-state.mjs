@@ -1,4 +1,5 @@
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+export const practiceProgressKey = id => "allen-practice-v1-" + id;
 
 export function numberValue(raw) {
   if (typeof raw !== "string") return NaN;

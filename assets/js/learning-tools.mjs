@@ -24,6 +24,7 @@ if (glossary) {
   input.addEventListener('keydown', event => {
     if (event.key === 'Escape') { input.value = ''; filter(); }
   });
+  input.value = (new URLSearchParams(location.search).get('q') ?? '').slice(0, 120);
   glossary.hidden = false;
   filter();
 }

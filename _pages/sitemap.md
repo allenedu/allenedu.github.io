@@ -10,7 +10,7 @@ redirect_from:
 - /talkmap/
 ---
 <main class="allen-container allen-inner-main" id="main">
-  <header class="allen-page-heading"><p class="allen-eyebrow">FIND YOUR WAY</p><h1>想学什么，从这里出发。</h1><p>课程框架、数学英语、真题练习与交互实验，按你现在需要的方向选择。</p></header>
+  <header class="allen-page-heading"><h1>学习导航</h1><p>按分类浏览，或<a class="allen-text-link" href="{{ '/search/' | relative_url }}">搜索课程、考点和试卷代码</a>。</p></header>
   <div class="allen-directory-grid">
     <section class="allen-directory"><h2>课程与复习</h2><a href="{{ '/teaching/' | relative_url }}">浏览全部课程大纲</a>{% for course in site.teaching %}<a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a>{% endfor %}<a href="{{ '/practice/' | relative_url }}">按课程做专题练习</a><a href="{{ '/tasks/' | relative_url }}">学习任务与自选组题</a><a href="{{ '/revision/' | relative_url }}">考前自测与知识点速查</a><a href="{{ '/publications/' | relative_url }}">历年真题与官方资源</a><a href="{{ '/portfolio/' | relative_url }}">计时练习与错题复习</a></section>
     <section class="allen-directory"><h2>数学词汇</h2>{% assign vocabulary = site.talks | sort: 'order' %}{% for topic in vocabulary %}<a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}<span>{{ topic.term_count }} 个词条</span></a>{% endfor %}</section>
