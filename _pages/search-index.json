@@ -31,6 +31,13 @@ sitemap: false
       {%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%}
   ],
+  "written": [
+    {%- assign written_url = '/written/' | relative_url -%}
+    {%- for exercise in site.data.written -%}
+      {"kind":"practice","title":{{ exercise.title | jsonify }},"context":{{ exercise.course | append: ' · 解题训练' | jsonify }},"detail":{{ exercise.description | jsonify }},"subject":{{ exercise.subject | jsonify }},"words":{{ exercise.terms | jsonify }},"href":{{ written_url | append: '#' | append: exercise.id | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
   "revision": [
     {%- assign revision_url = '/revision/' | relative_url -%}
     {%- assign quiz_url = '/quiz/' | relative_url -%}

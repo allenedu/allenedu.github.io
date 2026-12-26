@@ -54,7 +54,10 @@ redirect_from:
   <section class="allen-container home-section" id="resources" aria-labelledby="resources-title">
     <div class="home-section-head">
       <h2 id="resources-title">今天想学什么？</h2>
-      <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
+      <div class="allen-button-row">
+        <a class="allen-text-link" href="{{ '/written/' | relative_url }}">解题训练</a>
+        <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
+      </div>
     </div>
     <div class="home-resource-grid">
       {% for item in site.data.learning.resources %}

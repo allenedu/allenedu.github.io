@@ -41,6 +41,10 @@ resources:
     icon: letters
     color: mint
 search_sections:
+  - title: 解题训练
+    kind: practice
+    description: 先完整作答，再对照英文示范逐项自评。
+    url: /written/
   - title: 学习任务
     kind: tools
     description: 打开课后任务，也可以自行组题并分享链接。

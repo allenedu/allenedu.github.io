@@ -1,4 +1,5 @@
 - id: p4-vectors
+  written: vector-lines
   course: Edexcel IAL P4
   title: 空间向量
   subject: math
@@ -78,6 +79,7 @@
         solution: '垂足为 $t(1,2,2)$。数量积条件给出 $9-9t=0$，所以 $t=1$。从垂足指向点 $P$ 的向量为 $(2,0,-1)$，距离为 $\sqrt5$。'
 
 - id: cie-waves
+  written: grating-orders
   course: Cambridge AS Physics 9702
   title: 波动、叠加与光栅
   subject: physics
@@ -163,6 +165,7 @@
         solution: '$N=5.0\times10^5\,\mathrm{m^{-1}}$，$d=2.0\times10^{-6}\,\mathrm m$。二级时 $\lambda=d\sin30^\circ/2$，算出 $5.0\times10^{-7}\,\mathrm m$，即 $500\,\mathrm{nm}$。'
 
 - id: ap-calculus
+  written: derivative-graph
   course: AP Calculus AB / BC
   title: 导数、切线与累积量
   subject: math
@@ -254,6 +257,7 @@
         solution: '分别累计三个区域。横轴下的三角形为 $-3$，横轴上的三角形为 $2$，最后一段矩形为 $2$。积分为 $-3+2+2=1$。'
 
 - id: ap-statistics
+  written: proportion-test
   course: AP Statistics
   title: 概率与推断语言
   subject: stats
@@ -332,6 +336,7 @@
         solution: '$0.032>0.01$，所以在 $1\%$ 显著性水平下不拒绝 $H_0$。样本不足以在该水平支持两个总体均值不同。'
 
 - id: ib-kinematics
+  written: velocity-reversal
   course: IB Physics
   title: 运动学与抛体
   subject: physics

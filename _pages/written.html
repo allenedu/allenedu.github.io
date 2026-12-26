@@ -1,0 +1,59 @@
+---
+layout: learning
+title: 解题训练
+description: 用六道原创题练完整解题过程，对照英文示范和中文评分点自评，并复做漏掉的步骤。
+permalink: /written/
+author_profile: false
+written: true
+nav_parent: /practice/
+---
+<main class="allen-container allen-inner-main practice-page written-page" id="main" data-written
+  data-site-root="{{ '/' | relative_url }}" data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}">
+  <section data-written-catalog>
+    <header class="practice-intro written-intro">
+      <div class="allen-page-heading">
+        <h1>解题训练</h1>
+        <p>先写完整过程，再对照示范逐步给分。漏掉哪一步，就去补哪一个考点。</p>
+      </div>
+      <div class="practice-overview">
+        <div><span>原创题目</span><strong>{{ site.data.written.size }} 道</strong></div>
+        <div><span>已完成自评</span><strong data-written-completed>0 / {{ site.data.written.size }}</strong></div>
+      </div>
+    </header>
+    <noscript><p class="practice-empty">启用 JavaScript 后可查看题目、评分点和补练入口。</p></noscript>
+    <p class="practice-empty" data-written-invalid role="status" hidden>这道题的链接可能已变更，请从目录选择一题。</p>
+    <div class="practice-catalog-head">
+      <h2>选一道题</h2>
+      <div class="practice-filters" data-written-filters role="group" aria-label="筛选科目" hidden>
+        <button type="button" data-subject="" aria-pressed="true">全部</button>
+        <button type="button" data-subject="math" aria-pressed="false">数学</button>
+        <button type="button" data-subject="physics" aria-pressed="false">物理</button>
+        <button type="button" data-subject="stats" aria-pressed="false">统计学</button>
+      </div>
+    </div>
+    <div class="practice-grid written-grid">
+      {% for exercise in site.data.written %}
+      <article class="practice-topic" data-written-card="{{ exercise.id | escape }}" data-subject="{{ exercise.subject | escape }}">
+        <p class="practice-course">{{ exercise.course | escape }}</p>
+        <h3>{{ exercise.title | escape }}</h3>
+        <p class="practice-topic-description">{{ exercise.description | escape }}</p>
+        <footer class="practice-topic-footer">
+          <span data-written-progress>{{ exercise.parts.size }} 小问</span>
+          <a class="practice-topic-link" href="#{{ exercise.id | escape }}" data-written-start
+            aria-label="开始解题 {{ exercise.title | escape }}">开始解题</a>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section data-written-session hidden>
+    <a class="allen-text-link practice-back" href="#topics" data-written-back>返回题目目录</a>
+    <header class="practice-session-heading">
+      <p class="practice-course" data-written-course></p>
+      <h1 data-written-title tabindex="-1"></h1>
+    </header>
+    <p class="practice-empty written-storage" data-written-storage role="status" hidden>当前浏览器暂时无法保存，仍可在本页作答。</p>
+    <div class="written-workspace" data-written-workspace></div>
+  </section>
+  <script type="application/json" data-written-bank>{{ site.data.written | jsonify | replace: '<', '\u003c' }}</script>
+</main>

@@ -1,0 +1,317 @@
+- id: vector-lines
+  course: Edexcel IAL P4
+  subject: math
+  title: 空间直线的交点与夹角
+  description: 写出两参数方程，检验第三个坐标，再求两条直线的较小夹角。
+  terms: P4 WMA14 spatial vectors intersection scalar product dot product skew 空间向量 数量积 异面
+  en: 'The two lines are $L_1\colon \mathbf r=(1,-1,2)+\lambda(2,1,-1)$ and $L_2\colon \mathbf r=(4,3,-2)+\mu(1,-2,2)$.'
+  zh: '两条空间直线分别为 $L_1\colon \mathbf r=(1,-1,2)+\lambda(2,1,-1)$ 和 $L_2\colon \mathbf r=(4,3,-2)+\mu(1,-2,2)$。'
+  parts:
+    - id: a
+      en: 'Show that the lines intersect and find the coordinates of their point of intersection.'
+      zh: '证明两条直线相交，并求交点坐标。'
+      hint: '相交时三个坐标同时相等。可先用两个坐标求参数，再用剩下一个坐标验证。'
+      fix: {label: 复习相交判定, url: '/revision/#card-p4-vectors-intersection'}
+      marks:
+        - id: equations
+          label: 建立坐标方程
+          criterion: '由至少两个坐标相等写出关于 $\lambda,\mu$ 的正确方程。'
+          model: 'Equating the first two components gives $1+2\lambda=4+\mu$ and $-1+\lambda=3-2\mu$.'
+        - id: parameters
+          label: 解出两个参数
+          criterion: '得到 $\lambda=2, \mu=1$。'
+          model: 'The equations reduce to $2\lambda-\mu=3$ and $\lambda+2\mu=4$. Solving gives $\lambda=2$ and $\mu=1$.'
+        - id: check
+          label: 检验第三个坐标
+          criterion: '将两个参数代入第三个坐标，明确两条直线的该坐标相同。'
+          model: 'The third components are $2-2=0$ on $L_1$ and $-2+2(1)=0$ on $L_2$, so the lines intersect.'
+        - id: point
+          label: 写出交点
+          criterion: '给出交点 $(5,1,0)$。'
+          model: 'Substitution into $L_1$ gives the point $(5,1,0)$.'
+    - id: b
+      en: 'Find the smaller angle between the lines, in degrees, to one decimal place.'
+      zh: '求两直线的较小夹角，用度表示，保留一位小数。'
+      hint: '方向向量可以反向。求直线较小夹角时，想想应怎样处理数量积的符号。'
+      fix: {label: 练方向向量夹角, url: '/practice/#variant/p4-vectors/angle'}
+      marks:
+        - id: cosine
+          label: 建立夹角关系
+          criterion: '使用数量积的绝对值（或先求钝角再取补角），并正确计算两个方向向量的模。'
+          model: 'For the direction vectors, $\mathbf u\cdot\mathbf v=-2$, $\|\mathbf u\|=\sqrt 6$ and $\|\mathbf v\|=3$. Thus $\cos\theta=2/(3\sqrt 6)$.'
+        - id: angle
+          label: 给出较小夹角
+          criterion: '得到 $74.2^\circ$，且答案用度表示。'
+          model: 'Therefore $\theta=\cos^{-1}\!\left(2/(3\sqrt 6)\right)\approx74.2^\circ$.'
+
+- id: grating-orders
+  course: Cambridge AS Physics 9702
+  subject: physics
+  title: 光栅波长与最远可见级次
+  description: 换算线密度，由衍射角算波长，再用正弦函数的取值范围判断级次。
+  terms: CIE 9702 waves diffraction grating line density orders 波动 衍射 光栅 波长 最大级次
+  en: 'Monochromatic light is normally incident on a grating with $400$ lines per millimetre. The second-order maximum is observed at $28.7^\circ$ to the normal.'
+  zh: '单色光垂直入射到刻线密度为每毫米 $400$ 条的光栅。第二级亮纹与法线的夹角为 $28.7^\circ$。'
+  parts:
+    - id: a
+      en: 'Calculate the spacing between adjacent grating lines in metres.'
+      zh: '计算相邻刻线间距，以米为单位。'
+      hint: '题目给的是每毫米的条数。先换算成每米的条数，再取倒数。'
+      fix: {label: 查光栅间距与线密度, url: '/revision/#card-cie-waves-grating'}
+      marks:
+        - id: density
+          label: 换算线密度
+          criterion: '将线密度换算成 $4.00\times10^5\,\mathrm{m^{-1}}$。'
+          model: 'There are $400\times 1000=4.00\times10^5$ lines per metre.'
+        - id: spacing
+          label: 求出刻线间距
+          criterion: '由 $d=1/N$ 得到 $d=2.50\times10^{-6}\,\mathrm m$。'
+          model: 'The spacing is $d=1/N=2.50\times10^{-6}\,\mathrm m$.'
+    - id: b
+      en: 'Calculate the wavelength of the light in nanometres.'
+      zh: '计算该光的波长，以纳米为单位。'
+      hint: '角度是相对于法线量的。检查所给亮纹的级次。'
+      fix: {label: 自测光栅波长计算, url: '/quiz/#take/cie-waves'}
+      marks:
+        - id: grating-equation
+          label: 写出光栅方程
+          criterion: '写出 $d\sin\theta=m\lambda$，并在该式中取 $m=2$。'
+          model: 'For the second-order maximum, $2\lambda=d\sin 28.7^\circ$.'
+        - id: wavelength
+          label: 算出波长并转换单位
+          criterion: '得到约 $600\,\mathrm{nm}$。'
+          model: 'This gives $\lambda\approx6.00\times10^{-7}\,\mathrm m$, or $600\,\mathrm{nm}$.'
+    - id: c
+      en: 'Find the highest possible order of maximum on either side of the central maximum. Justify your answer.'
+      zh: '求中央亮纹两侧各自能出现的最高级次，并说明理由。'
+      hint: '随着级次增大，方程需要的正弦值会怎么变化？'
+      fix: {label: 复习出现亮纹的条件, url: '/revision/#card-cie-waves-grating'}
+      marks:
+        - id: sine-bound
+          label: 建立级次上界
+          criterion: '利用 $\sin\theta\leq1$ 得到 $m\leq d/\lambda$。'
+          model: 'Since $\sin\theta\leq1$, the grating equation gives $m\leq d/\lambda\approx4.16$.'
+        - id: highest-order
+          label: 取可行的最大整数
+          criterion: '说明最高级次为 $4$，第 $5$ 级超过上界。'
+          model: 'The largest possible integer is $m=4$. The fifth order would require $\sin\theta>1$.'
+
+- id: derivative-graph
+  course: AP Calculus AB / BC
+  subject: math
+  title: 从导数图推断函数
+  description: 读导数变号判断极值，计算净变化量，再用链式法则求导。
+  terms: AP 微积分 calculus derivative graph local extrema signed area chain rule 导数图 极值 积分
+  en: 'The graph shown is $f^\prime$ on $[-3,4]$. Its adjacent marked points are connected by line segments. Suppose $f(-3)=4$.'
+  zh: '图给出 $[-3,4]$ 上的导函数 $f^\prime$。相邻标记点之间用线段连接。已知 $f(-3)=4$。'
+  graph:
+    caption: 导函数图像
+    x: {label: 自变量, ticks: [-3, -1, 1, 3, 4]}
+    y: {label: 导函数值, ticks: [-2, -1, 0, 1, 2]}
+    curves:
+      - {name: 导函数, points: [[-3, 2], [-1, 0], [1, -2], [3, 0], [4, 2]]}
+    description: '折线依次经过 $(-3,2)$、$(-1,0)$、$(1,-2)$、$(3,0)$ 和 $(4,2)$。'
+  parts:
+    - id: a
+      en: 'At which interior points does $f$ have a local maximum or a local minimum? Justify both answers.'
+      zh: '求 $f$ 在区间内部取得局部极大值和局部极小值的横坐标，分别说明理由。'
+      hint: '沿横轴从左往右读，分别记录每个过零点前后的导数符号。'
+      fix: {label: 复习导数变号与极值, url: '/revision/#card-ap-calculus-derivative-sign'}
+      marks:
+        - id: maximum
+          label: 判定局部极大值
+          criterion: '答 $x=-1$，并说明 $f^\prime$ 从正变负。'
+          model: '$f$ has a local maximum at $x=-1$ because $f^\prime$ changes from positive to negative there.'
+        - id: minimum
+          label: 判定局部极小值
+          criterion: '答 $x=3$，并说明 $f^\prime$ 从负变正。'
+          model: '$f$ has a local minimum at $x=3$ because $f^\prime$ changes from negative to positive there.'
+    - id: b
+      en: 'Find $f(3)$. Show how you use the graph.'
+      zh: '求 $f(3)$，写出如何使用图像。'
+      hint: '从已知函数值出发，累加导数图在所求区间的有符号面积。'
+      fix: {label: 练定积分的有符号面积, url: '/practice/#variant/ap-calculus-graphs/signed-area'}
+      marks:
+        - id: accumulation
+          label: 用积分表示函数增量
+          criterion: '写出 $f(3)=f(-3)+\int_{-3}^{3}f^\prime(x)\,\mathrm dx$ 或等价关系。'
+          model: 'By the fundamental theorem of calculus, $f(3)=4+\int_{-3}^{3} f^\prime(x)\,\mathrm dx$.'
+        - id: signed-areas
+          label: 带符号累加面积
+          criterion: '由正面积 $2$ 和负贡献 $-4$ 得到 $f(3)=2$。'
+          model: 'The triangle above the axis contributes $2$ and the triangle below contributes $-4$. Thus $f(3)=4+2-4=2$.'
+    - id: c
+      en: 'Let $g(x)=f(2x-1)$. Find $g^\prime(1)$.'
+      zh: '设 $g(x)=f(2x-1)$，求 $g^\prime(1)$。'
+      hint: '求导时保留内层导数。注意从图上读出的是哪一个自变量处的导数值。'
+      fix: {label: 查链式法则和例题, url: '/revision/#card-ap-calculus-chain-rule'}
+      marks:
+        - id: chain-rule
+          label: 写出复合函数求导
+          criterion: '正确写出 $g^\prime(x)=2f^\prime(2x-1)$。'
+          model: 'The chain rule gives $g^\prime(x)=2f^\prime(2x-1)$.'
+        - id: evaluate-chain
+          label: 读图并算出导数
+          criterion: '从 $f^\prime(1)=-2$ 得到 $g^\prime(1)=-4$。'
+          model: 'At $x=1$ the inner argument is $1$. The graph gives $f^\prime(1)=-2$, so $g^\prime(1)=-4$.'
+
+- id: proportion-test
+  course: AP Statistics
+  subject: stats
+  title: 单样本比例检验与结论
+  description: 完整写出假设、适用条件、检验统计量和题目语境中的结论。
+  terms: AP Statistics AP 统计学 one-proportion z test hypothesis testing p-value 假设检验 比例检验 显著性
+  en: 'A school has $2400$ students. In a simple random sample of $100$ students, $53$ say they use the library each week. Is there evidence that more than $40\%$ of all students at this school use the library weekly? Use a significance level of $0.05$.'
+  zh: '一所学校有 $2400$ 名学生。对 $100$ 名学生进行简单随机抽样，其中 $53$ 人说自己每周使用图书馆。在 $0.05$ 显著性水平下，是否有证据说明全校每周使用图书馆的学生比例高于 $40\%$？'
+  parts:
+    - id: a
+      en: 'Define the parameter, state hypotheses, and check the conditions for a one-proportion $z$ test.'
+      zh: '定义总体参数，写出原假设与备择假设，并检验单样本比例 $z$ 检验的适用条件。'
+      hint: '检查随机抽样、抽样比例和零假设下的期望成功与失败数。'
+      fix: {label: 复习随机抽样与总体, url: '/revision/#card-ap-statistics-design'}
+      marks:
+        - id: hypotheses
+          label: 定义参数并写出假设
+          criterion: '定义 $p$ 为全校每周使用图书馆的真实比例，写出 $H_0:p=0.40$ 和 $H_a:p>0.40$。'
+          model: 'Let $p$ be the proportion of all students at this school who use the library each week. Test $H_0:p=0.40$ versus $H_a:p>0.40$.'
+        - id: sampling
+          label: 检查随机与独立性条件
+          criterion: '指出简单随机抽样，并验证样本量 $100$ 小于总体的 $10\%$。'
+          model: 'The sample was randomly selected and $100<0.10(2400)=240$, so the independence condition for sampling without replacement is reasonable.'
+        - id: counts
+          label: 检查期望计数
+          criterion: '用零假设比例计算期望成功与失败人数 $40$ 和 $60$，均至少为 $10$。'
+          model: 'Under $H_0$, the expected counts are $100(0.40)=40$ and $100(0.60)=60$. Both are at least $10$.'
+    - id: b
+      en: 'Calculate the test statistic and the one-sided $p$-value.'
+      zh: '计算检验统计量和单侧 $p$ 值。'
+      hint: '检验的标准误用零假设下的比例，尾部方向由备择假设决定。'
+      fix: {label: 练区分显著性与概率, url: '/practice/#variant/ap-statistics/p-value'}
+      marks:
+        - id: z-statistic
+          label: 正确标准化
+          criterion: '使用 $\hat p=0.53$ 与零假设标准误，得到 $z\approx2.65$。'
+          model: '$z=(0.53-0.40)/\sqrt{0.40(0.60)/100}\approx2.65$.'
+        - id: tail
+          label: 读出右尾概率
+          criterion: '取标准正态分布右尾，得到 $p$ 值约为 $0.004$。'
+          model: 'The right-tail probability is $P(Z\geq2.65)\approx0.004$.'
+    - id: c
+      en: 'State your decision and conclusion in context.'
+      zh: '写出检验决定，并结合题目背景表述结论。'
+      hint: '分别写清与显著性水平的比较，以及总体中哪个比例有怎样的证据。'
+      fix: {label: 查 p 值结论写法, url: '/revision/#card-ap-statistics-test-decision'}
+      marks:
+        - id: decision
+          label: 比较显著性水平
+          criterion: '比较 $0.004<0.05$，说明拒绝 $H_0$。'
+          model: 'Since $0.004<0.05$, we reject $H_0$.'
+        - id: context
+          label: 写出总体结论
+          criterion: '写明有充分证据支持全校每周使用图书馆的比例高于 $40\%$。'
+          model: 'There is sufficient evidence that more than $40\%$ of all students at this school use the library each week.'
+
+- id: velocity-reversal
+  course: IB Physics
+  subject: physics
+  title: 反向运动的速度图
+  description: 先找反向时刻，再用斜率和有符号面积区分加速度、位移与路程。
+  terms: IB Physics 运动学 kinematics velocity-time graph acceleration displacement distance 速度时间图 反向 面积
+  en: 'The graph shows the velocity of a trolley moving along a straight track from $0$ to $5.0\,\mathrm s$.'
+  zh: '图给出小车沿直轨道从 $0$ 到 $5.0\,\mathrm s$ 的速度。'
+  graph:
+    caption: 小车速度随时间变化
+    x: {label: 时间（秒）, ticks: [0, 1, 2, 3, 4, 5]}
+    y: {label: 速度（米每秒）, ticks: [-3, -2, -1, 0, 1, 2, 3]}
+    curves:
+      - {name: 小车速度, points: [[0, 3], [2, 3], [5, -3]]}
+    description: '折线连接 $(0,3)$、$(2,3)$ 与 $(5,-3)$。横轴为时间，纵轴为带符号的速度。'
+  parts:
+    - id: a
+      en: 'Find the acceleration between $2.0\,\mathrm s$ and $5.0\,\mathrm s$. Determine when the trolley reverses direction.'
+      zh: '求从 $2.0\,\mathrm s$ 到 $5.0\,\mathrm s$ 的加速度，并求小车反向的时刻。'
+      hint: '斜率给出加速度。小车反向时，速度由正变负。'
+      fix: {label: 复习速度图斜率, url: '/revision/#card-ib-kinematics-graph-slope'}
+      marks:
+        - id: acceleration
+          label: 用斜率求加速度
+          criterion: '给出斜率的计算，得到 $-2.0\,\mathrm{m\,s^{-2}}$。'
+          model: 'The slope is $(-3.0-3.0)/(5.0-2.0)$. Thus $a=-2.0\,\mathrm{m\,s^{-2}}$.'
+        - id: reversal
+          label: 用过零点判反向
+          criterion: '以 $v=0$ 为依据找到反向时刻 $t=3.5\,\mathrm s$。'
+          model: 'Velocity changes sign at $v=0$. Solving $0=3.0-2.0(t-2.0)$ gives $t=3.5\,\mathrm s$.'
+    - id: b
+      en: 'Find the displacement in the first $5.0\,\mathrm s$. Show the contributions from above and below the time axis.'
+      zh: '求前 $5.0\,\mathrm s$ 的位移，分别写出时间轴上、下方区域的贡献。'
+      hint: '下方的区域对位移有负贡献。先按过零点划分区域。'
+      fix: {label: 查速度图的有符号面积, url: '/revision/#card-ib-kinematics-velocity-area'}
+      marks:
+        - id: positive-area
+          label: 计算正位移
+          criterion: '把矩形和上方三角形都计入，正位移为 $8.25\,\mathrm m$。'
+          model: 'Add the rectangle $(2.0)(3.0)$ and the triangle $\tfrac12(1.5)(3.0)$. The positive area gives $8.25\,\mathrm m$.'
+        - id: negative-area
+          label: 计入负位移并求合计
+          criterion: '下方贡献 $-2.25\,\mathrm m$，总位移为 $+6.0\,\mathrm m$。'
+          model: 'The signed area below the axis is $-\tfrac12(1.5)(3.0)=-2.25\,\mathrm m$. The displacement is $+6.0\,\mathrm m$.'
+    - id: c
+      en: 'Find the total distance travelled. Explain why it differs from the displacement.'
+      zh: '求总路程，并解释它与位移为什么不同。'
+      hint: '折返的那一段也走过了相应的长度。'
+      fix: {label: 复习路程与位移的区别, url: '/revision/#card-ib-kinematics-displacement'}
+      marks:
+        - id: distance-method
+          label: 说明路程的累加方法
+          criterion: '说明路程累计各段面积的大小，反向运动仍增加路程。'
+          model: 'Distance is the sum of the magnitudes of the areas, because the trolley travels a positive distance even when its velocity is negative.'
+        - id: total-distance
+          label: 算出总路程
+          criterion: '给出 $10.5\,\mathrm m$。'
+          model: 'The total distance is $8.25+2.25=10.5\,\mathrm m$.'
+
+- id: cell-internal-resistance
+  course: Cambridge AS Physics 9702
+  subject: physics
+  title: 用两组读数测电源内阻
+  description: 从端电压和电流的变化求内阻，再计算外电阻的功率。
+  terms: CIE 9702 electricity circuits cell electromotive force terminal voltage internal resistance 电动势 端电压 内阻
+  en: 'A cell has constant emf $\mathcal E$ and internal resistance $r$. Its terminal potential difference is $5.2\,\mathrm V$ when it supplies $0.40\,\mathrm A$, and $4.2\,\mathrm V$ when it supplies $0.90\,\mathrm A$.'
+  zh: '某电源的电动势 $\mathcal E$ 和内阻 $r$ 恒定。输出电流为 $0.40\,\mathrm A$ 时端电压为 $5.2\,\mathrm V$，为 $0.90\,\mathrm A$ 时端电压为 $4.2\,\mathrm V$。'
+  parts:
+    - id: a
+      en: 'Use the two readings to find the internal resistance and the emf.'
+      zh: '利用两组读数求内阻和电动势。'
+      hint: '电动势恒定。两式相减可以消去电动势。'
+      fix: {label: 练端电压和内阻的关系, url: '/practice/#variant/cie-circuits/internal-resistance'}
+      marks:
+        - id: relation
+          label: 写出端电压模型
+          criterion: '写出电源放电时的关系 $V=\mathcal E-Ir$。'
+          model: 'For a cell supplying current, the terminal potential difference is $V=\mathcal E-Ir$.'
+        - id: eliminate
+          label: 联立读数求内阻
+          criterion: '利用两组读数之差，求得 $r=2.0\,\Omega$。'
+          model: '$r=(5.2-4.2)/(0.90-0.40)=2.0\,\Omega$.'
+        - id: emf
+          label: 代回求电动势
+          criterion: '代回任意一组读数，求得 $\mathcal E=6.0\,\mathrm V$。'
+          model: 'Using the first reading, $\mathcal E=V+Ir$. Substituting gives $5.2+(0.40)(2.0)=6.0\,\mathrm V$.'
+    - id: b
+      en: 'A single external resistor of resistance $4.0\,\Omega$ is now connected to the cell. Find the current and the power dissipated in the external resistor.'
+      zh: '现只在电源两端接入一个 $4.0\,\Omega$ 的外电阻。求电流和外电阻消耗的功率。'
+      hint: '求电流要计入内阻。求外电阻功率时使用外电阻自身的阻值。'
+      fix: {label: 练外电阻的电功率, url: '/practice/#variant/cie-circuits/power'}
+      marks:
+        - id: total-resistance
+          label: 计入内阻
+          criterion: '写出总电阻为 $R+r=6.0\,\Omega$，或用等价的回路方程。'
+          model: 'The internal and external resistances are in series, so the total resistance is $4.0+2.0=6.0\,\Omega$.'
+        - id: current
+          label: 求出回路电流
+          criterion: '用电动势除以总电阻，得到 $I=1.0\,\mathrm A$。'
+          model: 'The current is $I=\mathcal E/(R+r)=6.0/6.0=1.0\,\mathrm A$.'
+        - id: power
+          label: 只计外电阻功率
+          criterion: '用 $I^2R$ 计算外电阻的功率，得到 $4.0\,\mathrm W$。'
+          model: 'The external resistor dissipates $P=I^2R=(1.0)^2(4.0)=4.0\,\mathrm W$.'

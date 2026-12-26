@@ -80,6 +80,7 @@ function startQuiz(page) {
     subject: group.subject,
     minutes: group.minutes,
     papers: group.papers,
+    written: group.written,
     questions: group.items.map(item => ({...item.quiz, id: item.id, skill: item.title, trap: item.trap, practice: item.practice}))
   }]));
   const memory = new Map();
@@ -426,6 +427,7 @@ function startQuiz(page) {
         }
       }, "allen-button"));
     }
+    if (set.written) actions.append(link("练同专题书面题", page.dataset.writtenUrl + "#" + set.written));
     actions.append(link("查看错题本", page.dataset.notebookUrl),
       link("寻找官方真题", new URL(set.papers.slice(1), new URL(page.dataset.siteRoot, location.href)).href),
       button("再测一遍", async control => {

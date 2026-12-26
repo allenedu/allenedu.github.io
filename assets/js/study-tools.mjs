@@ -289,7 +289,11 @@ function startReviews(root) {
     detail.append(create("summary", "", "看错因与提示"),
       create("p", "study-note", entry.note || "还没有记录提示。"));
     const actions = create("div", "study-actions");
-    if (entry.source) {
+    if (entry.source?.topic === "written" && root.dataset.writtenUrl) {
+      const replay = create("a", "study-minor study-success", "复做原题");
+      replay.href = root.dataset.writtenUrl + "#redo/" + entry.source.question;
+      actions.append(replay);
+    } else if (entry.source) {
       const isQuiz = entry.source.topic.startsWith("exam-");
       const sourcePage = isQuiz ? root.dataset.quizUrl : root.dataset.practiceUrl;
       if (sourcePage) {
