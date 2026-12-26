@@ -2,7 +2,7 @@
 layout: learning
 permalink: /
 title: "把数学讲明白，让学习更有趣"
-description: "Allen智学。查找 AP、A-Level、IB 官方试题，计时练习与复做错题，探索数学和物理交互实验。"
+description: "Allen智学。查找 AP、A-Level、IB 官方试题，做专题练习和考前自测，探索数学和物理交互实验。"
 author_profile: false
 home_opening: true
 redirect_from:
@@ -16,12 +16,12 @@ redirect_from:
         <span class="allen-pill"><span aria-hidden="true">✦</span> 为每一份好奇心，打开数学的门</span>
         <h1>把数学讲明白，<br><em>让学习更有趣。</em></h1>
         <p class="allen-hero-english">Making Math Simple.<br>Making Learning Fun.</p>
-        <p class="allen-hero-description">按课程练习数学、物理和统计学，做一道看一道解析。再用官方真题检验，按复习日期重做错题。</p>
+        <p class="allen-hero-description">按课程练习数学、物理和统计学。考前做一套自测，找出薄弱点，再按复习日期重做错题。</p>
         <div class="allen-button-row">
           <a class="allen-button" href="{{ '/practice/' | relative_url }}">做专题练习</a>
           <a class="allen-button allen-button-outline" href="{{ '/publications/' | relative_url }}">找官方真题</a>
           <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
-          <a class="allen-text-link" href="{{ '/portfolio/' | relative_url }}">计时与错题</a>
+          <a class="allen-text-link" href="{{ '/revision/' | relative_url }}">考前复习</a>
         </div>
         <div class="allen-hero-footnote"><span class="allen-check" aria-hidden="true">✓</span> 公益分享 <span aria-hidden="true">·</span> 免费开放 <span aria-hidden="true">·</span> 一起进步</div>
       </div>

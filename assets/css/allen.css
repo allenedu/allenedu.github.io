@@ -67,7 +67,7 @@ body.allen-site {
 .allen-brand-text strong { font-size: 1.35rem; color: var(--allen-ink); letter-spacing: -.03em; }
 .allen-brand-text strong span { padding-left: 5px; font-size: 1.15rem; }
 .allen-brand-text small { margin-top: 7px; font-size: .625rem; font-weight: 600; color: var(--allen-muted); letter-spacing: .11em; }
-.allen-nav { display: flex; align-items: center; gap: clamp(14px, 1.7vw, 27px); margin-left: auto; }
+.allen-nav { display: flex; align-items: center; gap: clamp(12px, 1.25vw, 20px); margin-left: auto; }
 .allen-nav a { white-space: nowrap; text-decoration: none; font-size: .9rem; color: var(--allen-muted); padding: 31px 0; line-height: 25px; position: relative; transition: color .18s; }
 .allen-nav a:hover, .allen-nav a[aria-current="page"] { color: var(--allen-primary); }
 .allen-nav a[aria-current="page"]::after { content: ""; position: absolute; bottom: 17px; left: 20%; right: 20%; height: 2px; background: var(--allen-primary); border-radius: 3px; }

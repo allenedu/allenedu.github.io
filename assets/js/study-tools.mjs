@@ -289,10 +289,15 @@ function startReviews(root) {
     detail.append(create("summary", "", "看错因与提示"),
       create("p", "study-note", entry.note || "还没有记录提示。"));
     const actions = create("div", "study-actions");
-    if (entry.source && root.dataset.practiceUrl) {
-      const replay = create("a", "study-minor study-success", "复做原题");
-      replay.href = root.dataset.practiceUrl + "#review/" + entry.source.topic + "/" + entry.source.question;
-      actions.append(replay);
+    if (entry.source) {
+      const isQuiz = entry.source.topic.startsWith("exam-");
+      const sourcePage = isQuiz ? root.dataset.quizUrl : root.dataset.practiceUrl;
+      if (sourcePage) {
+        const topic = isQuiz ? entry.source.topic.slice(5) : entry.source.topic;
+        const replay = create("a", "study-minor study-success", "复做原题");
+        replay.href = sourcePage + "#review/" + topic + "/" + entry.source.question;
+        actions.append(replay);
+      }
     }
     if (entry.next === null) actions.append(textButton("重新加入复习", () => grade(entry, false)));
     else actions.append(textButton("独立做对", () => grade(entry, true), "study-minor study-success"),

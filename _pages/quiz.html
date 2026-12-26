@@ -1,0 +1,51 @@
+---
+layout: learning
+title: 考前自测
+description: 五套原创小测。可以限时或不限时独立答题，交卷后查看解析、查知识点、保存错题。
+permalink: /quiz/
+nav_parent: /revision/
+author_profile: false
+quiz: true
+---
+<main id="main" class="allen-container allen-inner-main practice-page revision-page" data-quiz-page
+  data-revision-url="{{ '/revision/' | relative_url }}" data-practice-url="{{ '/practice/' | relative_url }}"
+  data-notebook-url="{{ '/portfolio/#mistake-review' | relative_url }}" data-site-root="{{ '/' | relative_url }}">
+  <p class="practice-empty" role="status" data-quiz-storage hidden>此浏览器的存储不可用。可在当前页面继续答题。</p>
+  <section data-quiz-catalog>
+    <header class="practice-intro revision-intro">
+      <div class="allen-page-heading">
+        <h1>考前自测</h1>
+        <p>每套五道原创题。可以限时或不限时作答，交卷后看解析与对应知识点。</p>
+      </div>
+      <a class="allen-button allen-button-outline" href="{{ '/revision/' | relative_url }}">查公式和易错点</a>
+    </header>
+    <noscript><p class="practice-empty">开启 JavaScript 即可参加自测。</p></noscript>
+    <p class="practice-empty" role="status" data-quiz-invalid hidden>这条链接无法打开，可以从下方重新选一组自测。</p>
+    <section class="revision-section" aria-labelledby="quiz-sets-title">
+      <h2 id="quiz-sets-title">选择一套</h2>
+      <div class="revision-grid">
+        {% for group in site.data.revision %}
+        <article class="practice-topic" data-subject="{{ group.subject | escape }}">
+          <p class="practice-course">{{ group.course | escape }}</p>
+          <h3>{{ group.title | escape }}</h3>
+          <p class="practice-topic-description">{{ group.description | escape }}</p>
+          <footer class="practice-topic-footer">
+            <span>{{ group.items.size }} 题 · 建议 {{ group.minutes }} 分钟</span>
+            <a class="practice-topic-link" href="#take/{{ group.id | escape }}"
+              aria-label="打开{{ group.title | escape }}自测" data-quiz-set="{{ group.id | escape }}">打开自测</a>
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+  <section data-quiz-stage hidden>
+    <a class="allen-text-link practice-back" href="#sets" data-quiz-back>返回自测目录</a>
+    <div class="practice-session-heading">
+      <p class="practice-course" data-quiz-course></p>
+      <h1 tabindex="-1" data-quiz-title></h1>
+    </div>
+    <div data-quiz-body></div>
+  </section>
+  <script type="application/json" data-quiz-data>{{ site.data.revision | jsonify | replace: '<', '\u003c' }}</script>
+</main>

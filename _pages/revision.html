@@ -1,0 +1,65 @@
+---
+layout: learning
+title: 考前复习
+description: 按课程查公式、适用条件和易错点，再用限时或不限时小测检验掌握情况。
+permalink: /revision/
+author_profile: false
+revision: true
+---
+<main id="main" class="allen-container allen-inner-main practice-page revision-page" data-revision>
+  <header class="practice-intro revision-intro">
+    <div class="allen-page-heading">
+      <h1>考前复习</h1>
+      <p>按课程查公式、适用条件和例题。也可以先做一套自测，再用错题定位要补的知识点。</p>
+    </div>
+    <div class="practice-overview revision-entry" aria-label="复习入口">
+      <a class="allen-button allen-button-small" href="{{ '/quiz/' | relative_url }}">做一套自测</a>
+      <a class="allen-text-link" href="#revision-cards">查知识点</a>
+    </div>
+  </header>
+
+  <section class="revision-section" id="revision-cards" aria-labelledby="revision-title">
+    <h2 id="revision-title">知识点速查</h2>
+    <div class="revision-filters" data-revision-controls hidden>
+      <label class="revision-field">
+        <span>搜索知识点</span>
+        <input type="search" data-revision-query placeholder="例如 光栅、斜率、p-value">
+      </label>
+      <label class="revision-field">
+        <span>选择课程</span>
+        <select data-revision-course>
+          <option value="">全部课程</option>
+          {% for group in site.data.revision %}
+          <option value="{{ group.id | escape }}">{{ group.course | escape }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <p class="revision-count" data-revision-count role="status"></p>
+    <p class="practice-empty" data-revision-empty hidden>没有找到对应知识点，可以换一个词或选择其他课程。</p>
+    <div class="revision-grid">
+      {% for group in site.data.revision %}
+      {% for item in group.items %}
+      <details class="revision-card" id="card-{{ group.id | escape }}-{{ item.id | escape }}"
+        data-revision-card data-course="{{ group.id | escape }}" data-terms="{{ item.terms | escape }}">
+        <summary><strong>{{ item.title | escape }}</strong> <small>{{ group.course | escape }}</small></summary>
+        <div class="revision-card-body">
+          <dl>
+            <dt>公式或判断方法</dt><dd data-formula-text="{{ item.rule | escape }}">{{ item.rule | escape }}</dd>
+            <dt>适用条件</dt><dd data-formula-text="{{ item.condition | escape }}">{{ item.condition | escape }}</dd>
+            <dt>例题</dt><dd data-formula-text="{{ item.example | escape }}">{{ item.example | escape }}</dd>
+            <dt>易错点</dt><dd data-formula-text="{{ item.trap | escape }}">{{ item.trap | escape }}</dd>
+          </dl>
+          <div class="allen-button-row revision-card-actions">
+            {% if item.practice %}
+            <a class="allen-text-link" href="{{ '/practice/' | relative_url }}#variant/{{ item.practice | escape }}">练一道题</a>
+            {% endif %}
+            <a class="allen-text-link" href="{{ '/quiz/' | relative_url }}#take/{{ group.id | escape }}">做本组自测</a>
+          </div>
+        </div>
+      </details>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </section>
+</main>

@@ -1,0 +1,416 @@
+- id: p4-vectors
+  course: Edexcel IAL P4
+  title: 空间向量
+  subject: math
+  minutes: 10
+  description: 从两点写直线，检验共线，判断夹角、相交和最短距离。
+  papers: /publications/?q=WMA14
+  items:
+    - id: direction
+      title: 由两点写直线
+      terms: direction vector, vector equation, 方向向量
+      rule: '$\mathbf r=\mathbf a+\lambda(\mathbf b-\mathbf a),\quad \lambda\in\mathbb R$。'
+      condition: '已知两个不同的点 $A,B$，用其中一点作固定点。'
+      example: '经过 $(0,1,2)$ 和 $(2,-1,3)$ 的直线可写成 $(0,1,2)+\lambda(2,-2,1)$。'
+      trap: '先用坐标作差求方向，再把向量加在选定的固定点上。方向向量的非零倍数都有效。'
+      practice: p4-vectors/direction
+      quiz:
+        en: 'Points $A=(-2,1,0)$ and $B=(1,3,-4)$ are given. Which vector points from $A$ to $B$?'
+        zh: '已知 $A=(-2,1,0)$ 和 $B=(1,3,-4)$。哪一个向量从 $A$ 指向 $B$？'
+        options: ['$(1,4,-4)$', '$(3,2,-4)$', '$(-3,-2,4)$', '$(3,4,2)$']
+        answer: 1
+        solution: '用终点坐标减起点坐标得到 $\overrightarrow{AB}=(1-(-2),\,3-1,\,-4-0)=(3,2,-4)$。'
+    - id: on-line
+      title: 用同一参数检验点在线上
+      terms: point on a line, collinearity, 参数
+      rule: '求出一个 $\lambda$，令 $\mathbf p-\mathbf a=\lambda\mathbf d$ 的每一个分量同时成立。'
+      condition: '在方向分量非零的坐标上先求参数。方向分量为零时直接核对固定坐标。'
+      example: '直线 $(1,2,3)+t(1,0,-2)$ 上，当 $x=3$ 时 $t=2$，此时 $y=2,\ z=-1$。'
+      trap: '各坐标必须使用同一个参数。'
+      practice: p4-vectors/point
+      quiz:
+        en: 'Which point lies on $\mathbf r=(1,2,-1)+\lambda(2,-1,3)$?'
+        zh: '哪个点位于直线 $\mathbf r=(1,2,-1)+\lambda(2,-1,3)$ 上？'
+        options: ['$(3,3,2)$', '$(-3,4,7)$', '$(1,2,1)$', '$(-3,4,-7)$']
+        answer: 3
+        solution: '对 $(-3,4,-7)$，由 $1+2\lambda=-3$ 得 $\lambda=-2$。代入得到 $2-\lambda=4$，$-1+3\lambda=-7$。'
+    - id: line-angle
+      title: 两直线的较小夹角
+      terms: acute angle, dot product, 数量积
+      rule: '$\cos\theta=\dfrac{|\mathbf u\cdot\mathbf v|}{\|\mathbf u\|\|\mathbf v\|}$。'
+      condition: '题目要求两条无向直线之间的较小夹角。若求两个有向向量的夹角，按题意保留数量积符号。'
+      example: '方向 $(1,1,0)$ 与 $(1,-1,0)$ 的数量积是 $0$，两线夹角为 $90^\circ$。'
+      trap: '先区分直线夹角和向量夹角，再确认计算器角度单位。'
+      practice: p4-vectors/angle
+      quiz:
+        en: 'Two lines have directions $(1,0,1)$ and $(-1,1,0)$. Find the smaller angle between the lines in degrees.'
+        zh: '两直线的方向向量为 $(1,0,1)$ 和 $(-1,1,0)$。求较小夹角，以度为单位。'
+        unit: '${}^\circ$'
+        answer: 60
+        solution: '数量积为 $-1$，两方向模均为 $\sqrt2$。较小夹角满足 $\cos\theta=1/2$，故 $\theta=60^\circ$。'
+    - id: intersection
+      title: 判断相交、平行和异面
+      terms: intersection, skew lines, 异面直线
+      rule: '各设一个参数，联立 $\mathbf a+\lambda\mathbf d=\mathbf b+\mu\mathbf e$ 的三个分量。'
+      condition: '先检查方向向量是否成比例。非平行直线若三式无公共解，则为异面直线。'
+      example: '方向分别为 $(1,0,0)$ 和 $(0,1,0)$ 的两线若恒有不同的 $z$ 坐标，就不会相交，且方向也不平行。'
+      trap: '前两个坐标求出参数后，第三个坐标必须代回检验。'
+      practice: p4-vectors/intersection
+      quiz:
+        en: 'Classify the lines $\mathbf r=(1,0,3)+\lambda(1,2,-1)$ and $\mathbf r=(0,4,1)+\mu(1,0,1)$.'
+        zh: '判断 $\mathbf r=(1,0,3)+\lambda(1,2,-1)$ 和 $\mathbf r=(0,4,1)+\mu(1,0,1)$ 的位置关系。'
+        options: ['Intersecting（相交）', 'Parallel and distinct（平行且不同）', 'Skew（异面）', 'Coincident（重合）']
+        answer: 2
+        solution: '由 $y$ 坐标得 $\lambda=2$，由 $x$ 坐标得 $\mu=3$。代入 $z$，第一条线给出 $1$，第二条线给出 $4$。无交点且方向不成比例，所以异面。'
+    - id: distance
+      title: 点到直线的垂直距离
+      terms: perpendicular distance, foot of perpendicular, 垂足
+      rule: '设垂足 $\mathbf h=\mathbf a+t\mathbf d$，令 $(\mathbf p-\mathbf h)\cdot\mathbf d=0$，距离为 $\|\mathbf p-\mathbf h\|$。'
+      condition: '已知点 $P$ 与直线，且 $\mathbf d\ne\mathbf0$。'
+      example: '点 $(3,2,0)$ 到 $x$ 轴的垂足为 $(3,0,0)$，距离为 $2$。'
+      trap: '先解垂足，再取垂足连线的模。参数的大小和点线距离是两个量。'
+      practice: p4-vectors/projection
+      quiz:
+        en: 'Find the shortest distance from $(3,2,1)$ to $\mathbf r=t(1,2,2)$.'
+        zh: '求点 $(3,2,1)$ 到直线 $\mathbf r=t(1,2,2)$ 的最短距离。'
+        options: ['$\sqrt5$', '$3$', '$\sqrt{14}$', '$5$']
+        answer: 0
+        solution: '垂足为 $t(1,2,2)$。数量积条件给出 $9-9t=0$，所以 $t=1$。从垂足指向点 $P$ 的向量为 $(2,0,-1)$，距离为 $\sqrt5$。'
+
+- id: cie-waves
+  course: Cambridge AS Physics 9702
+  title: 波动、叠加与光栅
+  subject: physics
+  minutes: 10
+  description: 识别时间图和位置图，练相位差、叠加、驻波以及光栅衍射。
+  papers: /publications/?q=9702
+  items:
+    - id: wave-speed
+      title: 由周期和波长求波速
+      terms: wave speed, wavelength, period, frequency, 毫秒
+      rule: '$f=1/T,\quad v=f\lambda=\lambda/T$。'
+      condition: '位移–时间图读周期，位移–位置图读波长。'
+      example: '若 $\lambda=0.40\,\mathrm m$，$T=2.0\,\mathrm{ms}$，则 $v=0.40/0.0020=200\,\mathrm{m\,s^{-1}}$。'
+      trap: '代入公式前把毫秒换算成秒。用图的横轴单位区分时间与位置。'
+      practice: cie-wave-graphs/frequency-graph
+      quiz:
+        en: 'The graph shows displacement against time at a fixed point. The wavelength is $0.60\,\mathrm m$. Find the wave speed.'
+        zh: '图为固定位置的位移–时间图。波长为 $0.60\,\mathrm m$，求波速。'
+        unit: '$\mathrm{m\,s^{-1}}$'
+        answer: 120
+        graph:
+          caption: 固定位置的位移–时间图
+          x: {label: t (ms), ticks: [0, 2.5, 5, 7.5, 10]}
+          y: {label: y (mm), ticks: [-2, -1, 0, 1, 2]}
+          curves:
+            - {name: 位移, wave: {amplitude: 2, period: 5, crest: 2.5}}
+          description: '横轴单位为毫秒。相邻的两个波峰位于 $t=2.5\,\mathrm{ms}$ 和 $7.5\,\mathrm{ms}$。'
+        solution: '周期为 $7.5-2.5=5.0\,\mathrm{ms}=0.0050\,\mathrm s$。波速 $v=\lambda/T=0.60/0.0050=120\,\mathrm{m\,s^{-1}}$。'
+    - id: phase
+      title: 把位置差换成相位差
+      terms: phase difference, radians, 波长 相位
+      rule: '$\Delta\phi=2\pi\Delta x/\lambda$，角度制为 $360^\circ\Delta x/\lambda$。'
+      condition: '同一正弦行波同一时刻的两个位置。求相位差大小时可取较小同余角。'
+      example: '相隔 $\lambda/6$ 的两点，相位差大小为 $60^\circ$。'
+      trap: '计算时使用沿传播方向的横坐标差。位移差不等于位置差。'
+      practice: cie-wave-graphs/spatial-phase
+      quiz:
+        en: 'A progressive wave has wavelength $0.72\,\mathrm m$. Two positions on the wave are $0.18\,\mathrm m$ apart along its propagation direction. Find the smaller phase difference in radians.'
+        zh: '行波波长为 $0.72\,\mathrm m$，两点沿传播方向相距 $0.18\,\mathrm m$。求较小相位差，以弧度表示。'
+        options: ['$\pi/4$', '$\pi$', '$\pi/2$', '$2\pi$']
+        answer: 2
+        solution: '两点相距一个波长的四分之一，所以相位差为 $2\pi(0.18/0.72)=\pi/2$。'
+    - id: superposition
+      title: 在同一点叠加带符号位移
+      terms: superposition, resultant displacement, 合位移
+      rule: '$y_{\mathrm{net}}=y_1+y_2+\cdots$。'
+      condition: '在同一位置、同一时刻，对处于线性范围内的波叠加。'
+      example: '两个脉冲分别给出 $+3\,\mathrm{mm}$ 与 $-1\,\mathrm{mm}$ 时，合位移为 $+2\,\mathrm{mm}$。'
+      trap: '先规定正方向。算瞬时合位移要带正负号。'
+      practice: cie-superposition/pulse-addition
+      quiz:
+        en: 'At one point and instant, wave A produces an upward displacement of $4.5\,\mathrm{mm}$ and wave B a downward displacement of $6.0\,\mathrm{mm}$. Find the resultant displacement, with upward positive.'
+        zh: '同一点同一时刻，波 A 引起向上 $4.5\,\mathrm{mm}$ 的位移，波 B 引起向下 $6.0\,\mathrm{mm}$ 的位移。以向上为正，求合位移。'
+        unit: '$\mathrm{mm}$'
+        answer: -1.5
+        solution: '按正方向分别写出 $+4.5$ 和 $-6.0$，代数和为 $-1.5\,\mathrm{mm}$。'
+    - id: standing
+      title: 用波节间距识别驻波
+      terms: standing wave, node, antinode, harmonic, 波腹
+      rule: '相邻波节间距为 $\lambda/2$。两端固定的弦在第 $n$ 谐波满足 $L=n\lambda/2$。'
+      condition: '两端是波节。一个波腹占一个半波长。'
+      example: '弦长 $L=0.90\,\mathrm m$，有三个波腹，则 $\lambda=2L/3=0.60\,\mathrm m$。'
+      trap: '数波腹或相邻波节之间的区间。端点波节也要计入。'
+      practice: cie-superposition/node-gap
+      quiz:
+        en: 'A string of length $0.96\,\mathrm m$ is fixed at both ends and oscillates in its fourth harmonic. Find the wavelength.'
+        zh: '长 $0.96\,\mathrm m$ 的弦两端固定，形成第四谐波。求行波波长。'
+        unit: '$\mathrm m$'
+        answer: 0.48
+        solution: '第四谐波沿弦包含四个半波长。由 $4\lambda/2=0.96$ 解得 $\lambda=0.48\,\mathrm m$。'
+    - id: grating
+      title: 光栅线密度、间距和级次
+      terms: diffraction grating, line density, order, 衍射光栅
+      rule: '正入射时 $d\sin\theta=m\lambda$。若线密度为 $N$（条每米），则 $d=1/N$。'
+      condition: '$\theta$ 是中央亮纹到第 $m$ 级亮纹的夹角，级次大小 $m$ 须满足 $m\lambda\le d$。'
+      example: '光栅有 $250$ 条每毫米，则 $d=4.0\times10^{-6}\,\mathrm m$。波长 $600\,\mathrm{nm}$ 的一级峰满足 $\sin\theta=0.15$。'
+      trap: '先把「条每毫米」换成「条每米」。同级左右亮纹的总夹角要先除二。'
+      quiz:
+        en: 'Light is normally incident on a grating with $500$ lines per millimetre. The second-order maximum is at $30^\circ$ to the normal. Find the wavelength in nanometres.'
+        zh: '光正入射到每毫米 $500$ 条刻线的光栅。二级极大与法线夹角为 $30^\circ$，求波长，以纳米为单位。'
+        unit: '$\mathrm{nm}$'
+        answer: 500
+        solution: '$N=5.0\times10^5\,\mathrm{m^{-1}}$，$d=2.0\times10^{-6}\,\mathrm m$。二级时 $\lambda=d\sin30^\circ/2$，算出 $5.0\times10^{-7}\,\mathrm m$，即 $500\,\mathrm{nm}$。'
+
+- id: ap-calculus
+  course: AP Calculus AB / BC
+  title: 导数、切线与累积量
+  subject: math
+  minutes: 10
+  description: 练链式法则、用导数图判极值、切线近似、变上限积分和有符号面积。
+  papers: /publications/?system=ap
+  items:
+    - id: chain-rule
+      title: 对复合函数求导
+      terms: chain rule, composite function, 链式法则
+      rule: '若 $y=f(g(x))$，则 $y^\prime=f^\prime(g(x))g^\prime(x)$。'
+      condition: '外层函数在 $g(x)$ 处可导，内层函数在 $x$ 处可导。'
+      example: '对 $(3x-1)^4$ 求导，得到 $12(3x-1)^3$。'
+      trap: '外层求导之后，再乘内层导数。'
+      practice: ap-derivatives/chain
+      quiz:
+        en: 'Let $f(x)=(2x^3-1)^3$. Find $f^\prime(1)$.'
+        zh: '设 $f(x)=(2x^3-1)^3$，求 $f^\prime(1)$。'
+        options: ['$3$', '$6$', '$18$', '$54$']
+        answer: 2
+        solution: '$f^\prime(x)=3(2x^3-1)^2\cdot 6x^2$。在 $x=1$ 时为 $3\cdot1\cdot6=18$。'
+    - id: derivative-sign
+      title: 由导数变号判断极值
+      terms: local maximum, local minimum, derivative sign, 极大 极小
+      rule: '$f^\prime$ 从正到负时 $f$ 取得局部极大值。从负到正时取得局部极小值。'
+      condition: '在候选点两侧分别检查导数符号。'
+      example: '若 $f^\prime(x)=x-1$，则 $f$ 在 $x=1$ 左减右增，取得局部极小值。'
+      trap: '先确认给出的是 $f$ 还是 $f^\prime$ 的图像。导数为零还需检查两侧变号。'
+      practice: ap-calculus-graphs/critical-point
+      quiz:
+        en: 'The graph shown is $f^\prime$. At which interior point does $f$ have a local maximum?'
+        zh: '下图是 $f^\prime$。函数 $f$ 在所画区间内部的哪一点取得局部极大值？'
+        options: ['$x=-2$', '$x=-0.5$', '$x=0$', '$x=1$']
+        answer: 0
+        graph:
+          caption: 导函数的图像
+          x: {label: x, ticks: [-3, -2, -1, 0, 1, 2, 3]}
+          y: {label: 'f′(x)', ticks: [-2, -1, 0, 1, 2]}
+          curves:
+            - {name: f′, points: [[-3, 2], [-2, 0], [-0.5, -1], [1, 0], [3, 2]]}
+          description: '折线通过 $(-3,2),\,(-2,0),\,(-0.5,-1),\,(1,0),\,(3,2)$。'
+        solution: '$f^\prime$ 在 $x=-2$ 左侧为正，右侧为负，所以 $f$ 先增后减，在 $x=-2$ 取得局部极大值。'
+    - id: linearization
+      title: 用切线做局部近似
+      terms: linearization, tangent line approximation, 切线近似
+      rule: '$f(x)\approx f(a)+f^\prime(a)(x-a)$。'
+      condition: '$f$ 在 $a$ 处可导，且 $x$ 离 $a$ 够近。'
+      example: '若 $f(4)=2$ 且 $f^\prime(4)=1/4$，则 $f(4.08)\approx2.02$。'
+      trap: '切线的改变量用 $x-a$，并保留它的正负号。'
+      practice: ap-derivatives/linearization
+      quiz:
+        en: 'Suppose $f(3)=8$ and $f^\prime(3)=-2$. Use the tangent line at $x=3$ to approximate $f(2.9)$.'
+        zh: '已知 $f(3)=8$，$f^\prime(3)=-2$。用 $x=3$ 处的切线近似 $f(2.9)$。'
+        answer: 8.2
+        solution: '切线近似给出 $8+(-2)(2.9-3)=8.2$。'
+    - id: ftc
+      title: 变上限积分的导数
+      terms: fundamental theorem of calculus, upper limit, 微积分基本定理
+      rule: '当 $F(x)=\int_a^{g(x)}f(t)\,\mathrm dt$ 时，$F^\prime(x)=f(g(x))g^\prime(x)$。'
+      condition: '$f$ 在所涉区间连续，$g$ 在求导点可导。'
+      example: '若 $F(x)=\int_0^{2x}t^2\,\mathrm dt$，则 $F^\prime(x)=2(2x)^2=8x^2$。'
+      trap: '先代入整个上限，再乘上限的导数。'
+      practice: ap-integrals/variable-limit
+      quiz:
+        en: 'Let $F(x)=\int_0^{3x}\sqrt{1+t^2}\,\mathrm dt$. Find $F^\prime(1)$.'
+        zh: '设 $F(x)=\int_0^{3x}\sqrt{1+t^2}\,\mathrm dt$。求 $F^\prime(1)$。'
+        options: ['$\sqrt2$', '$\sqrt{10}$', '$3\sqrt2$', '$3\sqrt{10}$']
+        answer: 3
+        solution: '由基本定理与链式法则，$F^\prime(x)=3\sqrt{1+(3x)^2}$。在 $x=1$ 为 $3\sqrt{10}$。'
+    - id: signed-area
+      title: 定积分读有符号面积
+      terms: signed area, net accumulation, 定积分
+      rule: '$\int_a^b f(x)\,\mathrm dx$ 等于横轴上方面积减去横轴下方面积。'
+      condition: '图像给出的是被积函数。求总路程等绝对累计量时，先按过零点分段取绝对值。'
+      example: '横轴上方面积为 $5$，下方面积为 $7$，则定积分值为 $-2$。'
+      trap: '先按零点分段，在相加前给每段面积标正负。'
+      practice: ap-calculus-graphs/signed-area
+      quiz:
+        en: 'The figure shows the graph of $f$. Evaluate $\int_0^5 f(x)\,\mathrm dx$.'
+        zh: '根据 $f$ 的图像求 $\int_0^5 f(x)\,\mathrm dx$。'
+        answer: 1
+        graph:
+          caption: 被积函数的图像
+          x: {label: x, ticks: [0, 1, 2, 3, 4, 5]}
+          y: {label: f(x), ticks: [-3, -2, -1, 0, 1, 2, 3]}
+          curves:
+            - {name: f, points: [[0, -3], [2, 0], [4, 2], [5, 2]]}
+          description: '图由直线依次连接 $(0,-3),\,(2,0),\,(4,2),\,(5,2)$。'
+        solution: '分别累计三个区域。横轴下的三角形为 $-3$，横轴上的三角形为 $2$，最后一段矩形为 $2$。积分为 $-3+2+2=1$。'
+
+- id: ap-statistics
+  course: AP Statistics
+  title: 概率与推断语言
+  subject: stats
+  minutes: 10
+  description: 区分随机抽样与分组，练条件概率、二项分布、置信水平和检验结论。
+  papers: /publications/?system=ap&q=AP+Statistics
+  items:
+    - id: design
+      title: 区分随机抽样和随机分组
+      terms: random sampling, random assignment, causation, generalization
+      rule: '随机分组为因果比较提供依据。随机抽样为向目标总体推广提供依据。'
+      condition: '分别看对象如何进入研究、进入后如何分配处理。'
+      example: '40 名志愿者被随机分到两种教学法，结果适合比较这两种方法在该实验中的因果效应。'
+      trap: '把「有无随机抽样」和「有无随机分组」分开检查。'
+      practice: ap-statistics/experiment
+      quiz:
+        en: 'Thirty volunteers are randomly assigned to a quiet room or a noisy room before a memory test. Which inference does random assignment support?'
+        zh: '30 名志愿者被随机分配到安静或嘈杂的房间后做记忆测验。随机分组支持哪种推断？'
+        options: ['A causal comparison for these participants（对这些参与者作因果比较）', 'Generalization to all teenagers（推广到所有青少年）', 'The volunteers form a random sample（志愿者构成随机样本）', 'Every volunteer has the same memory score（每人的记忆得分相同）']
+        answer: 0
+        solution: '随机分组有助于平衡组间混杂因素，因此支持因果比较。向总体推广还需检查这些参与者的抽样方式。'
+    - id: conditional
+      title: 条件概率先认准分母
+      terms: conditional probability, given, 条件概率
+      rule: '$P(A\mid B)=P(A\cap B)/P(B)$，其中 $P(B)>0$。'
+      condition: '只在条件事件 $B$ 的范围内计算。'
+      example: '12 名选修物理的学生中 3 名也选修统计，给定选修物理时，选修统计的概率为 $3/12$。'
+      trap: '竖线右侧的事件决定分母。'
+      practice: ap-statistics/conditional
+      quiz:
+        en: 'Of 80 students, 30 study physics. Of those 30, 18 also study mathematics. Find the probability that a randomly selected student studies mathematics, given that the student studies physics.'
+        zh: '80 名学生中 30 名学物理，其中 18 名同时学数学。已知抽中的学生学物理，求其也学数学的概率。'
+        answer: 0.6
+        solution: '把 30 名学物理的学生作为条件范围，符合要求的有 18 名，所以概率为 $18/30=0.60$。'
+    - id: binomial
+      title: 用补事件算至少一次
+      terms: binomial distribution, at least one, complement, 补事件
+      rule: '若 $X\sim\mathrm{Bin}(n,p)$，则 $P(X\ge1)=1-(1-p)^n$。'
+      condition: '试验次数固定，每次成功概率相同，各次独立。'
+      example: '独立三次、每次成功概率 $0.2$，至少成功一次的概率为 $1-0.8^3=0.488$。'
+      trap: '至少一次的补事件是一次也没有。独立是乘积公式的前提。'
+      practice: ap-statistics/binomial
+      quiz:
+        en: 'In four independent trials, each success probability is $0.30$. Find the probability of at least one success, to four decimal places.'
+        zh: '进行四次独立试验，每次成功概率为 $0.30$。求至少成功一次的概率，保留四位小数。'
+        answer: 0.7599
+        tolerance: 0.00005
+        solution: '全失败的概率为 $0.7^4=0.2401$。所求为 $1-0.2401=0.7599$。'
+    - id: confidence
+      title: 正确解释置信水平
+      terms: confidence interval, confidence level, coverage, 置信区间
+      rule: '同一方法反复抽样构造区间，约有相应比例的区间覆盖固定的真实参数。'
+      condition: '解释的是抽样与构造方法的长期覆盖率。'
+      example: '用同一有效方法反复构造 $95\%$ 置信区间，约 $95\%$ 的区间会覆盖总体参数。'
+      trap: '把真实总体参数当作固定值，把样本区间视为随样本变化。'
+      practice: ap-statistics/confidence
+      quiz:
+        en: 'A valid method constructs a $90\%$ confidence interval for a population mean. What does $90\%$ describe?'
+        zh: '某有效方法构造出总体均值的 $90\%$ 置信区间。$90\%$ 描述的是什么？'
+        options: ['The percentage of sample values in this interval', 'The probability assigned to the fixed mean by this one interval', 'The approximate long-run coverage of intervals from repeated samples', 'The percentage of all population values inside this interval']
+        answer: 2
+        solution: '$90\%$ 是同一方法的长期覆盖率，即重复抽样所得区间中约 $90\%$ 会包含真实总体均值。'
+    - id: test-decision
+      title: 用 p 值作检验结论
+      terms: p-value, significance level, fail to reject, 显著性
+      rule: '若 $p\le\alpha$，拒绝 $H_0$。若 $p>\alpha$，不拒绝 $H_0$。'
+      condition: '显著性水平事先选定，检验条件成立。结论用题目中的总体或现象表述。'
+      example: '$p=0.018$ 时，在 $\alpha=0.05$ 水平拒绝 $H_0$，在 $\alpha=0.01$ 水平不拒绝。'
+      trap: '不拒绝表示证据不足。写结论时说明证据是否支持备择假设。'
+      practice: ap-statistics/p-value
+      quiz:
+        en: 'A two-sided test of equal population means gives $p=0.032$. What is the conclusion at the $0.01$ significance level?'
+        zh: '检验两个总体均值是否相等的双侧检验得到 $p=0.032$。在 $0.01$ 显著性水平下应得出什么结论？'
+        options: ['Reject because $0.032<0.05$.', 'Fail to reject. The evidence is insufficient at the $1\%$ level.', 'Accept that the two population means are exactly equal.', 'The probability that the means are equal is $0.032$.']
+        answer: 1
+        solution: '$0.032>0.01$，所以在 $1\%$ 显著性水平下不拒绝 $H_0$。样本不足以在该水平支持两个总体均值不同。'
+
+- id: ib-kinematics
+  course: IB Physics
+  title: 运动学与抛体
+  subject: physics
+  minutes: 10
+  description: 分清位移与路程，读速度图，练匀加速和水平抛体。
+  papers: /publications/?system=ib&subject=physics
+  items:
+    - id: displacement
+      title: 一维运动的路程与位移
+      terms: displacement, distance, scalar, vector, 位移
+      rule: '一维位移为 $\Delta x=x_{\mathrm f}-x_{\mathrm i}$，路程是各段实际长度之和。'
+      condition: '先指定正方向。折返运动时分别核对各段。'
+      example: '向右走 $7\,\mathrm m$ 后向左走 $3\,\mathrm m$，以右为正时位移 $+4\,\mathrm m$，路程 $10\,\mathrm m$。'
+      trap: '求位移要带方向。折返的两段位移可相互抵消。'
+      practice: cie-mechanics/signed-area
+      quiz:
+        en: 'A walker moves $6\,\mathrm m$ to the right and then $8\,\mathrm m$ to the left. Find the displacement if right is positive.'
+        zh: '行人先向右走 $6\,\mathrm m$，再向左走 $8\,\mathrm m$。以向右为正，求位移。'
+        unit: '$\mathrm m$'
+        answer: -2
+        solution: '把两段带符号相加，$\Delta x=(+6)+(-8)=-2\,\mathrm m$。'
+    - id: velocity-area
+      title: 速度图像的有符号面积
+      terms: velocity–time graph, displacement, signed area, 速度时间图
+      rule: '$\Delta x=\int v(t)\,\mathrm dt$。速度图上方贡献正位移，下方贡献负位移。'
+      condition: '横轴为时间，纵轴为带符号的速度。'
+      example: '速度从 $2\,\mathrm{m\,s^{-1}}$ 匀增到 $6\,\mathrm{m\,s^{-1}}$，历时 $2\,\mathrm s$。梯形面积给出位移 $8\,\mathrm m$。'
+      trap: '求总路程时分段使用面积大小。求位移时将有符号面积相加。'
+      practice: cie-mechanics/signed-area
+      quiz:
+        en: 'Use the velocity–time graph to find the displacement from $t=0$ to $t=6\,\mathrm s$.'
+        zh: '利用速度–时间图求 $t=0$ 到 $6\,\mathrm s$ 的位移。'
+        unit: '$\mathrm m$'
+        answer: 18
+        graph:
+          caption: 一维运动的速度–时间图
+          x: {label: t (s), ticks: [0, 1, 2, 3, 4, 5, 6]}
+          y: {label: v (m/s), ticks: [-3, -1, 0, 1, 3, 5]}
+          curves:
+            - {name: 速度, points: [[0, 1], [2, 5], [4, 5], [6, -3]]}
+          description: '折线连接 $(0,1),\,(2,5),\,(4,5),\,(6,-3)$，横轴为秒，纵轴为米每秒。'
+        solution: '三段分别贡献 $(1+5)\times2/2=6$、$5\times2=10$ 和 $(5-3)\times2/2=2$ 米，总位移 $18\,\mathrm m$。'
+    - id: suv-at
+      title: 从已知量选匀加速公式
+      terms: constant acceleration, suvat, 匀加速
+      rule: '$v=u+at$，$s=ut+\tfrac12at^2$，$v^2=u^2+2as$。'
+      condition: '研究的这一段沿所选方向加速度为常量。'
+      example: '若 $u=2\,\mathrm{m\,s^{-1}}$、$a=3\,\mathrm{m\,s^{-2}}$、$t=2\,\mathrm s$，则 $v=8\,\mathrm{m\,s^{-1}}$。'
+      trap: '缺少时间时优先考虑速度平方关系。最后根据运动方向确定速度的符号。'
+      quiz:
+        en: 'An object moving in the positive direction speeds up from $2.0\,\mathrm{m\,s^{-1}}$ with constant acceleration $3.0\,\mathrm{m\,s^{-2}}$ over $8.0\,\mathrm m$. What is its final speed?'
+        zh: '某物体以 $2.0\,\mathrm{m\,s^{-1}}$ 沿正向运动，在 $8.0\,\mathrm m$ 内以 $3.0\,\mathrm{m\,s^{-2}}$ 匀加速。末速率是多少？'
+        options: ['$2\sqrt{13}\,\mathrm{m\,s^{-1}}$', '$\sqrt{28}\,\mathrm{m\,s^{-1}}$', '$\sqrt{48}\,\mathrm{m\,s^{-1}}$', '$26\,\mathrm{m\,s^{-1}}$']
+        answer: 0
+        solution: '应用 $v^2=u^2+2as$，得到 $v^2=4+48=52$，所以末速率为 $2\sqrt{13}\,\mathrm{m\,s^{-1}}$。'
+    - id: projectile
+      title: 水平抛体的分方向计算
+      terms: horizontal projection, flight time, projectile, 平抛
+      rule: '忽略阻力，平抛满足 $x=u_xt,\quad h=\tfrac12gt^2$。'
+      condition: '初速度水平，重力加速度在竖直方向，取下降高度 $h>0$。'
+      example: '从 $5\,\mathrm m$ 高处抛出，若 $g=10\,\mathrm{m\,s^{-2}}$，则落地时间为 $1\,\mathrm s$。'
+      trap: '两个分方向使用同一个飞行时间。先由竖直方向求时间，再代入水平位移。'
+      quiz:
+        en: 'A ball is launched horizontally at $12\,\mathrm{m\,s^{-1}}$ from a height of $20\,\mathrm m$. Ignore drag and use $g=10\,\mathrm{m\,s^{-2}}$. Find the horizontal distance travelled before landing.'
+        zh: '小球从 $20\,\mathrm m$ 高处以 $12\,\mathrm{m\,s^{-1}}$ 水平抛出。忽略阻力并取 $g=10\,\mathrm{m\,s^{-2}}$。求落地前的水平位移。'
+        unit: '$\mathrm m$'
+        answer: 24
+        solution: '$20=5t^2$，得 $t=2\,\mathrm s$。水平方向匀速，位移为 $12\times2=24\,\mathrm m$。'
+    - id: graph-slope
+      title: 由速度图斜率读加速度
+      terms: slope, acceleration, velocity–time graph, 加速度
+      rule: '$a=\mathrm dv/\mathrm dt$。直线段的斜率为 $\Delta v/\Delta t$。'
+      condition: '纵轴为速度、横轴为时间，先看符号再算大小。'
+      example: '速度在 $3\,\mathrm s$ 内由 $5\,\mathrm{m\,s^{-1}}$ 变到 $-1\,\mathrm{m\,s^{-1}}$，加速度为 $-2\,\mathrm{m\,s^{-2}}$。'
+      trap: '速度为零只说明物体瞬时静止。加速度依然由该时刻切线斜率决定。'
+      practice: ap-derivatives/speed
+      quiz:
+        en: 'The velocity of an object changes uniformly from $4.0\,\mathrm{m\,s^{-1}}$ at $t=0$ to $-4.0\,\mathrm{m\,s^{-1}}$ at $t=4.0\,\mathrm s$. Find the acceleration at the instant when the velocity is zero.'
+        zh: '物体速度由 $t=0$ 时的 $4.0\,\mathrm{m\,s^{-1}}$ 线性变到 $t=4.0\,\mathrm s$ 时的 $-4.0\,\mathrm{m\,s^{-1}}$。求速度为零时的加速度。'
+        unit: '$\mathrm{m\,s^{-2}}$'
+        answer: -2
+        solution: '速度图的斜率恒为 $(-4-4)/4=-2\,\mathrm{m\,s^{-2}}$，包括速度为零的时刻。'
