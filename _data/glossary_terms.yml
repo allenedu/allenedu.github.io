@@ -1,0 +1,1015 @@
+algebra:
+  - term: variable
+    part: n./adj.
+    meaning: 变量
+  - term: index
+    part: n.
+    meaning: 指数
+  - term: power
+    part: n.
+    meaning: 幂
+  - term: simplify
+    part: v.
+    meaning: 化简
+  - term: linear
+    part: adj.
+    meaning: 线性的
+  - term: consecutive
+    part: adj.
+    meaning: 连续的
+  - term: elimination
+    part: n.
+    meaning: 消元
+  - term: substitution
+    part: n.
+    meaning: 代入、换元
+  - term: simultaneous equation
+    part: n.
+    meaning: 联立方程
+  - term: factorize
+    part: v.
+    meaning: 因式分解
+  - term: quadratic expression
+    part: n.
+    meaning: 二次代数式
+  - term: quadratic equation
+    part: n.
+    meaning: 二次方程
+  - term: quadratic formula
+    part: n.
+    meaning: 二次求根公式
+  - term: completing the square
+    part: n.
+    meaning: 配方法
+  - term: inequality
+    part: n.
+    meaning: 不等式
+  - term: directly proportional
+    part: adj.
+    meaning: 成正比
+  - term: inversely proportional
+    part: adj.
+    meaning: 成反比
+  - term: polynomial
+    part: n./adj.
+    meaning: 多项式
+  - term: factor
+    part: n./v.
+    meaning: 因式、因子
+  - term: remainder
+    part: n.
+    meaning: 余式、余数
+  - term: quotient
+    part: n.
+    meaning: 商式
+  - term: factor theorem
+    part: n.
+    meaning: 因式定理
+  - term: remainder theorem
+    part: n.
+    meaning: 余数定理
+  - term: partial fraction
+    part: n.
+    meaning: 部分分式
+  - term: discriminant
+    part: n.
+    meaning: 判别式
+  - term: cubic equation
+    part: n.
+    meaning: 三次方程
+  - term: quartic equation
+    part: n.
+    meaning: 四次方程
+  - term: parameter
+    part: n.
+    meaning: 参数
+  - term: differential equations
+    part: n.
+    meaning: 微分方程
+  - term: general solution
+    part: n.
+    meaning: 通解
+  - term: particular solution
+    part: n.
+    meaning: 特解
+calculus:
+  - term: calculus
+    part: n.
+    meaning: 微积分
+  - term: differentiation
+    part: n.
+    meaning: 微分法
+  - term: derivative
+    part: n.
+    meaning: 导数
+  - term: integration
+    part: n.
+    meaning: 积分法
+  - term: integral
+    part: n./adj.
+    meaning: 积分；积分式
+  - term: integration by substitution
+    part: n.
+    meaning: 换元积分
+  - term: integration by parts
+    part: n.
+    meaning: 分部积分
+  - term: trapezium rule
+    part: n.
+    meaning: 梯形积分法则
+  - term: overestimate
+    part: v./n.
+    meaning: 高估
+  - term: revolution
+    part: n.
+    meaning: 旋转（旋转体）
+  - term: iteration
+    part: n.
+    meaning: 迭代
+command-words:
+  - term: verify
+    part: v.
+    meaning: 证实、证明
+  - term: prove
+    part: v.
+    meaning: 证明
+  - term: show that
+    part: v.
+    meaning: 求证、证明
+  - term: deduce
+    part: v.
+    meaning: 推导、推断
+  - term: hence
+    part: adv.
+    meaning: 因此、据此
+  - term: evaluate
+    part: v.
+    meaning: 求值、估算
+  - term: work out
+    part: v.
+    meaning: 计算、求解
+  - term: determine
+    part: v.
+    meaning: 确定、判定
+  - term: given that
+    part: conj.
+    meaning: 已知
+  - term: state
+    part: v.
+    meaning: 写出、陈述
+functions:
+  - term: function
+    part: n.
+    meaning: 函数
+  - term: composite function
+    part: n.
+    meaning: 复合函数
+  - term: inverse function
+    part: n.
+    meaning: 反函数
+  - term: one-one function
+    part: n.
+    meaning: 单射 / 一一对应函数
+  - term: domain
+    part: n.
+    meaning: 定义域
+  - term: range
+    part: n.
+    meaning: 值域
+  - term: stationary point
+    part: n.
+    meaning: 驻点、极值点
+  - term: parabola
+    part: n.
+    meaning: 抛物线
+  - term: vertex
+    part: n.
+    meaning: 顶点
+  - term: exponential
+    part: adj./n.
+    meaning: 指数函数；指数的
+  - term: logarithm
+    part: n.
+    meaning: 对数
+  - term: asymptote
+    part: n.
+    meaning: 渐近线
+  - term: vertical asymptote
+    part: n.
+    meaning: 垂直渐近线
+  - term: graphical
+    part: adj.
+    meaning: 图像的、图解的
+  - term: plot
+    part: v.
+    meaning: 描点、绘图
+  - term: number line
+    part: n.
+    meaning: 数轴
+  - term: intersection
+    part: n.
+    meaning: 交点、相交
+  - term: intersect
+    part: v.
+    meaning: 相交
+  - term: gradient
+    part: n.
+    meaning: 斜率
+  - term: midpoint
+    part: n.
+    meaning: 中点
+  - term: coordinate
+    part: n.
+    meaning: 坐标
+  - term: axis
+    part: n.
+    meaning: 坐标轴
+  - term: polar coordinate
+    part: n.
+    meaning: 极坐标
+  - term: Cartesian form
+    part: n.
+    meaning: 直角坐标形式
+  - term: increasing function
+    part: n.
+    meaning: 增函数
+  - term: normal
+    part: n./adj.
+    meaning: 法线
+mechanics:
+  - term: distance
+    part: n.
+    meaning: 距离
+  - term: scalar
+    part: n./adj.
+    meaning: 标量
+  - term: speed
+    part: n.
+    meaning: 速率
+  - term: instantaneous
+    part: adj.
+    meaning: 瞬时的
+  - term: instantaneous acceleration
+    part: n.
+    meaning: 瞬时加速度
+  - term: motion
+    part: n.
+    meaning: 运动
+  - term: rigid
+    part: adj.
+    meaning: 刚性的、坚硬的
+  - term: inextensible
+    part: adj.
+    meaning: 不可伸长的
+  - term: particle
+    part: n.
+    meaning: 质点
+  - term: lamina
+    part: n.
+    meaning: 薄板
+  - term: uniform
+    part: adj.
+    meaning: 均匀的
+  - term: incline
+    part: n./v.
+    meaning: 倾斜；斜面
+  - term: spring
+    part: n.
+    meaning: 弹簧、弹力绳
+  - term: elastic
+    part: adj.
+    meaning: 有弹性的
+  - term: at rest
+    part: phr.
+    meaning: 静止
+  - term: force
+    part: n.
+    meaning: 力
+  - term: tension
+    part: n.
+    meaning: 拉力、张力
+  - term: thrust
+    part: n.
+    meaning: 推力
+  - term: resistance
+    part: n.
+    meaning: 阻力
+  - term: gravity
+    part: n.
+    meaning: 重力
+  - term: negligible
+    part: adj.
+    meaning: 可忽略不计的
+  - term: light
+    part: adj.
+    meaning: 轻质的（无质量）
+  - term: resultant
+    part: n./adj.
+    meaning: 合力
+  - term: equilibrium
+    part: n.
+    meaning: 平衡状态
+  - term: normal reaction
+    part: n.
+    meaning: 法向支持力
+  - term: component
+    part: n.
+    meaning: 分力、分量
+  - term: line of action
+    part: n.
+    meaning: 力的作用线
+  - term: friction
+    part: n.
+    meaning: 摩擦力
+  - term: rough
+    part: adj.
+    meaning: 粗糙的（有摩擦）
+  - term: smooth
+    part: adj.
+    meaning: 光滑的（无摩擦）
+  - term: limiting equilibrium
+    part: n.
+    meaning: 临界平衡、极限平衡
+  - term: coefficient of friction
+    part: n.
+    meaning: 摩擦系数
+  - term: on the point of slipping sliding
+    part: phr.
+    meaning: 即将滑动临界状态
+  - term: connected objects
+    part: n.
+    meaning: 相连物体
+  - term: rod
+    part: n.
+    meaning: 细杆
+  - term: string
+    part: n.
+    meaning: 细绳
+  - term: pulley
+    part: n.
+    meaning: 滑轮
+  - term: momentum
+    part: n.
+    meaning: 动量
+  - term: impact
+    part: n.
+    meaning: 冲击、冲力
+  - term: coalesce
+    part: v.
+    meaning: 合并、粘连
+  - term: collision
+    part: n.
+    meaning: 碰撞
+  - term: work done
+    part: n.
+    meaning: 做功
+  - term: kinetic energy
+    part: n.
+    meaning: 动能
+  - term: gravitational potential energy
+    part: n.
+    meaning: 重力势能
+  - term: power
+    part: n.
+    meaning: 功率
+  - term: energy method
+    part: n.
+    meaning: 能量法
+  - term: linear programming
+    part: n.
+    meaning: 线性规划
+numbers:
+  - term: arithmetic
+    part: n./adj.
+    meaning: 算术；等差的
+  - term: decimal
+    part: n./adj.
+    meaning: 小数
+  - term: fraction
+    part: n.
+    meaning: 分数
+  - term: integer
+    part: n.
+    meaning: 整数
+  - term: prime
+    part: n./adj.
+    meaning: 质数、素数
+  - term: natural
+    part: adj.
+    meaning: 自然数的
+  - term: odd number
+    part: n.
+    meaning: 奇数
+  - term: even number
+    part: n.
+    meaning: 偶数
+  - term: rational number
+    part: n.
+    meaning: 有理数
+  - term: irrational number
+    part: n.
+    meaning: 无理数
+  - term: surd
+    part: n.
+    meaning: 根式、无理根式
+  - term: recurring decimal
+    part: n.
+    meaning: 循环小数
+  - term: positive
+    part: adj.
+    meaning: 正的
+  - term: negative
+    part: adj.
+    meaning: 负的
+  - term: reciprocal
+    part: n./adj.
+    meaning: 倒数
+  - term: lowest common multiple
+    part: n.
+    meaning: 最小公倍数
+  - term: highest common factor
+    part: n.
+    meaning: 最大公因数
+  - term: significant figure
+    part: n.
+    meaning: 有效数字
+  - term: approximation
+    part: n.
+    meaning: 近似值
+  - term: estimate
+    part: v./n.
+    meaning: 估计、估算
+  - term: exact
+    part: adj.
+    meaning: 精确的
+  - term: sum
+    part: n.
+    meaning: 和、总和
+  - term: difference
+    part: n.
+    meaning: 差、差值
+  - term: product
+    part: n.
+    meaning: 乘积
+  - term: add
+    part: v.
+    meaning: 加
+  - term: subtract
+    part: v.
+    meaning: 减
+  - term: multiply
+    part: v.
+    meaning: 乘
+  - term: divide
+    part: v.
+    meaning: 除
+  - term: square
+    part: n./v.
+    meaning: 平方；正方形
+  - term: cube
+    part: n./v.
+    meaning: 立方；立方体
+  - term: nth root
+    part: n.
+    meaning: n 次方根
+  - term: square root
+    part: n.
+    meaning: 平方根
+  - term: cube root
+    part: n.
+    meaning: 立方根
+  - term: constant
+    part: n./adj.
+    meaning: 常数；恒定的
+  - term: percentage
+    part: n.
+    meaning: 百分比
+  - term: ratio
+    part: n.
+    meaning: 比率
+  - term: proportion
+    part: n.
+    meaning: 比例
+  - term: interest
+    part: n.
+    meaning: 利息
+  - term: bracket
+    part: n.
+    meaning: 括号
+  - term: calculator
+    part: n.
+    meaning: 计算器
+plane-geometry:
+  - term: angle
+    part: n.
+    meaning: 角
+  - term: acute angle
+    part: n.
+    meaning: 锐角
+  - term: right angle
+    part: n.
+    meaning: 直角
+  - term: obtuse angle
+    part: n.
+    meaning: 钝角
+  - term: triangle
+    part: n.
+    meaning: 三角形
+  - term: quadrilateral
+    part: n.
+    meaning: 四边形
+  - term: trapezium
+    part: n.
+    meaning: 梯形
+  - term: parallelogram
+    part: n.
+    meaning: 平行四边形
+  - term: polygon
+    part: n.
+    meaning: 多边形
+  - term: regular
+    part: adj.
+    meaning: 正（多边形）
+  - term: equilateral
+    part: adj.
+    meaning: 等边的
+  - term: symmetry
+    part: n.
+    meaning: 对称
+  - term: rotational symmetry
+    part: n.
+    meaning: 旋转对称
+  - term: plane
+    part: n.
+    meaning: 平面
+  - term: parallel
+    part: adj./n.
+    meaning: 平行；平行线
+  - term: perpendicular
+    part: adj./n.
+    meaning: 垂直的；垂线
+  - term: tangent
+    part: n./adj.
+    meaning: 切线；正切
+  - term: bisector
+    part: n.
+    meaning: 平分线
+  - term: perpendicular bisector
+    part: n.
+    meaning: 垂直平分线
+  - term: similar
+    part: adj.
+    meaning: 相似的
+  - term: congruence
+    part: n.
+    meaning: 全等
+  - term: diagonal
+    part: n.
+    meaning: 对角线
+  - term: rotation
+    part: n.
+    meaning: 旋转
+  - term: dimension
+    part: n.
+    meaning: 维度
+  - term: centre
+    part: n.
+    meaning: 中心
+  - term: cyclic quadrilateral
+    part: n.
+    meaning: 圆内接四边形
+  - term: semicircle
+    part: n.
+    meaning: 半圆
+sequences-complex-transformations:
+  - term: sequence
+    part: n.
+    meaning: 数列
+  - term: series
+    part: n.
+    meaning: 级数
+  - term: arithmetic progression
+    part: n.
+    meaning: 等差数列
+  - term: geometric progression
+    part: n.
+    meaning: 等比数列
+  - term: common difference
+    part: n.
+    meaning: 公差
+  - term: common ratio
+    part: n.
+    meaning: 公比
+  - term: binomial
+    part: n./adj.
+    meaning: 二项式
+  - term: coefficient
+    part: n.
+    meaning: 系数
+  - term: converge
+    part: v.
+    meaning: 收敛
+  - term: transformation
+    part: n.
+    meaning: 几何变换
+  - term: reflection
+    part: n.
+    meaning: 反射、镜像
+  - term: translation
+    part: n.
+    meaning: 平移
+  - term: stretch
+    part: n./v.
+    meaning: 拉伸变换
+  - term: enlargement
+    part: n.
+    meaning: 图形缩放
+  - term: scale
+    part: n./v.
+    meaning: 比例尺、缩放
+  - term: complex number
+    part: n.
+    meaning: 复数
+  - term: Argand diagram
+    part: n.
+    meaning: 复平面 / 阿根图
+  - term: modulus
+    part: n.
+    meaning: 复数模
+  - term: argument
+    part: n.
+    meaning: 辐角
+sets-probability:
+  - term: set
+    part: n.
+    meaning: 集合
+  - term: element
+    part: n.
+    meaning: 元素
+  - term: subset
+    part: n.
+    meaning: 子集
+  - term: intersection
+    part: n.
+    meaning: 交集
+  - term: union
+    part: n.
+    meaning: 并集
+  - term: universal set
+    part: n.
+    meaning: 全集
+  - term: empty set
+    part: n.
+    meaning: 空集
+  - term: complement
+    part: n.
+    meaning: 补集
+  - term: Venn diagram
+    part: n.
+    meaning: 韦恩图
+  - term: region
+    part: n.
+    meaning: 区域
+  - term: probability
+    part: n.
+    meaning: 概率
+  - term: conditional probability
+    part: n.
+    meaning: 条件概率
+  - term: mutually exclusive
+    part: adj.
+    meaning: 互斥的
+  - term: independent event
+    part: n.
+    meaning: 独立事件
+  - term: outcome
+    part: n.
+    meaning: 试验结果
+  - term: trial
+    part: n.
+    meaning: 试验
+  - term: dice
+    part: n.
+    meaning: 骰子
+  - term: fair
+    part: adj.
+    meaning: 公平的（无偏差）
+  - term: bias
+    part: n./v.
+    meaning: 偏差、偏向
+  - term: tree diagram
+    part: n.
+    meaning: 树形图
+  - term: random
+    part: adj.
+    meaning: 随机的
+  - term: relative frequency
+    part: n.
+    meaning: 相对频数
+  - term: expectation
+    part: n.
+    meaning: 期望值
+  - term: selection
+    part: n.
+    meaning: 选取
+  - term: arrangement
+    part: n.
+    meaning: 排列
+  - term: probability distribution
+    part: n.
+    meaning: 概率分布
+  - term: binomial distribution
+    part: n.
+    meaning: 二项分布
+  - term: normal distribution
+    part: n.
+    meaning: 正态分布
+  - term: probability density function
+    part: n.
+    meaning: 概率密度函数（PDF）
+  - term: central limit theorem
+    part: n.
+    meaning: 中心极限定理
+  - term: discrete random variable
+    part: n.
+    meaning: 离散随机变量
+  - term: continuous random variable
+    part: n.
+    meaning: 连续随机变量
+  - term: normal approximation to a binomial distribution
+    part: n.
+    meaning: 二项分布正态近似
+shapes-measurement:
+  - term: circle
+    part: n.
+    meaning: 圆
+  - term: perimeter
+    part: n.
+    meaning: 周长
+  - term: diameter
+    part: n.
+    meaning: 直径
+  - term: arc
+    part: n.
+    meaning: 圆弧
+  - term: sector
+    part: n.
+    meaning: 扇形
+  - term: chord
+    part: n.
+    meaning: 弦
+  - term: segment
+    part: n.
+    meaning: 弓形；线段
+  - term: minor segment
+    part: n.
+    meaning: 小弓形
+  - term: major segment
+    part: n.
+    meaning: 大弓形
+  - term: shaded area
+    part: n.
+    meaning: 阴影面积
+  - term: cross-section
+    part: n.
+    meaning: 横截面
+  - term: prism
+    part: n.
+    meaning: 棱柱
+  - term: cuboid
+    part: n.
+    meaning: 长方体
+  - term: cylinder
+    part: n.
+    meaning: 圆柱
+  - term: pyramid
+    part: n.
+    meaning: 棱锥
+  - term: cone
+    part: n.
+    meaning: 圆锥
+  - term: sphere
+    part: n.
+    meaning: 球体
+  - term: hemisphere
+    part: n.
+    meaning: 半球
+  - term: surface area
+    part: n.
+    meaning: 表面积
+  - term: slant height
+    part: n.
+    meaning: 斜高
+statistics:
+  - term: pie chart
+    part: n.
+    meaning: 饼图
+  - term: bar chart
+    part: n.
+    meaning: 柱状图
+  - term: scatter diagram
+    part: n.
+    meaning: 散点图
+  - term: histogram
+    part: n.
+    meaning: 直方图
+  - term: stem-and-leaf diagram
+    part: n.
+    meaning: 茎叶图
+  - term: box-and-whisker plot
+    part: n.
+    meaning: 箱线图
+  - term: frequency table
+    part: n.
+    meaning: 频数表
+  - term: frequency density
+    part: n.
+    meaning: 频数密度
+  - term: cumulative frequency
+    part: n.
+    meaning: 累积频数
+  - term: cumulative frequency graph
+    part: n.
+    meaning: 累积频数曲线
+  - term: class interval
+    part: n.
+    meaning: 组距
+  - term: mean
+    part: n./adj.
+    meaning: 均值、平均数
+  - term: median
+    part: n./adj.
+    meaning: 中位数
+  - term: mode
+    part: n.
+    meaning: 众数
+  - term: average
+    part: n./adj.
+    meaning: 平均值
+  - term: correlation
+    part: n.
+    meaning: 相关性
+  - term: percentile
+    part: n.
+    meaning: 百分位数
+  - term: lower quartile
+    part: n.
+    meaning: 下四分位数
+  - term: upper quartile
+    part: n.
+    meaning: 上四分位数
+  - term: interquartile range
+    part: n.
+    meaning: 四分位距
+  - term: variation
+    part: n.
+    meaning: 离散程度、变异
+  - term: standard deviation
+    part: n.
+    meaning: 标准差
+  - term: variance
+    part: n.
+    meaning: 方差
+  - term: summarise
+    part: v.
+    meaning: 概括、总结
+  - term: population
+    part: n.
+    meaning: 总体
+  - term: experiment
+    part: n.
+    meaning: 统计试验
+  - term: replacement
+    part: n.
+    meaning: 有放回抽样
+  - term: probability distribution table
+    part: n.
+    meaning: 概率分布表
+  - term: null hypothesis
+    part: n.
+    meaning: 原假设
+  - term: alternative hypothesis
+    part: n.
+    meaning: 备择假设
+  - term: type I error
+    part: n.
+    meaning: 第一类错误
+  - term: type II error
+    part: n.
+    meaning: 第二类错误
+  - term: observed frequency
+    part: n.
+    meaning: 观测频数
+  - term: expected frequency
+    part: n.
+    meaning: 期望频数
+  - term: goodness of fit test
+    part: n.
+    meaning: 拟合优度检验
+  - term: sign test
+    part: n.
+    meaning: 符号检验
+  - term: wilcoxon signed-rank test
+    part: n.
+    meaning: 威尔科克森符号秩检验
+  - term: wilcoxon rank-sum test
+    part: n.
+    meaning: 威尔科克森秩和检验
+  - term: confidence interval
+    part: n.
+    meaning: 置信区间
+  - term: t distribution
+    part: n.
+    meaning: t 分布
+trigonometry:
+  - term: trigonometry
+    part: n.
+    meaning: 三角学
+  - term: sine
+    part: n.
+    meaning: 正弦
+  - term: cosine
+    part: n.
+    meaning: 余弦
+  - term: cosecant
+    part: n.
+    meaning: 余割
+  - term: secant
+    part: n.
+    meaning: 正割
+  - term: cotangent
+    part: n.
+    meaning: 余切
+  - term: radian
+    part: n.
+    meaning: 弧度
+  - term: quadrant
+    part: n.
+    meaning: 象限
+  - term: period
+    part: n.
+    meaning: 周期
+  - term: amplitude
+    part: n.
+    meaning: 振幅
+  - term: identity
+    part: n.
+    meaning: 恒等式
+  - term: opposite
+    part: adj./n.
+    meaning: 对边
+  - term: adjacent
+    part: adj./n.
+    meaning: 邻边
+  - term: bearing
+    part: n.
+    meaning: 方位角
+  - term: clockwise
+    part: adj./adv.
+    meaning: 顺时针
+vectors-matrices:
+  - term: vector
+    part: n.
+    meaning: 向量、矢量
+  - term: column vector
+    part: n.
+    meaning: 列向量
+  - term: position vector
+    part: n.
+    meaning: 位置向量
+  - term: resultant vector
+    part: n.
+    meaning: 合向量
+  - term: unit vector
+    part: n.
+    meaning: 单位向量
+  - term: scalar product
+    part: n.
+    meaning: 标量积、点积
+  - term: modulus
+    part: n.
+    meaning: 模、绝对值
+  - term: magnitude
+    part: n.
+    meaning: 模长、大小
+  - term: skew
+    part: adj.
+    meaning: 异面的、不共面相交
+  - term: coplanar
+    part: adj.
+    meaning: 共面的
+  - term: matrix
+    part: n.
+    meaning: 矩阵
+  - term: diagonal matrix
+    part: n.
+    meaning: 对角矩阵
+  - term: eigenvalue
+    part: n.
+    meaning: 特征值
+  - term: eigenvector
+    part: n.
+    meaning: 特征向量
+  - term: characteristic equation
+    part: n.
+    meaning: 特征方程

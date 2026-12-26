@@ -68,14 +68,10 @@ sitemap: false
     {%- for topic in site.talks -%}
       {%- assign topic_url = topic.url | relative_url -%}
       {"title":{{ topic.title | jsonify }},"context":{{ topic.subtitle | jsonify }},"detail":{{ topic.description | jsonify }},"href":{{ topic_url | jsonify }}}
-      {%- comment -%}Index the published glossary rows and link to their existing in-page search.{%- endcomment -%}
-      {%- assign rows = topic.content | split: '<tr data-glossary-row>' -%}
-      {%- for row in rows offset:1 -%}
-        {%- assign columns = row | split: '</th>' -%}
-        {%- assign term = columns[0] | strip_html | strip | replace: '&amp;', '&' -%}
-        {%- assign definition = columns[1] | split: '</td>' | first | split: '</span>' | last | strip_html | strip | replace: '&amp;', '&' -%}
-        {%- assign term_query = term | url_encode -%}
-        ,{"title":{{ term | jsonify }},"context":{{ topic.title | jsonify }},"detail":{{ definition | jsonify }},"href":{{ topic_url | append: '?q=' | append: term_query | jsonify }}}
+      {%- assign entries = site.data.glossary_terms[topic.glossary_key] -%}
+      {%- for entry in entries -%}
+        {%- assign term_query = entry.term | url_encode -%}
+        ,{"title":{{ entry.term | jsonify }},"context":{{ topic.title | jsonify }},"detail":{{ entry.meaning | jsonify }},"href":{{ topic_url | append: '?q=' | append: term_query | jsonify }}}
       {%- endfor -%}
       {%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%}

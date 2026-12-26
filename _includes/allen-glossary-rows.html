@@ -1,0 +1,7 @@
+{% assign entries = site.data.glossary_terms[include.topic] %}
+{% for entry in entries %}
+<tr data-glossary-row>
+  <th scope="row" lang="en">{{ entry.term | escape }}</th>
+  <td><span class="allen-word-type" lang="en">{{ entry.part | escape }}</span> {{ entry.meaning | escape }}</td>
+</tr>
+{% endfor %}
