@@ -1,0 +1,66 @@
+.routes-intro { border-top: 3px solid var(--allen-primary); }
+.routes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.route-board { margin-block: 28px 0; }
+.allen-js .route-board { margin-top: 0; }
+.route-board .route-description { margin-top: 7px; color: var(--allen-muted); }
+.route-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(224px, .34fr);
+  grid-template-areas: "steps summary";
+  align-items: start;
+  gap: 16px;
+}
+.route-columns > section { grid-area: steps; min-width: 0; }
+.route-summary {
+  grid-area: summary;
+  position: sticky;
+  top: 106px;
+  background: var(--allen-hero);
+}
+.routes-page .route-progress p {
+  margin-bottom: 4px;
+  color: var(--allen-ink);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.route-progress progress { display: block; }
+.route-next { margin-top: 13px; padding-top: 10px; border-top: 1px solid var(--allen-line); }
+.routes-page .route-next h2 { font-size: 1.14rem; letter-spacing: 0; }
+.routes-page .route-next p { margin: 4px 0 10px; color: var(--allen-muted); }
+.route-summary > .allen-text-link { min-height: 33px; }
+
+.routes-page .route-steps-heading { margin-bottom: 10px; font-size: 1.32rem; letter-spacing: -.02em; }
+.route-steps { display: grid; gap: 12px; margin: 0; padding-inline-start: 24px; }
+.route-step::marker { color: var(--allen-primary); font-weight: 720; }
+.route-step[data-phase="active"] { border-color: var(--allen-primary); }
+.route-step-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+.routes-page .route-step h3 { font-size: 1.11rem; margin-bottom: 5px; }
+.route-step-state { color: var(--allen-muted); font-size: .84rem; }
+.route-step[data-phase="done"] .route-step-state { color: var(--allen-primary); font-weight: 660; }
+.routes-page .route-step p { line-height: 1.7; overflow-wrap: anywhere; }
+.routes-page .allen-tex > mjx-container[jax="SVG"],
+.routes-page .allen-tex > mjx-container > svg { max-width: 100%; }
+.routes-page .allen-tex > mjx-container[jax="SVG"] { overflow: clip; }
+.route-check-body { padding: 9px 11px; border-radius: 7px; background: var(--allen-soft); color: var(--allen-ink); }
+.route-check-body .practice-disclosure { margin: 1px 0 0; }
+.route-check-body .practice-disclosure[open] > p { background: var(--allen-surface); }
+.route-step-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 15px; margin-top: 4px; }
+.route-step-actions a,
+.route-check-off { display: inline-flex; align-items: center; min-height: 44px; }
+.route-check-off { gap: 7px; color: var(--allen-muted); font-size: .9rem; cursor: pointer; }
+.route-check-off input { margin: 0; accent-color: var(--allen-primary); }
+.routes-page .route-finish { margin: 13px 0 0 24px; }
+
+@media (max-width: 840px) {
+  .routes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-columns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "summary" "steps";
+  }
+  .route-summary { position: static; }
+}
+@media (max-width: 510px) {
+  .routes-grid { grid-template-columns: minmax(0, 1fr); }
+  .route-steps { padding-inline-start: 19px; }
+  .routes-page .route-finish { margin-inline-start: 19px; }
+}

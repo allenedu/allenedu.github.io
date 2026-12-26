@@ -1,0 +1,123 @@
+---
+layout: learning
+title: 课程学习路线
+description: 按你学的课程选专题，从概念和实验到练习、自评和自测，查看接下来适合做哪一步。
+permalink: /routes/
+nav_parent: /teaching/
+author_profile: false
+study_routes: true
+---
+<main class="allen-container allen-inner-main practice-page routes-page" id="main" data-routes
+  data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}">
+  <section data-route-catalog id="routes">
+    <header class="practice-intro routes-intro">
+      <div class="allen-page-heading">
+        <h1 tabindex="-1">课程学习路线</h1>
+        <p>选一个正在学的专题。路线会把知识卡、实验和题目排成可以逐步完成的学习任务。</p>
+      </div>
+      <div class="practice-overview">
+        <div><span>专题路线</span><strong>{{ site.data.study_routes.size }} 条</strong></div>
+        <div><span>进度保存</span><strong>当前浏览器</strong></div>
+      </div>
+    </header>
+    <p class="practice-empty" data-route-invalid role="status" hidden>这条路线链接可能已变更，请重新选择。</p>
+    <div class="practice-catalog-head"><h2>选一个专题</h2></div>
+    <div class="practice-grid routes-grid">
+      {% for route in site.data.study_routes %}
+      <article class="practice-topic" data-route-card="{{ route.id | escape }}" data-subject="{{ route.subject | escape }}">
+        <p class="practice-course">{{ route.course | escape }}</p>
+        <h3>{{ route.title | escape }}</h3>
+        <p class="practice-topic-description">{{ route.description | escape }}</p>
+        <footer class="practice-topic-footer">
+          <span data-route-card-progress>{{ route.steps.size }} 步 · 约 {{ route.minutes }} 分钟</span>
+          <a class="practice-topic-link" href="#route-{{ route.id | escape }}" data-route-open
+            aria-label="打开路线 {{ route.title | escape }}">打开路线</a>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+    <noscript><p class="practice-empty">可沿页面中的学习步骤直接打开资料。启用 JavaScript 后可以查看进度。</p></noscript>
+  </section>
+
+  {% for route in site.data.study_routes %}
+  <section class="route-board" id="route-{{ route.id | escape }}" data-route-board="{{ route.id | escape }}"
+    aria-labelledby="route-title-{{ route.id | escape }}"{% if route.papers %}
+    data-route-papers="{{ route.papers | relative_url | escape }}"{% endif %}>
+    <a class="allen-text-link practice-back" href="#routes">返回路线目录</a>
+    <header class="practice-session-heading">
+      <p class="practice-course">{{ route.course | escape }}</p>
+      <h1 id="route-title-{{ route.id | escape }}" data-route-title tabindex="-1">{{ route.title | escape }}</h1>
+      <p class="route-description">{{ route.description | escape }}</p>
+    </header>
+    <div class="route-columns">
+      <aside class="practice-guide route-summary" aria-label="路线进度" data-route-summary hidden>
+        <div class="route-progress">
+          <p data-route-progress-text></p>
+          <progress data-route-progress max="{{ route.steps.size }}" value="0" aria-label="已完成的学习步骤"></progress>
+        </div>
+        <div class="route-next" aria-live="polite">
+          <h2 data-route-next-label>推荐下一步</h2>
+          <p data-route-next-title></p>
+          <a class="allen-button allen-button-small" data-route-next-link href="#routes">开始</a>
+        </div>
+        <a class="allen-text-link" data-route-notebook href="{{ '/portfolio/#mistake-review' | relative_url }}">打开我的错题本</a>
+      </aside>
+      <section aria-labelledby="route-learning-{{ route.id | escape }}">
+        <h2 class="route-steps-heading" id="route-learning-{{ route.id | escape }}">学习步骤</h2>
+        <ol class="route-steps">
+          {% for step in route.steps %}
+          {% assign step_url = step.url %}
+          {% assign step_action = step.action %}
+          {% case step.kind %}
+          {% when 'practice' %}
+            {% assign step_url = '/practice/#' | append: step.ref %}
+            {% assign step_action = '做专题练习' %}
+          {% when 'written' %}
+            {% assign step_url = '/written/#' | append: step.ref %}
+            {% assign step_action = '练完整解答' %}
+          {% when 'quiz' %}
+            {% assign step_url = '/quiz/#take/' | append: step.ref %}
+            {% assign step_action = '打开考前自测' %}
+          {% endcase %}
+          <li class="practice-panel route-step" data-route-step="{{ step.id | escape }}" data-kind="{{ step.kind | escape }}"
+            data-ref="{{ step.ref | escape }}">
+            <div class="route-step-heading">
+              <h3 data-route-step-title>{{ step.title | escape }}</h3>
+              <span class="route-step-state" data-route-step-state hidden></span>
+            </div>
+            <p data-route-math="{{ step.goal | escape }}">{{ step.goal | escape }}</p>
+
+            {% if step.check %}
+            <details class="practice-disclosure route-check">
+              <summary>做个小检查</summary>
+              <div class="route-check-body">
+                <p data-route-math="{{ step.check | escape }}">{{ step.check | escape }}</p>
+                <details class="practice-disclosure">
+                  <summary>核对答案</summary>
+                  <p data-route-math="{{ step.answer | escape }}">{{ step.answer | escape }}</p>
+                </details>
+              </div>
+            </details>
+            {% endif %}
+
+            <div class="route-step-actions">
+              <a class="allen-text-link" data-route-step-link href="{{ step_url | relative_url }}">{{ step_action }}</a>
+              {% if step.check %}
+              <label class="route-check-off" data-route-mark-control hidden>
+                <input type="checkbox" data-route-mark> 我能独立完成这一步
+              </label>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% if route.papers %}
+        <p class="route-finish"><a class="allen-text-link" href="{{ route.papers | relative_url }}">练同课程的官方试题</a></p>
+        {% endif %}
+      </section>
+    </div>
+  </section>
+  {% endfor %}
+  <p class="practice-empty route-storage" role="status" data-route-storage hidden>浏览器存储暂时不可用。仍可打开路线里的全部资料。</p>
+  {% include route-progress-data.html %}
+</main>

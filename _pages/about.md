@@ -55,6 +55,7 @@ redirect_from:
     <div class="home-section-head">
       <h2 id="resources-title">今天想学什么？</h2>
       <div class="allen-button-row">
+        <a class="allen-button allen-button-outline allen-button-small" href="{{ '/routes/' | relative_url }}">按课程选路线</a>
         <a class="allen-text-link" href="{{ '/written/' | relative_url }}">解题训练</a>
         <a class="allen-text-link" href="{{ '/tasks/' | relative_url }}">打开学习任务</a>
       </div>

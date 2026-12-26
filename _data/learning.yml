@@ -41,6 +41,10 @@ resources:
     icon: letters
     color: mint
 search_sections:
+  - title: 课程学习路线
+    kind: course
+    description: 按正在学的课程选择专题，找到下一步适合做什么。
+    url: /routes/
   - title: 解题训练
     kind: practice
     description: 先完整作答，再对照英文示范逐项自评。

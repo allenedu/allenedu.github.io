@@ -43,6 +43,11 @@
     <link rel="stylesheet" href="{{ '/assets/css/written.css?v=1' | relative_url }}">
     <script type="module" src="{{ '/assets/js/written.mjs?v=1' | relative_url }}"></script>
     {% endif %}
+    {% if page.study_routes %}
+    <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/routes.css?v=1' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/routes.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
     {% if page.math_studio %}
     <link rel="stylesheet" href="{{ '/assets/css/math-studio.css?v=play4' | relative_url }}">
     <script type="module" src="{{ '/assets/js/math-studio.mjs?v=play4' | relative_url }}"></script>

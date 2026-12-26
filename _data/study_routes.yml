@@ -1,0 +1,234 @@
+- id: p4-vectors
+  course: Edexcel IAL P4
+  subject: math
+  title: 空间向量与直线
+  description: 先写出直线，再检验相交、处理夹角，最后把理由写完整。
+  keywords: Edexcel 爱德思 WMA14 A-Level spatial vectors dot product 空间向量 相交 异面 数量积
+  minutes: 40
+  papers: '/publications/?q=WMA14'
+  steps:
+    - id: line
+      kind: learn
+      title: 用同一个参数核对三个坐标
+      goal: '用直线方程练定位；两条直线比较位置关系时，各用一个参数。'
+      url: '/revision/#card-p4-vectors-on-line'
+      action: 查直线方程
+      check: '在 $\mathbf r=(1,2,0)+\lambda(2,-1,3)$ 上，点 $(5,0,6)$ 对应什么参数？'
+      answer: '第一坐标给出 $\lambda=2$。这个值也给出第二、第三坐标 $0$ 和 $6$，所以点在直线上。'
+    - id: dot
+      kind: lab
+      title: 看点积如何反映夹角
+      goal: '在向量实验里把夹角从锐角调到直角、钝角，观察点积怎样变号。'
+      url: '/year-archive/#vectors'
+      action: 打开向量实验
+      check: '两个非零向量垂直时，点积等于多少？'
+      answer: '点积为 $0$，因为此时 $\cos 90^\circ=0$。'
+    - id: drill
+      kind: practice
+      ref: p4-vectors
+      title: 五题练方向、夹角和位置关系
+      goal: '先算方向向量，再检验点是否在线上。判断两线相交时，记得代回第三个坐标。'
+    - id: written
+      kind: written
+      ref: vector-lines
+      title: 把相交证明写完整
+      goal: '写下求参数、验第三坐标和给出交点的每一步，再对照英文示范自评。'
+    - id: quiz
+      kind: quiz
+      ref: p4-vectors
+      title: 独立自测空间向量
+      goal: '做完核对夹角、异面判定和点线距离，记录还需要重做的题。'
+
+- id: cie-waves
+  course: Cambridge AS Physics 9702
+  subject: physics
+  title: 波动、驻波与光栅
+  description: 先辨认时间图与位置图，再走一遍叠加、驻波和衍射级次。
+  keywords: CIE AS 9702 波动 波速 波长 相位 驻波 光栅 standing wave diffraction grating
+  minutes: 45
+  papers: '/publications/?q=9702'
+  steps:
+    - id: axes
+      kind: learn
+      title: 先看横轴，再读周期或波长
+      goal: '用同一种波的两类图比较周期和波长，代入前把毫秒换成秒。'
+      url: '/revision/#card-cie-waves-wave-speed'
+      action: 查波速与两类图
+      check: '位移–时间图上，相邻波峰的时间差为 $4.0\,\mathrm{ms}$。频率是多少？'
+      answer: '相邻峰的时间差给出周期 $T=0.0040\,\mathrm s$，所以 $f=1/T=250\,\mathrm{Hz}$。'
+    - id: nodes
+      kind: lab
+      title: 数出波节和波腹
+      goal: '在两端固定的驻波实验里把模式阶数调到第三阶，沿整条弦数出始终静止的位置。'
+      url: '/physics-lab/#standing-wave'
+      action: 打开驻波实验
+      check: '第三谐波有几个波腹？连两端一起数，有几个波节？'
+      answer: '有 $3$ 个波腹、$4$ 个波节。相邻波节的距离为半个波长。'
+    - id: drill
+      kind: practice
+      ref: cie-superposition
+      title: 练叠加、波节间距和干涉
+      goal: '先判两波位移的正负，再算合位移。有驻波图时，先标出相邻两个波节。'
+    - id: written
+      kind: written
+      ref: grating-orders
+      title: 从线密度推到最高亮纹级次
+      goal: '写全线密度换算、光栅公式和可行级次的上界，把理由与数值一起交代。'
+    - id: quiz
+      kind: quiz
+      ref: cie-waves
+      title: 自测读图、相位和光栅
+      goal: '独立做一遍，对照结果找出容易混淆的图像、单位或级次。'
+
+- id: cie-circuits
+  course: Cambridge AS Physics 9702
+  subject: physics
+  title: 串并联、电功率与内阻
+  description: 先辨认各元件两端的电压，再连接电流、功率和电源内阻。
+  keywords: CIE AS 9702 circuits electricity resistance emf 串并联 电路 电学 电功率 内阻 端电压
+  minutes: 30
+  papers: '/publications/?q=9702'
+  steps:
+    - id: branches
+      kind: lab
+      title: 换一种连接，预测总电流
+      goal: '在电路实验里把电压设为 $6\,\mathrm V$，两个电阻都设成 $6\,\Omega$。分别试串联和并联。'
+      url: '/physics-lab/#circuit'
+      action: 打开串并联实验
+      check: '两种连接方式下，经过电源的总电流各是多少？'
+      answer: '串联总电阻为 $12\,\Omega$，总电流为 $0.50\,\mathrm A$。并联总电阻为 $3\,\Omega$，总电流为 $2.0\,\mathrm A$。'
+    - id: voltage
+      kind: learn
+      title: 区分电动势和端电压
+      goal: '先用等效电路画出内阻所在的位置，再用一道原有练习核对。'
+      url: '/practice/#variant/cie-circuits/internal-resistance'
+      action: 看端电压例题
+      check: '内阻恒定并大于零时，电源输出电流增大，端电压怎样变？'
+      answer: '由 $V=\mathcal E-Ir$，电流越大，内阻上的压降越大，端电压就越低。'
+    - id: drill
+      kind: practice
+      ref: cie-circuits
+      title: 练串联、并联和分压
+      goal: '每次用公式前，写明使用的是整个电路的量，还是某一个电阻的量。'
+    - id: written
+      kind: written
+      ref: cell-internal-resistance
+      title: 用两组读数反推电源内阻
+      goal: '先列两式，再消去电动势，最后区分外电阻功率和电源的总功率。'
+
+- id: ap-calculus
+  course: AP Calculus AB / BC
+  subject: math
+  title: 读导数图与定积分
+  description: 把导函数的正负、切线斜率和有符号面积用到同一张图上。
+  keywords: AP 微积分 Calculus derivative graph extrema signed area FTC 导数图 切线 定积分 极值
+  minutes: 45
+  papers: '/publications/?system=ap&q=AP+Calculus'
+  steps:
+    - id: signs
+      kind: learn
+      title: 看过零点是否伴随变号
+      goal: '从导函数图两侧辨认函数的增减性，再判断该点是否取得极值。'
+      url: '/revision/#card-ap-calculus-derivative-sign'
+      action: 查增减与极值
+      check: '若 $f^\prime(x)=(x-1)^2$，$x=1$ 是 $f$ 的局部极值点吗？'
+      answer: '该点两侧 $f^\prime$ 都为正。函数经过这个点仍在增大，因此没有局部极值。'
+    - id: slope
+      kind: lab
+      title: 把割线的两点逐渐合拢
+      goal: '在实验里固定切点，缩小横坐标差。比较割线和切线的斜率。'
+      url: '/year-archive/#secant-tangent'
+      action: 打开割线与切线实验
+      check: '对于图中的光滑曲线，横坐标差趋近于零时，割线斜率趋近于什么？'
+      answer: '趋近于切点处的导数，也就是切线斜率。'
+    - id: drill
+      kind: practice
+      ref: ap-calculus-graphs
+      title: 练读斜率、变化率和有符号面积
+      goal: '先确认纵轴画的是原函数、导函数，还是积分的被积函数，再开始判断。'
+    - id: written
+      kind: written
+      ref: derivative-graph
+      title: 一张图写出三种推理
+      goal: '用变号说明极值，用积分说明函数值的变化，再用链式法则核对复合函数。'
+    - id: quiz
+      kind: quiz
+      ref: ap-calculus
+      title: 自测导数与累积量
+      goal: '检查切线近似、变上限积分和定积分面积是否都能独立完成。'
+
+- id: ap-statistics
+  course: AP Statistics
+  subject: stats
+  title: 抽样、概率与检验结论
+  description: 先分清研究对象和条件，再练概率计算、单样本比例检验和英文结论。
+  keywords: AP Statistics AP统计 probability inference proportion z test p-value 假设检验 抽样 置信区间
+  minutes: 45
+  papers: '/publications/?system=ap&q=AP+Statistics'
+  steps:
+    - id: design
+      kind: learn
+      title: 区分随机抽样与随机分组
+      goal: '根据样本怎样选、处理怎样分，分别判断结论能否推及总体或解释因果。'
+      url: '/revision/#card-ap-statistics-design'
+      action: 查抽样与分组
+      check: '一组志愿者被随机分到两个教学组。哪种结论有依据？'
+      answer: '随机分组支持在这组参与者中作因果比较。推广到更大的总体还需要有代表性的抽样依据。'
+    - id: normal
+      kind: lab
+      title: 看面积怎样对应概率
+      goal: '在正态分布实验里改变均值和标准差，观察以相同标准差倍数围住的中间区域。'
+      url: '/year-archive/#normal'
+      action: 打开正态分布实验
+      check: '移动均值或改变标准差后，均值左右各一个标准差之间的概率会改变吗？'
+      answer: '不会。标准化后区间始终是 $[-1,1]$，其下方面积约为 $68\%$。'
+    - id: drill
+      kind: practice
+      ref: ap-statistics
+      title: 练条件概率、二项和置信解释
+      goal: '每道题先写明条件事件或总体参数，再选择概率分母或解释方式。'
+    - id: written
+      kind: written
+      ref: proportion-test
+      title: 写完整比例检验和结论
+      goal: '检查假设、抽样条件、统计量和单侧概率，最后用总体和题意写结论。'
+    - id: quiz
+      kind: quiz
+      ref: ap-statistics
+      title: 自测概率与推断语言
+      goal: '记录漏掉的条件和结论措辞，下一轮用自己的话重写。'
+
+- id: ib-kinematics
+  course: IB Physics
+  subject: physics
+  title: 速度图、反向与抛体
+  description: 从速度图读出加速度与位移，再分别处理抛体的水平和竖直方向。
+  keywords: IB Physics HL SL 物理 kinematics velocity graph projectile displacement 运动学 速度图 位移 平抛
+  minutes: 35
+  steps:
+    - id: areas
+      kind: learn
+      title: 在速度图上分别读斜率与面积
+      goal: '把图按过零点分段。先说清楚各段速度方向，再区分位移和路程。'
+      url: '/revision/#card-ib-kinematics-velocity-area'
+      action: 查速度图面积
+      check: '时间轴上方面积为 $6\,\mathrm m$，下方面积的大小为 $2\,\mathrm m$。位移和路程分别是多少？'
+      answer: '位移为 $6-2=4\,\mathrm m$，路程为 $6+2=8\,\mathrm m$。'
+    - id: flight
+      kind: lab
+      title: 分开看水平与竖直运动
+      goal: '固定抛出速度，把抛出角度在 $30^\circ$ 与 $60^\circ$ 之间切换。比较射程和飞行时间。'
+      url: '/physics-lab/#projectile'
+      action: 打开抛体实验
+      check: '在模型的同高起落条件下，两个角度的射程和飞行时间怎样比较？'
+      answer: '射程相同。$60^\circ$ 的竖直初速度更大，飞行时间更长。'
+    - id: written
+      kind: written
+      ref: velocity-reversal
+      title: 写出反向、位移和路程的依据
+      goal: '把过零时刻、各段的正负贡献和路程加法分别写清楚，对照评分点自评。'
+    - id: quiz
+      kind: quiz
+      ref: ib-kinematics
+      title: 自测速度图、匀加速和水平抛体
+      goal: '先独立做，再看速度与加速度、位移与路程的区别是否仍会混淆。'

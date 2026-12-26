@@ -21,6 +21,13 @@ sitemap: false
       {%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%}
   ],
+  "routes": [
+    {%- assign route_url = '/routes/' | relative_url -%}
+    {%- for route in site.data.study_routes -%}
+      {"kind":"course","title":{{ route.title | jsonify }},"context":{{ route.course | append: ' · 学习路线' | jsonify }},"detail":{{ route.description | jsonify }},"subject":{{ route.subject | jsonify }},"words":{{ route.keywords | jsonify }},"href":{{ route_url | append: '#route-' | append: route.id | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
   "practice": [
     {%- assign practice_url = '/practice/' | relative_url -%}
     {%- for topic in site.data.practice -%}

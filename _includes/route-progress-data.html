@@ -1,0 +1,42 @@
+<script type="application/json" data-route-bank>
+{
+  "practice":[
+    {%- for topic in site.data.practice -%}
+      {"id":{{ topic.id | jsonify }},"questions":[
+        {%- for question in topic.questions -%}
+          {"id":{{ question.id | jsonify }},"answer":{{ question.answer | jsonify }},"choices":{{ question.options.size | jsonify }},"tolerance":{{ question.tolerance | jsonify }}}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "quiz":[
+    {%- for set in site.data.revision -%}
+      {"id":{{ set.id | jsonify }},"questions":[
+        {%- for item in set.items -%}
+          {"id":{{ item.id | jsonify }},"answer":{{ item.quiz.answer | jsonify }},"choices":{{ item.quiz.options.size | jsonify }},"tolerance":{{ item.quiz.tolerance | jsonify }}}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "written":[
+    {%- for exercise in site.data.written -%}
+      {"id":{{ exercise.id | jsonify }},"parts":[
+        {%- for part in exercise.parts -%}
+          {"marks":[
+            {%- for mark in part.marks -%}
+              {"id":{{ mark.id | jsonify }}}
+              {%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}
+</script>
