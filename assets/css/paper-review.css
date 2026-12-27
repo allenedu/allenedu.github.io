@@ -1,0 +1,164 @@
+.paper-review {
+  --paper-loss: #a4522c;
+  --paper-loss-soft: #fbefe6;
+  --paper-row-columns: minmax(0, .8fr) minmax(0, .65fr) minmax(0, .65fr) minmax(0, 1.45fr) 37px;
+}
+[data-theme="dark"] .paper-review { --paper-loss: #ffc69e; --paper-loss-soft: #3c302a; }
+
+.paper-review-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 19px 30px;
+  padding: clamp(21px, 4vw, 43px);
+  border: 1px solid var(--allen-line);
+  border-top: 3px solid var(--allen-primary);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 94% 19%, var(--allen-hero), transparent 72%), var(--allen-soft);
+}
+.paper-review-hero h1 { margin-block: 7px 4px; font-size: clamp(2rem, 4.1vw, 3.4rem); letter-spacing: -.045em; }
+.paper-review-hero p { color: var(--allen-muted); max-width: 37rem; }
+.paper-review-picker { display: flex; align-items: end; gap: 8px; max-width: 100%; }
+.paper-review-picker label { flex: 1 1 215px; min-width: 0; }
+.paper-review-picker button { flex-shrink: 0; }
+.paper-review button { cursor: pointer; }
+.paper-review button:disabled { opacity: .55; cursor: default; }
+
+.paper-review-panel {
+  min-width: 0;
+  padding: clamp(13px, 2vw, 22px);
+  border: 1px solid var(--allen-line);
+  border-radius: 14px;
+  background: var(--allen-surface);
+}
+.paper-review-panel h2 { font-size: clamp(1.18rem, 2vw, 1.5rem); letter-spacing: -.024em; overflow-wrap: anywhere; }
+.paper-review-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+.paper-review-context { color: var(--allen-primary); font-size: .79rem; font-weight: 650; margin-bottom: 3px !important; }
+.paper-review-help, .paper-review-message, .paper-review-validation { margin-top: 7px !important; font-size: .89rem; color: var(--allen-muted); }
+.paper-review-message, .paper-review-validation { padding: 7px 10px !important; border-radius: 8px; background: var(--allen-soft); }
+.paper-review-validation { color: var(--paper-loss); background: var(--paper-loss-soft); }
+.paper-review-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+  align-items: start;
+  gap: 15px;
+  margin-top: 16px;
+}
+.paper-review-results { display: grid; gap: 15px; min-width: 0; }
+.paper-review-jump { display: none; }
+
+.paper-review-new, .paper-review-edit { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.paper-review-new { margin-top: 13px; }
+.paper-review-new .allen-button-row { gap: 7px; }
+.paper-review-edit { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; margin-block: 7px; }
+.paper-review-field { display: grid; gap: 3px; min-width: 0; color: var(--allen-muted); font-size: .85rem; font-weight: 600; }
+.paper-review :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  min-height: 41px;
+  padding: 5px 8px;
+  border: 1px solid var(--allen-line);
+  border-radius: 7px;
+  background: var(--allen-page);
+  color: var(--allen-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.paper-review :is(textarea, select, summary):focus-visible { outline: 2px solid var(--allen-primary); outline-offset: 3px; }
+.paper-review textarea { resize: vertical; }
+.paper-review :is(input, select)[aria-invalid="true"] { border-color: var(--paper-loss); background: var(--paper-loss-soft); }
+.paper-review-button, .paper-review-remove {
+  min-height: 41px;
+  padding: 6px 11px;
+  border: 1px solid var(--allen-line);
+  border-radius: 8px;
+  color: var(--allen-ink);
+  background: var(--allen-soft);
+  font-size: .88rem !important;
+  font-weight: 650 !important;
+}
+.paper-review-button:hover:enabled, .paper-review-remove:hover:enabled { border-color: var(--allen-primary); }
+.paper-review-delete { color: var(--paper-loss); }
+
+.paper-review-column-head, .paper-review-row { display: grid; grid-template-columns: var(--paper-row-columns); align-items: center; column-gap: 7px; }
+.paper-review-column-head { padding: 5px 7px; margin-top: 13px; border-radius: 7px; color: var(--allen-muted); background: var(--allen-soft); font-size: .79rem; font-weight: 650; }
+.paper-review-rows { margin: 0; padding: 0; list-style: none; }
+.paper-review-row { padding: 6px 7px; border-bottom: 1px solid var(--allen-line); }
+.paper-review-row:last-child { border-bottom: 0; }
+.paper-review-cell { min-width: 0; }
+.paper-review-cell input { font-variant-numeric: tabular-nums; }
+.paper-review-demo { display: block; padding-block: 3px; font-size: .92rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.paper-review-remove { padding: 0; min-width: 0; font-size: 1.13rem !important; font-weight: 400 !important; }
+.paper-review-cell-label, .paper-review-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.paper-review-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 9px; }
+.paper-review-metrics div { padding: 8px 11px; border: 1px solid var(--allen-line); border-radius: 9px; background: var(--allen-soft); }
+.paper-review-metrics div:first-child { background: var(--allen-hero); }
+.paper-review-metrics dt { color: var(--allen-muted); font-size: .78rem; font-weight: 650; }
+.paper-review-metrics dd { margin: 0; font-size: clamp(1rem, 2.2vw, 1.45rem); font-weight: 730; font-variant-numeric: tabular-nums; }
+.paper-review-insight { color: var(--allen-muted); font-size: .91rem; }
+.paper-review-bars { display: grid; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
+.paper-review-bars:empty { margin: 0; }
+.paper-review-bar > div { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 2px; font-size: .85rem; }
+.paper-review-bar strong, .paper-review-lost { color: var(--paper-loss); font-variant-numeric: tabular-nums; }
+.paper-review-track { display: block; height: 6px; border-radius: 6px; overflow: hidden; background: var(--allen-soft); }
+.paper-review-track > span { display: block; height: 100%; border-radius: inherit; background: var(--paper-loss); }
+.paper-review-track[data-uncategorized="true"] > span { background: var(--allen-muted); }
+.paper-review-next { margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: var(--allen-hero); font-size: .87rem; }
+
+.paper-review-priority { display: grid; gap: 5px; margin-top: 8px; }
+.paper-review-priority:empty { margin: 0; }
+.paper-review-item, .paper-review-report, .paper-review-settings { border-top: 1px solid var(--allen-line); }
+.paper-review-item summary, .paper-review-report summary, .paper-review-settings summary {
+  cursor: pointer;
+  min-height: 42px;
+  padding: 7px 0;
+  color: var(--allen-primary);
+  font-size: .88rem;
+  font-weight: 600;
+}
+.paper-review-item summary { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; list-style: none; color: var(--allen-ink); }
+.paper-review-item summary::-webkit-details-marker { display: none; }
+.paper-review-item summary::before { content: "▸"; color: var(--allen-primary); }
+.paper-review-item[open] summary::before { content: "▾"; }
+.paper-review-item summary > span:not(.paper-review-lost) { color: var(--allen-muted); font-weight: 450; }
+.paper-review-item summary strong { overflow-wrap: anywhere; }
+.paper-review-lost { margin-left: auto; white-space: nowrap; }
+.paper-review-item .paper-review-help { margin-top: 0 !important; }
+.paper-review-item .paper-review-button, .paper-review-report .paper-review-button { margin-block: 6px 3px; }
+.paper-review-report, .paper-review-settings { margin-top: 10px; }
+
+@media (max-width: 880px) {
+  .paper-review-workbench { grid-template-columns: minmax(0, 1fr); }
+  .paper-review-jump { display: inline-block; margin-top: 3px; }
+}
+@media (max-width: 570px) {
+  .paper-review-picker, .paper-review-picker label { width: 100%; }
+  .paper-review-new, .paper-review-edit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .paper-review-new > label:first-child, .paper-review-edit > label:first-child, .paper-review-new .allen-button-row { grid-column: 1 / -1; }
+  .paper-review-column-head, .paper-review-row { padding-inline: 3px; column-gap: 5px; }
+  .paper-review-column-head, .paper-review-row:has(.paper-review-demo) { grid-template-columns: minmax(0, .8fr) minmax(0, .65fr) minmax(0, .65fr) minmax(0, 1.5fr); }
+  .paper-review-sheet:has(.paper-review-remove) .paper-review-column-head { display: none; }
+  .paper-review-row:has(.paper-review-remove) { grid-template-columns: repeat(3, minmax(0, 1fr)) 36px; row-gap: 4px; padding-block: 8px; }
+  .paper-review-row:has(.paper-review-remove) .paper-review-cell-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    display: block;
+    color: var(--allen-muted);
+    font-size: .76rem;
+  }
+  .paper-review-row:has(.paper-review-remove) .paper-review-cell:nth-child(4) { grid-column: 1 / -1; grid-row: 2; display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
+  .paper-review-remove { grid-column: 4; grid-row: 1; align-self: end; }
+}

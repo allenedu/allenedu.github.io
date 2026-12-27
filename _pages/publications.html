@@ -14,7 +14,10 @@ redirect_from:
       <h1>找真题与评分标准</h1>
       <p>按科目、考试体系或试卷代码查找。每张卡片都标明资料类型和考试机构。</p>
     </div>
-    <a class="allen-button allen-button-outline" href="{{ '/portfolio/#practice-timer' | relative_url }}">计时做题</a>
+    <div class="allen-button-row">
+      <a class="allen-text-link" href="{{ '/portfolio/#practice-timer' | relative_url }}">计时做题</a>
+      <a class="allen-button allen-button-small" href="{{ '/paper-review/' | relative_url }}">真题复盘台</a>
+    </div>
   </header>
 
   <section class="paper-directory" data-paper-directory aria-label="官方试题目录">
@@ -42,8 +45,11 @@ redirect_from:
   </section>
 
   <aside class="allen-callout">
-    <h2>对完评分标准，再决定下一题练什么。</h2>
-    <p>把丢分的题号、错因和下次做法记下来，按复习日期再次独立作答。</p>
-    <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}">打开错题本</a>
+    <h2>对完评分标准，挑出下次要重做的题</h2>
+    <p>录入每题分数，按丢分多少排出复做顺序。把值得回看的题和提醒一起加入错题本。</p>
+    <div class="allen-button-row">
+      <a class="allen-text-link" href="{{ '/paper-review/' | relative_url }}">开始复盘</a>
+      <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}">打开错题本</a>
+    </div>
   </aside>
 </main>

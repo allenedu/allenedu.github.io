@@ -1,0 +1,95 @@
+---
+layout: learning
+title: 真题复盘台
+description: 按评分标准录入每题得分，查看失分分布，把要重做的题加入错题本，并复制复盘小结。
+permalink: /paper-review/
+author_profile: false
+nav_parent: /publications/
+paper_review: true
+---
+<main id="main" class="allen-container allen-inner-main paper-review" data-paper-review data-base="{{ '/' | relative_url }}">
+  <header class="paper-review-hero">
+    <div>
+      <a class="allen-text-link" href="{{ '/publications/' | relative_url }}">历年真题</a>
+      <h1>真题复盘台</h1>
+      <p>对照评分标准记下每题得分。看清分丢在哪里，挑出下一次最值得重做的题。</p>
+    </div>
+    <div class="paper-review-picker" data-paper-controls hidden>
+      <label class="paper-review-field"><span>当前试卷</span><select data-paper-select></select></label>
+      <button class="allen-button allen-button-small" type="button" data-paper-new aria-expanded="false" aria-controls="paper-new-form">新建试卷</button>
+    </div>
+  </header>
+  <noscript><p class="paper-review-message">开启 JavaScript 后即可录入分数和查看复盘结果。</p></noscript>
+  <form id="paper-new-form" class="paper-review-new paper-review-panel" data-paper-create hidden>
+    <label class="paper-review-field"><span>试卷名称</span><input name="title" required maxlength="80" placeholder="例如 Edexcel P4 2024 年 10 月"></label>
+    <label class="paper-review-field"><span>科目</span><select name="subject" data-paper-subjects></select></label>
+    <label class="paper-review-field"><span>先添加几道题</span><input type="number" name="count" min="1" max="50" step="1" value="6" inputmode="numeric" required></label>
+    <div class="allen-button-row">
+      <button class="allen-button allen-button-small" type="submit">开始录入</button>
+      <button class="paper-review-button" type="button" data-paper-cancel>取消</button>
+    </div>
+  </form>
+  <p class="paper-review-message" data-paper-announcement role="status" hidden></p>
+
+  <div class="paper-review-workbench" data-paper-workbench hidden>
+    <section class="paper-review-panel paper-review-sheet" aria-labelledby="paper-score-title">
+      <div class="paper-review-panel-head">
+        <div>
+          <p class="paper-review-context" data-paper-context></p>
+          <h2 id="paper-score-title" data-paper-title tabindex="-1"></h2>
+        </div>
+        <button class="paper-review-button" type="button" data-paper-add>添加题号</button>
+      </div>
+      <p class="paper-review-help" data-paper-instructions></p>
+      <a class="allen-text-link paper-review-jump" href="#paper-analysis-title">查看失分分析</a>
+      <div class="paper-review-column-head" aria-hidden="true">
+        <span>题号</span><span>满分</span><span>得分</span><span>主要错因</span>
+      </div>
+      <ol class="paper-review-rows" data-paper-rows aria-label="各题批改结果"></ol>
+      <p class="paper-review-validation" data-paper-validation role="status" hidden></p>
+      <p class="paper-review-message" data-paper-empty hidden>继续添加题号后即可录入每题得分。</p>
+      <details class="paper-review-settings" data-paper-settings>
+        <summary>编辑试卷信息</summary>
+        <div class="paper-review-edit">
+          <label class="paper-review-field"><span>试卷名称</span><input type="text" maxlength="80" data-paper-edit-title></label>
+          <label class="paper-review-field"><span>科目</span><select data-paper-edit-subject data-paper-subjects></select></label>
+          <button class="paper-review-button paper-review-delete" type="button" data-paper-delete>删除试卷</button>
+        </div>
+      </details>
+      <p class="paper-review-help" data-paper-storage>记录保存在当前浏览器。</p>
+    </section>
+
+    <div class="paper-review-results">
+      <section class="paper-review-panel" aria-labelledby="paper-analysis-title">
+        <h2 id="paper-analysis-title">失分分析</h2>
+        <dl class="paper-review-metrics" data-paper-metrics>
+          <div><dt>已批得分</dt><dd data-paper-points>—</dd></div>
+          <div><dt>批改进度</dt><dd data-paper-count>—</dd></div>
+        </dl>
+        <p class="paper-review-insight" data-paper-insight></p>
+        <ul class="paper-review-bars" data-paper-bars aria-label="各错因的失分"></ul>
+        <div class="paper-review-next" data-paper-next hidden>
+          <p data-paper-advice></p>
+          <a class="allen-text-link" data-paper-advice-link></a>
+        </div>
+      </section>
+
+      <section class="paper-review-panel" aria-labelledby="paper-priority-title">
+        <div class="paper-review-panel-head">
+          <h2 id="paper-priority-title">复做清单</h2>
+          <a class="allen-text-link" href="{{ '/portfolio/#mistake-review' | relative_url }}">打开错题本</a>
+        </div>
+        <p class="paper-review-help" data-paper-priority-help></p>
+        <div class="paper-review-priority" data-paper-priority></div>
+        <p class="paper-review-message" data-paper-review-status role="status" hidden></p>
+        <details class="paper-review-report" data-paper-report hidden>
+          <summary>查看复盘小结</summary>
+          <label class="paper-review-field"><span class="paper-review-sr">复盘小结</span><textarea data-paper-report-text rows="7" readonly></textarea></label>
+          <button class="paper-review-button" type="button" data-paper-copy>复制复盘小结</button>
+          <p class="paper-review-help" data-paper-copy-status role="status"></p>
+        </details>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" data-paper-example>{{ site.data.paper_review | jsonify | replace: '<', '\u003c' }}</script>
+</main>

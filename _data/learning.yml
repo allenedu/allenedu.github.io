@@ -41,6 +41,10 @@ resources:
     icon: letters
     color: mint
 search_sections:
+  - title: 真题复盘台
+    kind: tools
+    description: 录入每题得分，统计错因和失分，按优先级整理复做清单与错题本。
+    url: /paper-review/
   - title: 数据实验台
     kind: tools
     description: 粘贴读数，做散点图、直线拟合和残差分析。

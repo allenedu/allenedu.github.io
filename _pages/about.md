@@ -71,13 +71,22 @@ redirect_from:
       </a>
       {% endfor %}
     </div>
-    <aside class="home-data-feature">
-      <div>
-        <h3>把实验读数画成图</h3>
-        <p>粘贴两列数据，做直线拟合、查残差，再导出处理后的数据。</p>
-      </div>
-      <a class="allen-button allen-button-small" href="{{ '/data-lab/' | relative_url }}">打开数据实验台</a>
-    </aside>
+    <div class="home-tool-features">
+      <aside class="home-tool-feature home-paper-feature">
+        <div>
+          <h3>做完真题，找出失分原因</h3>
+          <p>录入每题得分，找出该先重做的题，再把复做提醒存进错题本。</p>
+        </div>
+        <a class="allen-button allen-button-small" href="{{ '/paper-review/' | relative_url }}">打开真题复盘台</a>
+      </aside>
+      <aside class="home-tool-feature">
+        <div>
+          <h3>把实验读数画成图</h3>
+          <p>粘贴两列数据，做直线拟合、查残差，再导出处理后的数据。</p>
+        </div>
+        <a class="allen-button allen-button-outline allen-button-small" href="{{ '/data-lab/' | relative_url }}">打开数据实验台</a>
+      </aside>
+    </div>
   </section>
 
   <section class="home-lab-wrap" id="math-lab" aria-labelledby="lab-title">

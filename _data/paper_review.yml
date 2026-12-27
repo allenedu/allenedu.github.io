@@ -1,0 +1,35 @@
+id: example
+title: 物理小卷（示例）
+subject: physics
+rows:
+  - { id: q1, label: '1', max: '4', earned: '4', reason: '', note: '' }
+  - id: q2a
+    label: '2(a)'
+    max: '4'
+    earned: '3'
+    reason: reading
+    note: 先圈出题目问的是速度还是速率，再写清正方向。
+  - id: q2b
+    label: '2(b)'
+    max: '5'
+    earned: '2'
+    reason: concept
+    note: 遮住答案重画受力图，先求合力，再求加速度。
+  - id: q3
+    label: '3'
+    max: '3'
+    earned: '0'
+    reason: time
+    note: 限时重做一遍。卡住时先写已知量和第一步，再决定是否跳题。
+  - id: q4
+    label: '4'
+    max: '4'
+    earned: '2'
+    reason: steps
+    note: 补齐公式、代入和单位，最后再取有效数字。
+  - id: q5
+    label: '5'
+    max: '6'
+    earned: '5'
+    reason: calculation
+    note: 保留计算器里的中间结果，最后一步统一四舍五入。
