@@ -135,16 +135,16 @@ command-words:
     meaning: 证明
   - term: show that
     part: v.
-    meaning: 求证、证明
+    meaning: 证明题目给出的结论，写清推导依据。
   - term: deduce
     part: v.
     meaning: 推导、推断
   - term: hence
     part: adv.
-    meaning: 因此、据此
+    meaning: 据此。用前面给出或已得到的结果继续推导。
   - term: evaluate
     part: v.
-    meaning: 求值、估算
+    meaning: 求值。用于观点或证据时，表示评价。
   - term: work out
     part: v.
     meaning: 计算、求解

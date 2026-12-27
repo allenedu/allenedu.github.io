@@ -41,6 +41,10 @@ resources:
     icon: letters
     color: mint
 search_sections:
+  - title: 审题训练
+    kind: practice
+    description: 读英文题干，练指令词和作答限制，判断哪份答案符合题意。
+    url: /exam-reading/
   - title: 真题复盘台
     kind: tools
     description: 录入每题得分，统计错因和失分，按优先级整理复做清单与错题本。

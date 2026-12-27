@@ -1,0 +1,76 @@
+---
+layout: learning
+title: 审题训练
+description: 用数学、物理和统计学的原创英文题练指令词与限制条件，对照不同答案，再试试换一个问法。
+permalink: /exam-reading/
+author_profile: false
+exam_reading: true
+nav_parent: /talks/
+---
+<main id="main" class="allen-container allen-inner-main reading-page" data-exam-reading data-base="{{ '/' | relative_url }}">
+  <header class="reading-hero">
+    <div>
+      <a class="allen-text-link" href="{{ '/vocabulary/command-words/' | relative_url }}">查题目指令词</a>
+      <h1>审题训练</h1>
+      <p>先读英文题干，判断题目要你交出怎样的答案。核对后圈出关键词，看看换个问法会怎样。</p>
+    </div>
+    <div class="reading-progress-card" data-reading-progress-card hidden>
+      <div><strong data-reading-count></strong><span data-reading-missed></span></div>
+      <progress data-reading-progress value="0" max="{{ site.data.exam_reading.size }}" aria-label="审题练习进度"></progress>
+    </div>
+  </header>
+  <noscript><p class="reading-notice">开启 JavaScript 后可以做审题练习。也可以先<a href="{{ '/vocabulary/command-words/' | relative_url }}">查看题目指令词</a>。</p></noscript>
+  <div data-reading-workbench hidden>
+    <div class="reading-selector">
+      <div class="reading-tabs" role="group" aria-label="选择科目">
+        <button type="button" data-reading-subject="math" aria-pressed="true">数学</button>
+        <button type="button" data-reading-subject="physics" aria-pressed="false">物理</button>
+        <button type="button" data-reading-subject="stats" aria-pressed="false">统计学</button>
+      </div>
+      <label class="reading-picker"><span>本组题目</span><select data-reading-select></select></label>
+      <button type="button" class="reading-button" data-reading-missed-action hidden>重练上次选错的题</button>
+    </div>
+    <p class="reading-notice" data-reading-storage role="status" hidden>浏览器暂时无法保存进度，当前页面仍可作答。</p>
+    <div class="reading-workbench">
+      <section class="reading-panel reading-question-panel" aria-labelledby="reading-question-title">
+        <p class="reading-course" data-reading-course></p>
+        <h2 id="reading-question-title" data-reading-title tabindex="-1"></h2>
+        <p class="reading-question" lang="en" data-reading-en></p>
+        <details class="reading-disclosure" data-reading-translation>
+          <summary>对照中文</summary><p data-reading-zh></p>
+        </details>
+        <div class="reading-cue" data-reading-cue hidden>
+          <h3>题干要求</h3>
+          <p lang="en" data-reading-command></p>
+          <p data-reading-target></p>
+        </div>
+      </section>
+
+      <section class="reading-panel reading-answer-panel" aria-label="选择作答并核对">
+        <form data-reading-form>
+          <fieldset data-reading-choices-field>
+            <legend>哪份作答最符合题意？</legend>
+            <div class="reading-options" data-reading-options></div>
+          </fieldset>
+          <button type="submit" class="allen-button allen-button-small" data-reading-check disabled>核对作答</button>
+        </form>
+        <div class="reading-feedback" data-reading-feedback hidden>
+          <h3 tabindex="-1" data-reading-verdict></h3>
+          <p data-reading-why></p>
+          <p class="reading-answer-reference" data-reading-reference hidden></p>
+          <details class="reading-disclosure reading-variant" data-reading-variant>
+            <summary>同一题换个问法</summary>
+            <p lang="en" data-reading-variant-en></p>
+            <p data-reading-variant-answer></p>
+          </details>
+          <div class="allen-button-row reading-actions">
+            <a class="allen-button allen-button-small" data-reading-next>下一题</a>
+            <button type="button" class="reading-button" data-reading-retry>重做本题</button>
+            <a class="allen-text-link" data-reading-related hidden></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" data-reading-bank>{{ site.data.exam_reading | jsonify | replace: '<', '\u003c' }}</script>
+</main>

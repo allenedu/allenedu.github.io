@@ -43,6 +43,10 @@
     <link rel="stylesheet" href="{{ '/assets/css/written.css?v=1' | relative_url }}">
     <script type="module" src="{{ '/assets/js/written.mjs?v=1' | relative_url }}"></script>
     {% endif %}
+    {% if page.exam_reading %}
+    <link rel="stylesheet" href="{{ '/assets/css/exam-reading.css?v=1' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/exam-reading.mjs?v=1' | relative_url }}"></script>
+    {% endif %}
     {% if page.study_routes %}
     <link rel="stylesheet" href="{{ '/assets/css/practice.css?v=3' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/routes.css?v=1' | relative_url }}">

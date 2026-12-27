@@ -1,0 +1,318 @@
+- id: show-derivative
+  subject: math
+  course: Edexcel IAL 数学
+  title: 求导与代入
+  command: Show that
+  keywords: show that 求证 证明 导数 demonstrate working
+  en: 'The function is $f(x)=x^3-3x$. Show that $f''(2)=9$.'
+  zh: '已知函数 $f(x)=x^3-3x$。证明 $f''(2)=9$。'
+  cues: [Show that]
+  target: '先求导，再把指定的自变量代入导函数，推到题目给的结果。'
+  correct: working
+  options:
+    - id: restate
+      text: '$f''(2)=9$.'
+      feedback: '这只是重复了题目给出的值。写出求导和代入两步，才能说明这个值从哪里来。'
+    - id: working
+      text: 'Since $f''(x)=3x^2-3$, we have $f''(2)=3(2)^2-3=9$.'
+      feedback: '求导与代入的依据都写出来了，最后得到了题目指定的值。'
+    - id: original
+      text: '$f(2)=2^3-3(2)=2$.'
+      feedback: '这里求的是函数值 $f(2)$。题目里有撇号，要求的是该处的导数。'
+  variant:
+    en: 'Find the equation of the tangent to the curve at $x=2$.'
+    answer: '现在的交付物是一条直线。用斜率 $f''(2)=9$ 和切点 $(2,2)$，得到 $y-2=9(x-2)$。'
+  link:
+    label: 继续练导数与变化率
+    url: /practice/#ap-derivatives
+- id: hence-roots
+  subject: math
+  course: A-Level 数学
+  title: 从因式分解找根
+  command: Hence
+  keywords: hence deduce 据此 推断 利用上一问 正根
+  en: 'In part (a) you obtained $x^2-2x-8=(x+2)(x-4)$. Hence find the positive solution of $x^2-2x-8=0$.'
+  zh: '上一问已经得到 $x^2-2x-8=(x+2)(x-4)$。据此求 $x^2-2x-8=0$ 的正根。'
+  cues: [Hence, positive solution]
+  target: '用上一问的因式分解找出候选根，再按「正根」筛选。'
+  correct: positive
+  options:
+    - id: positive
+      text: '$(x+2)(x-4)=0$ gives $x=-2$ or $x=4$. The positive solution is $x=4$.'
+      feedback: '用上了上一问的结果，也说明了为什么只留下 $x=4$。'
+    - id: both
+      text: 'The solutions are $x=-2$ and $x=4$.'
+      feedback: '这两个数是方程的根。题目要求交出正根，最后还应筛掉 $-2$。'
+    - id: check
+      text: '$x=4$ works because $4^2-2(4)-8=0$.'
+      feedback: '代入确认了 $4$ 是一个根。这里的 Hence 要你从上问的因式分解推出结果，并说明筛选过程。'
+  variant:
+    en: 'Find both real solutions, using any method.'
+    answer: '这次要交两个根 $x=-2$ 和 $x=4$。可以继续用因式分解，也可以用求根公式。'
+- id: exact-trig
+  subject: math
+  course: A-Level 数学 · 三角函数
+  title: 特殊角求值
+  command: Exact value
+  keywords: exact value 精确值 根式 近似值 三角函数 evaluate
+  en: 'Give the exact value of $\cos 30^\circ+\sin 45^\circ$.'
+  zh: '写出 $\cos 30^\circ+\sin 45^\circ$ 的精确值。'
+  cues: [exact value]
+  target: '用特殊角的精确值代入，保留根式。'
+  correct: surds
+  options:
+    - id: rounded
+      text: '$1.573$'
+      feedback: '这个小数四舍五入正确。题干写的是 exact value，最终结果要保留根式。'
+    - id: combine
+      text: '$\dfrac{\sqrt{5}}{2}$'
+      feedback: '写成根式符合格式要求。分子里的 $\sqrt{3}+\sqrt{2}$ 不能合并成 $\sqrt{5}$。'
+    - id: surds
+      text: '$\dfrac{\sqrt{3}+\sqrt{2}}{2}$'
+      feedback: '两个特殊角的值代入正确，也保留了题目要求的精确形式。'
+  variant:
+    en: 'Give the value to three decimal places.'
+    answer: '这次要按小数位数给结果。计算后保留三位小数，得到 $1.573$。'
+- id: interval-notation
+  subject: math
+  course: IB / A-Level 数学
+  title: 二次不等式的解集
+  command: Solve and give in interval notation
+  keywords: interval notation 区间表示 解集 不等式 端点 括号
+  en: 'Solve $x^2-5x+6\le 0$. Give your answer in interval notation.'
+  zh: '解不等式 $x^2-5x+6\le 0$，并用区间表示答案。'
+  cues: [Solve, in interval notation]
+  target: '判断两零点之间的符号，同时用不等号决定端点能否取到。'
+  correct: closed
+  options:
+    - id: roots
+      text: '$x=2$ or $x=3$.'
+      feedback: '这给出了二次式为零的两个端点。还要判断端点之间哪里满足不等式。'
+    - id: closed
+      text: '$(x-2)(x-3)\le 0$ for $2\le x\le 3$. The interval is $[2,3]$.'
+      feedback: '两零点之间的乘积小于或等于零，两个端点都满足条件。方括号表达了这一点。'
+    - id: open
+      text: '$(2,3)$'
+      feedback: '你找对了中间这个区间。开括号会漏掉使二次式等于零的两个端点。'
+  variant:
+    en: 'Solve $x^2-5x+6<0$ and give your answer in interval notation.'
+    answer: '严格小于零时，两个端点都要排除，答案是 $(2,3)$。'
+  link:
+    label: 继续练 IB 函数
+    url: /practice/#ib-functions
+- id: significant-voltage
+  subject: physics
+  course: Cambridge 9702 · 物理
+  title: 电阻两端的电压
+  command: Calculate to two significant figures
+  keywords: calculate significant figures 有效数字 电路 欧姆定律 单位
+  en: 'A current of $0.136\,\mathrm{A}$ flows through a $28.0\,\Omega$ resistor. Calculate the potential difference to two significant figures.'
+  zh: '有 $0.136\,\mathrm{A}$ 的电流通过一个 $28.0\,\Omega$ 的电阻。求电阻两端的电势差，结果保留两位有效数字。'
+  cues: [Calculate, to two significant figures]
+  target: '先按欧姆定律计算，最后按指定的有效数字取整并写单位。'
+  correct: rounded
+  options:
+    - id: full
+      text: '$V=IR=(0.136\,\mathrm{A})(28.0\,\Omega)=3.808\,\mathrm{V}$.'
+      feedback: '公式和计算正确。$3.808$ 是中间结果，最终应保留两位有效数字。'
+    - id: decimals
+      text: '$V=IR=(0.136\,\mathrm{A})(28.0\,\Omega)\approx3.81\,\mathrm{V}$.'
+      feedback: '$3.81$ 有三位有效数字。保留两位小数与保留两位有效数字是两种要求。'
+    - id: rounded
+      text: '$V=IR=(0.136\,\mathrm{A})(28.0\,\Omega)=3.808\,\mathrm{V}\approx 3.8\,\mathrm{V}$.'
+      feedback: '$3.8$ 有两位有效数字，最后也写出了电压单位。'
+  variant:
+    en: 'Calculate the potential difference to three significant figures.'
+    answer: '同一个未取整结果 $3.808\,\mathrm V$ 保留三位有效数字，得到 $3.81\,\mathrm V$。'
+  link:
+    label: 继续练电路计算
+    url: /practice/#cie-circuits
+- id: describe-acceleration
+  subject: physics
+  course: IB / Cambridge · 运动学
+  title: 两段运动的加速度
+  command: Describe
+  keywords: describe 描述 匀加速 速度 加速度 两个时段
+  en: 'In the first $4.0\,\mathrm{s}$ the velocity rises uniformly from $2.0$ to $6.0\,\mathrm{m\,s^{-1}}$. It then stays at $6.0\,\mathrm{m\,s^{-1}}$ for $2.0\,\mathrm{s}$. Describe the acceleration in each interval.'
+  zh: '前 $4.0\,\mathrm{s}$ 内，速度由 $2.0\,\mathrm{m\,s^{-1}}$ 均匀增至 $6.0\,\mathrm{m\,s^{-1}}$，随后以 $6.0\,\mathrm{m\,s^{-1}}$ 运动 $2.0\,\mathrm{s}$。分别描述两段的加速度。'
+  cues: [Describe, in each interval]
+  target: '先识别题目问的是加速度。逐段看速度是否变化，以及变化率是否恒定。'
+  correct: both
+  options:
+    - id: both
+      text: 'The acceleration is constant and positive in the first interval. It is zero in the second interval.'
+      feedback: '前段速度均匀增加，后段速度不变。你分别写清了两段的加速度。'
+    - id: velocity
+      text: 'The velocity increases at first and is constant in the second interval.'
+      feedback: '这是对速度的正确描述。还需要把速度的变化翻译成两个加速度结论。'
+    - id: increases
+      text: 'The acceleration increases in the first interval and remains positive in the second.'
+      feedback: '速度均匀增加意味着加速度恒定。后段速度不变，所以加速度为零。'
+  variant:
+    en: 'Calculate the average acceleration over the whole $6.0\,\mathrm{s}$.'
+    answer: '现在要求全程平均值。总速度变化除以总时间，得到 $\bar a=(6.0-2.0)/6.0\approx0.67\,\mathrm{m\,s^{-2}}$。'
+  link:
+    label: 用速度图练完整作答
+    url: /written/#velocity-reversal
+- id: explain-terminal-voltage
+  subject: physics
+  course: Cambridge 9702 · 物理
+  title: 电源端电压为什么下降
+  command: Explain why
+  keywords: explain why 解释 原因 电动势 内阻 端电压
+  en: 'A cell has constant emf $\mathcal{E}$ and constant positive internal resistance $r$. Explain why the terminal potential difference decreases as the current increases.'
+  zh: '电池的电动势 $\mathcal{E}$ 和正的内阻 $r$ 都恒定。解释为什么电流增加时端电压降低。'
+  cues: [Explain why, constant positive internal resistance]
+  target: '用内阻上的电压降把电流增大与端电压下降连起来。'
+  correct: cause
+  options:
+    - id: observation
+      text: 'As the current increases, the terminal potential difference decreases.'
+      feedback: '这重述了现象。Explain why 要把电流的变化与压降的变化联系起来。'
+    - id: cause
+      text: 'The voltage drop $Ir$ across the internal resistance rises. Since $V=\mathcal{E}-Ir$ and the emf is fixed, $V$ falls.'
+      feedback: '写出了中间环节 $Ir$ 增大，并用端电压的关系式完成解释。'
+    - id: changing
+      text: 'The internal resistance gets larger, causing the terminal potential difference to fall.'
+      feedback: '题干已给出内阻恒定。这里发生变化的是电流，以及内阻上的压降。'
+  variant:
+    en: 'State the terminal potential difference when the circuit is open.'
+    answer: '开路时 $I=0$，端电压是 $\mathcal{E}$。这一问要求指出该值。'
+  link:
+    label: 用两组读数反推内阻
+    url: /written/#cell-internal-resistance
+- id: compare-powers
+  subject: physics
+  course: IB / Cambridge · 电学
+  title: 比较两个电阻的功率
+  command: Compare
+  keywords: compare 比较 功率 电阻 共同条件 比值
+  en: 'Resistors A and B have resistances $12\,\Omega$ and $6\,\Omega$ respectively. Each is connected separately to an ideal $6\,\mathrm{V}$ supply. Compare the powers dissipated by A and B.'
+  zh: '电阻 A 和 B 的阻值分别是 $12\,\Omega$ 和 $6\,\Omega$。分别把它们接到理想的 $6\,\mathrm{V}$ 电源上，比较耗散功率。'
+  cues: [Each is connected separately, Compare]
+  target: '两个电阻两端电压相同。用相同的比较基准同时写清 A 和 B 的功率。'
+  correct: half
+  options:
+    - id: one
+      text: 'Using $P=V^2/R$, resistor A dissipates $3\,\mathrm{W}$.'
+      feedback: 'A 的功率算对了。还要给出与 B 的关系，才完成比较。'
+    - id: larger
+      text: 'Resistor A dissipates twice as much power as resistor B because its resistance is twice as large.'
+      feedback: '这相当于在相同电流下比较。本题的共同条件是电压相同，功率与电阻成反比。'
+    - id: half
+      text: 'At the same voltage, $P=V^2/R$. A dissipates $3\,\mathrm{W}$, half the $6\,\mathrm{W}$ dissipated by B.'
+      feedback: '指出了相同的电压，计算了两者，并明确给出倍数关系。'
+  variant:
+    en: 'The resistors now carry the same current. Compare their powers.'
+    answer: '共同条件改成相同电流。由 $P=I^2R$，A 的功率是 B 的两倍。'
+  link:
+    label: 继续练串并联和电功率
+    url: /routes/#route-cie-circuits
+- id: interpret-slope
+  subject: stats
+  course: AP Statistics
+  title: 把斜率放回题目情境
+  command: Interpret in context
+  keywords: interpret slope in context 解释斜率 散点图 预测
+  en: 'A regression model predicts quiz score in points from study time in minutes. The slope is $0.18$. Interpret the slope in context.'
+  zh: '一个回归模型用复习时长（分钟）预测测验得分（分）。斜率是 $0.18$，请结合情境解释斜率。'
+  cues: [Interpret, in context]
+  target: '说清横轴增加多少、纵轴预测改变多少，并带上对应的单位。'
+  correct: context
+  options:
+    - id: context
+      text: 'For each additional minute of study, the predicted quiz score increases by $0.18$ points.'
+      feedback: '你写清了两种量、各自的单位和模型给出的预测变化。'
+    - id: symbols
+      text: 'When $x$ increases by $1$, $y$ increases by $0.18$.'
+      feedback: '你知道斜率表示变化率。还要把 $x$ 和 $y$ 换成复习分钟数与预测得分。'
+    - id: every
+      text: 'Every student gains exactly $0.18$ points by studying one minute longer.'
+      feedback: '拟合直线描述预测得分的变化，真实学生的得分可能高于或低于预测。'
+  variant:
+    en: 'Compare the model''s predictions for students who study for $30$ and $40$ minutes.'
+    answer: '时长相差 $10$ 分钟，所以模型给出的预测得分相差 $10\times0.18=1.8$ 分。'
+  link:
+    label: 在数据实验台看拟合直线
+    url: /data-lab/#association
+- id: justify-test
+  subject: stats
+  course: AP Statistics
+  title: 由检验结果写结论
+  command: Justify
+  keywords: justify p-value significance 论证 假设检验 显著性 检验结论
+  en: 'You test whether more than half of the students at a school walk to school. The test gives a p-value of $0.03$. Justify your conclusion at the $5\%$ significance level.'
+  zh: '你检验某校步行上学的学生比例是否超过一半。得到的 $p$ 值为 $0.03$。在 $5\%$ 的显著性水平下，为你的结论给出依据。'
+  cues: [Justify, significance level]
+  target: '写出 $p$ 值与显著性水平的比较，再说明证据具体支持什么。'
+  correct: evidence
+  options:
+    - id: claim
+      text: 'More than half of the students at this school walk to school.'
+      feedback: '这给出了一个断言。题目要你说明作出判断的依据，并用「有统计证据」来表述。'
+    - id: probability
+      text: 'There is a $3\%$ probability that at most half of the students walk to school.'
+      feedback: '$p$ 值是在零假设下计算的尾部概率，不能读成零假设为真的概率。'
+    - id: evidence
+      text: 'Since $0.03<0.05$, reject the null hypothesis. There is evidence that more than half of the students at this school walk to school.'
+      feedback: '先比较，再作检验决定，最后把统计证据放回题目情境。三个环节都写到了。'
+  variant:
+    en: 'Justify your conclusion at the $1\%$ significance level.'
+    answer: '因为 $0.03>0.01$，不拒绝零假设。按这次更严格的标准，证据不足以支持比例超过一半。'
+  link:
+    label: 练完整的单样本比例检验
+    url: /written/#proportion-test
+- id: evaluate-causation
+  subject: stats
+  course: AP Statistics
+  title: 分清关联与因果
+  command: Evaluate the claim
+  keywords: evaluate claim causation evaluate the claim confounding 评估 因果 观察性研究
+  en: 'Students who chose to use a new study app earned higher quiz scores on average than students who did not. Evaluate the claim that the app caused the higher scores.'
+  zh: '自愿使用一款学习应用的学生，平均测验得分比未使用的学生高。评估「应用导致了得分提高」这个说法。'
+  cues: [chose to use, Evaluate the claim]
+  target: '检查分组方式，判断这项比较能支持的结论范围，并举出一种可能的混杂因素。'
+  correct: design
+  options:
+    - id: design
+      text: 'This comparison shows an association. The students selected their own groups, so prior achievement could account for some of the difference.'
+      feedback: '指出了自选分组，并举出可能影响使用选择和得分的因素。观察到的差异不足以单独证明因果。'
+    - id: average
+      text: 'The app caused higher scores because the average was higher for students who used it.'
+      feedback: '平均差异是观察结果。要评估因果说法，还要检查两组是否可比。'
+    - id: larger
+      text: 'A larger sample with the same self-selected groups would prove that the app caused higher scores.'
+      feedback: '增加样本可以减小某些抽样波动。学生仍然自选分组，混杂因素可能依然存在。'
+  variant:
+    en: 'Describe a change to the study design that would better support a causal conclusion.'
+    answer: '在参加研究的学生中随机分配是否使用应用，并让两组在相同条件下参加同一测验。随机分组有助于减少系统性的组间差异。'
+  link:
+    label: 练随机抽样与随机分组
+    url: /routes/#route-ap-statistics
+- id: interpret-confidence
+  subject: stats
+  course: AP Statistics
+  title: 置信区间说的是谁
+  command: Interpret a confidence interval
+  keywords: interpret confidence interval 置信区间 总体比例 置信水平
+  en: 'A $95\%$ confidence interval for the true proportion of students at a school who walk to school is $(0.42,0.50)$. Interpret the interval in context.'
+  zh: '某校步行上学的学生总体比例，其 $95\%$ 置信区间是 $(0.42,0.50)$。结合情境解释这个区间。'
+  cues: [true proportion, Interpret, in context]
+  target: '指出区间估计的是全校学生的真实比例，并写出置信水平和上下界。'
+  correct: population
+  options:
+    - id: individuals
+      text: 'About $95\%$ of the students have an individual probability of walking to school between $0.42$ and $0.50$.'
+      feedback: '区间估计一个总体比例。$95\%$ 是置信水平，所指的对象不是一组学生个体。'
+    - id: population
+      text: 'We are $95\%$ confident that between $42\%$ and $50\%$ of all students at this school walk to school.'
+      feedback: '置信水平、区间和全校学生这一总体都写清楚了。'
+    - id: sample
+      text: 'We are $95\%$ confident that the proportion in the sample is between $0.42$ and $0.50$.'
+      feedback: '样本比例可以直接从抽样结果计算。这里用样本估计的是总体比例。'
+  variant:
+    en: 'Explain what the $95\%$ confidence level describes.'
+    answer: '如果按同样方法反复取样、反复构造区间，长期来看约有 $95\%$ 的区间会包含真实总体比例。'
+  link:
+    label: 继续练统计推断
+    url: /practice/#ap-statistics
