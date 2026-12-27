@@ -130,6 +130,20 @@
 .home-resource-icon svg { width: 25px; height: 25px; }
 .home-resource h3 { font-size: 1.07rem; margin: 2px 0 5px; }
 .home-resource p { color: var(--allen-muted); font-size: .91rem; line-height: 1.65; }
+.home-data-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 16px;
+  margin-top: 13px;
+  padding: clamp(13px, 2vw, 20px);
+  border: 1px solid var(--allen-line);
+  border-radius: 12px;
+  background: var(--allen-hero);
+}
+.home-data-feature h3 { font-size: 1.12rem; }
+.home-data-feature p { margin-top: 3px; color: var(--allen-muted); font-size: .92rem; }
 
 .home-continue {
   margin-top: clamp(23px, 4vw, 40px);

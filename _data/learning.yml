@@ -41,6 +41,10 @@ resources:
     icon: letters
     color: mint
 search_sections:
+  - title: 数据实验台
+    kind: tools
+    description: 粘贴读数，做散点图、直线拟合和残差分析。
+    url: /data-lab/
   - title: 课程学习路线
     kind: course
     description: 按正在学的课程选择专题，找到下一步适合做什么。

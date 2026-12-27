@@ -88,6 +88,7 @@
   keywords: CIE AS 9702 circuits electricity resistance emf 串并联 电路 电学 电功率 内阻 端电压
   minutes: 30
   papers: '/publications/?q=9702'
+  tool: {label: 用伏安数据拟合电阻, url: '/data-lab/#resistance'}
   steps:
     - id: branches
       kind: lab
@@ -165,6 +166,7 @@
   keywords: AP Statistics AP统计 probability inference proportion z test p-value 假设检验 抽样 置信区间
   minutes: 45
   papers: '/publications/?system=ap&q=AP+Statistics'
+  tool: {label: 看一个观测点怎样改变拟合, url: '/data-lab/#association'}
   steps:
     - id: design
       kind: learn

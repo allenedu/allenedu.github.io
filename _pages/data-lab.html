@@ -1,0 +1,120 @@
+---
+layout: learning
+title: 数据实验台
+description: 输入或粘贴两列数据，做散点图、直线拟合和残差分析。内有伏安测电阻、单摆线性化与统计读图示例。
+permalink: /data-lab/
+nav_parent: /physics-lab/
+author_profile: false
+data_lab: true
+---
+<main class="allen-container allen-inner-main data-lab" id="main" data-lab data-base="{{ '/' | relative_url }}">
+  <header class="data-lab-intro">
+    <div>
+      <p class="data-lab-subject">物理实验 · 统计读图</p>
+      <h1>数据实验台</h1>
+      <p>把两列读数变成散点图。用斜率读出物理量，再用残差检查直线拟合得怎样。</p>
+    </div>
+    <nav class="data-lab-datasets" aria-label="选择数据示例">
+      {% for set in site.data.data_lab %}
+      <a href="#{{ set.id | escape }}" data-lab-example="{{ set.id | escape }}">{{ set.tab | escape }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <noscript><p class="data-lab-notice">开启 JavaScript 后可输入数据并画图。</p></noscript>
+
+  <div data-lab-workbench hidden>
+    <section class="data-lab-brief" aria-labelledby="data-lab-task">
+      <div>
+        <h2 id="data-lab-task" tabindex="-1" data-lab-title></h2>
+        <p data-lab-goal></p>
+      </div>
+      <details class="data-lab-self-check" data-lab-check hidden>
+        <summary>核对一个细节</summary>
+        <p data-lab-check-prompt></p>
+        <details>
+          <summary>看答案</summary>
+          <p data-lab-check-answer></p>
+        </details>
+      </details>
+    </section>
+    <div class="data-lab-grid">
+      <section class="data-lab-panel data-lab-input" aria-labelledby="data-lab-input">
+        <div class="data-lab-panel-head">
+          <h2 id="data-lab-input">输入数据</h2>
+          <button class="data-lab-secondary" type="button" data-lab-add>添加一组</button>
+        </div>
+        <div class="data-lab-table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="data-lab-row-number">组</th>
+                <th scope="col" data-lab-x-header>横坐标</th>
+                <th scope="col" data-lab-y-header>纵坐标</th>
+                <th scope="col" class="data-lab-use">计入拟合</th>
+                <th scope="col"><span class="allen-visually-hidden">移除数据</span></th>
+              </tr>
+            </thead>
+            <tbody data-lab-rows></tbody>
+          </table>
+        </div>
+        <p class="data-lab-feedback" data-lab-data-status role="status"></p>
+        <details class="data-lab-paste">
+          <summary>从 Excel 或 CSV 粘贴两列数据</summary>
+          <label for="data-lab-paste">粘贴横、纵坐标，每行一组</label>
+          <textarea id="data-lab-paste" rows="4" maxlength="28000" placeholder="x,y&#10;0.2,0.90&#10;0.3,1.10"></textarea>
+          <button type="button" class="allen-button allen-button-small" data-lab-import>导入到自定义表格</button>
+          <p class="data-lab-feedback" data-lab-import-status role="status"></p>
+        </details>
+        <div class="data-lab-editor-actions">
+          <label class="data-lab-transform"><span>纵轴变换</span>
+            <select data-lab-transform>
+              <option value="plain">原始纵坐标</option>
+              <option value="square">纵坐标平方</option>
+            </select>
+          </label>
+          <button class="data-lab-secondary" type="button" data-lab-reset>恢复示例</button>
+        </div>
+        <p class="data-lab-local" data-lab-storage role="status">数据保存在当前浏览器。</p>
+      </section>
+
+      <section class="data-lab-panel data-lab-analysis" aria-labelledby="data-lab-analysis">
+        <div class="data-lab-panel-head">
+          <h2 id="data-lab-analysis">看图与拟合</h2>
+          <div class="data-lab-plot-modes" role="group" aria-label="选择图表">
+            <button type="button" aria-pressed="true" data-lab-mode="fit">散点与拟合</button>
+            <button type="button" aria-pressed="false" data-lab-mode="residual">残差图</button>
+          </div>
+        </div>
+        <figure class="data-lab-figure">
+          <figcaption>
+            <span data-lab-x-axis></span>
+            <span data-lab-y-axis></span>
+          </figcaption>
+          <canvas class="data-lab-canvas" role="img" aria-label="数据图表" data-lab-canvas></canvas>
+          <p class="data-lab-no-plot" data-lab-no-plot hidden>输入有效数据后，图表会显示在这里。</p>
+          <div class="data-lab-legend" aria-label="图例" data-lab-legend>
+            <span><i class="data-lab-symbol point"></i>计入拟合</span>
+            <span data-lab-excluded hidden><i class="data-lab-symbol excluded"></i>未计入</span>
+            <span data-lab-line-key><i class="data-lab-symbol line"></i><span data-lab-fit-legend>拟合直线</span></span>
+          </div>
+        </figure>
+        <div class="data-lab-fit">
+          <p class="data-lab-equation" data-lab-equation></p>
+          <dl class="data-lab-metrics">
+            <div><dt>斜率</dt><dd data-lab-slope>—</dd></div>
+            <div><dt>截距</dt><dd data-lab-intercept>—</dd></div>
+            <div><dt>相关系数 <span data-tex="r"></span></dt><dd data-lab-correlation>—</dd></div>
+            <div><dt>决定系数 <span data-tex="R^2"></span></dt><dd data-lab-r2>—</dd></div>
+          </dl>
+          <p class="data-lab-feedback" data-lab-fitting-status role="status"></p>
+          <p class="data-lab-result" data-lab-insight hidden></p>
+        </div>
+        <div class="allen-button-row data-lab-output-actions">
+          <button type="button" class="data-lab-secondary" data-lab-export>导出数据与残差 CSV</button>
+          <a class="allen-text-link" data-lab-related hidden></a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" data-lab-data>{{ site.data.data_lab | jsonify | replace: '<', '\u003c' }}</script>
+</main>

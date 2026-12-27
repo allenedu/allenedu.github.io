@@ -1,0 +1,70 @@
+- id: resistance
+  tab: 伏安测电阻
+  title: 伏安数据与电阻
+  category: physics-lab
+  description: 用电流和电压拟合直线，再用斜率估计电阻。
+  keywords: CIE 9702 伏安法 欧姆定律 电阻 电学 斜率 linear fit Ohm resistance voltage current
+  x: 电流 I (A)
+  y: 电压 V (V)
+  x_tex: I
+  y_tex: V
+  x_unit: '\mathrm A'
+  y_unit: '\mathrm V'
+  transform: plain
+  goal: '用 $V$ 对 $I$ 作图，取拟合斜率估计电阻 $R$。同时看看截距离 $0$ 有多远。'
+  check: '如果两点之间电流增加 $0.20\,\mathrm A$、电压增加 $1.0\,\mathrm V$，对应的斜率是多少？'
+  answer: '斜率为 $\Delta V/\Delta I=5.0\,\Omega$。对整组数据拟合，可以综合利用多次读数。'
+  related: {label: 继续练电路, url: '/routes/#route-cie-circuits'}
+  points: [['0.08', '0.38'], ['0.16', '0.79'], ['0.24', '1.18'], ['0.32', '1.57'], ['0.40', '1.99'], ['0.48', '2.37']]
+
+- id: pendulum
+  tab: 单摆线性化
+  title: 用单摆数据估计重力加速度
+  category: physics-lab
+  description: 比较周期与周期平方的散点图，用线性化后的斜率估计重力加速度。
+  keywords: CIE 9702 IB Physics 单摆 线性化 周期平方 重力加速度 pendulum linearisation
+  x: 摆长 L (m)
+  y: 周期 T (s)
+  x_tex: L
+  y_tex: T
+  x_unit: '\mathrm m'
+  y_unit: '\mathrm s'
+  transform: square
+  goal: '小摆角下，$T^2=(4\pi^2/g)L$。比较原始周期和周期平方的图，再用平方图的斜率求 $g$。'
+  check: '设拟合斜率为 $4.00\,\mathrm{s^2\,m^{-1}}$。由斜率估计的 $g$ 约是多少？'
+  answer: '$g=4\pi^2/4.00\approx9.87\,\mathrm{m\,s^{-2}}$。'
+  related: {label: 打开单摆动画, url: '/physics-lab/#pendulum'}
+  points: [['0.20', '0.90'], ['0.30', '1.10'], ['0.40', '1.27'], ['0.50', '1.42'], ['0.60', '1.55'], ['0.75', '1.74']]
+
+- id: association
+  tab: 统计散点与残差
+  title: 一个点怎样改变拟合
+  category: math-lab
+  description: 比较某个观测点纳入拟合前后的斜率、相关系数与残差。
+  keywords: AP Statistics AP统计 散点图 线性回归 相关系数 决定系数 离群点 残差 least squares outlier
+  x: 复习时间 x (小时)
+  y: 测验得分 y (分)
+  x_tex: x
+  y_tex: y
+  x_unit: '\mathrm h'
+  y_unit: '\mathrm{pt}'
+  transform: plain
+  goal: '这是一组模拟数据。取消最后一组「计入拟合」的勾选，比较斜率与相关系数 $r$，再切换到残差图。'
+  check: '时间最长的观测点离直线较远时，判断是否保留它之前可以检查什么？'
+  answer: '先查录入、测量或真实背景。如果该点确实有效，可以报告保留它与暂时排除它时结果的差异。'
+  related: {label: 进入 AP 统计路线, url: '/routes/#route-ap-statistics'}
+  points: [[1.5, 59], [2, 63], [2.5, 60], [3.5, 72], [4, 75], [5, 78], [5.5, 86], [6.5, 88], [9, 62]]
+
+- id: custom
+  tab: 自定义数据
+  title: 分析你自己的数据
+  category: tools
+  description: 粘贴两列读数，查看拟合结果和残差，导出处理后的 CSV。
+  keywords: CSV Excel 数据分析 散点图 最小二乘 拟合 粘贴 自定义
+  x: 横坐标 x
+  y: 原始纵坐标 y
+  x_tex: x
+  y_tex: y
+  transform: plain
+  goal: '输入或粘贴两列数据，选择拟合原始纵坐标或它的平方。看看残差是否在零附近散开。'
+  points: []

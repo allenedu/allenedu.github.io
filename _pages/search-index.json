@@ -78,6 +78,13 @@ sitemap: false
       {%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%}
   ],
+  "data-lab": [
+    {%- assign data_url = '/data-lab/' | relative_url -%}
+    {%- for example in site.data.data_lab -%}
+      {"kind":{{ example.category | jsonify }},"title":{{ example.title | jsonify }},"context":"数据实验台","detail":{{ example.description | jsonify }},"words":{{ example.tab | append: ' ' | append: example.keywords | jsonify }},"href":{{ data_url | append: '#' | append: example.id | jsonify }}}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
   "terms": [
     {%- for topic in site.talks -%}
       {%- assign topic_url = topic.url | relative_url -%}

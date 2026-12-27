@@ -71,6 +71,13 @@ redirect_from:
       </a>
       {% endfor %}
     </div>
+    <aside class="home-data-feature">
+      <div>
+        <h3>把实验读数画成图</h3>
+        <p>粘贴两列数据，做直线拟合、查残差，再导出处理后的数据。</p>
+      </div>
+      <a class="allen-button allen-button-small" href="{{ '/data-lab/' | relative_url }}">打开数据实验台</a>
+    </aside>
   </section>
 
   <section class="home-lab-wrap" id="math-lab" aria-labelledby="lab-title">

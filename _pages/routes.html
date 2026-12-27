@@ -111,6 +111,9 @@ study_routes: true
           </li>
           {% endfor %}
         </ol>
+        {% if route.tool %}
+        <p class="route-finish"><a class="allen-text-link" href="{{ route.tool.url | relative_url }}">{{ route.tool.label | escape }}</a></p>
+        {% endif %}
         {% if route.papers %}
         <p class="route-finish"><a class="allen-text-link" href="{{ route.papers | relative_url }}">练同课程的官方试题</a></p>
         {% endif %}
