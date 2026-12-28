@@ -6,9 +6,19 @@
       <span class="allen-brand-text"><strong>Allen<span>智学</span></strong><small>MAKE LEARNING CLICK</small></span>
     </a>
     <nav class="allen-nav" id="allen-navigation" aria-label="主导航">
-      {% assign current_section = page.nav_parent | default: page.url %}
       {% for link in site.data.navigation.main %}
-      <a href="{{ link.url | relative_url }}" title="{{ link.en | escape }}"{% if current_section == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% if link.children %}
+        <details class="allen-nav-group" name="allen-sections">
+          <summary>{{ link.title | escape }}</summary>
+          <div class="allen-nav-links">
+          {% for item in link.children %}
+            <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+          {% endfor %}
+          </div>
+        </details>
+        {% else %}
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endif %}
       {% endfor %}
     </nav>
     <div class="allen-header-actions">

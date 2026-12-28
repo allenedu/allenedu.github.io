@@ -15,40 +15,27 @@ redirect_from:
       <div class="home-hero-copy">
         <p class="home-subjects">数学 · 物理 · 统计学</p>
         <h1 id="home-title">把数学讲明白，<br><em>让学习更有趣。</em></h1>
-        <p class="home-intro">按课程、考点或试卷代码，找到适合你的练习、官方真题和交互实验。</p>
+        <p class="home-intro">搜课程、考点或试卷代码，找练习、真题和实验。</p>
         {% include allen-search-form.html %}
+        <div class="home-experiments">
+          <a href="{{ '/year-archive/' | relative_url }}">数学实验室 <span>{{ site.data.math_studio.experiments.size }} 个实验</span></a>
+          <a href="{{ '/physics-lab/' | relative_url }}">物理实验室 <span>{{ site.data.physics_studio.experiments.size }} 个实验</span></a>
+        </div>
       </div>
-      <figure class="allen-hero-visual home-visual home-visual-frame">
-          <img src="{{ '/images/discussys.png' | relative_url }}" alt="学生围坐在黑板旁讨论数学问题" width="1024" height="546" fetchpriority="high">
-          <figcaption>
-            <a href="{{ '/year-archive/' | relative_url }}">数学实验室 <span>{{ site.data.math_studio.experiments.size }} 个实验</span></a>
-            <a href="{{ '/physics-lab/' | relative_url }}">物理实验室 <span>{{ site.data.physics_studio.experiments.size }} 个实验</span></a>
-          </figcaption>
-      </figure>
+      {% include allen-daily.html %}
     </div>
   </section>
 
   <section class="allen-container home-continue" data-home-continue aria-labelledby="continue-title"
     data-practice-url="{{ '/practice/' | relative_url }}" data-quiz-url="{{ '/quiz/' | relative_url }}"
-    data-review-url="{{ '/portfolio/#mistake-review' | relative_url }}" hidden>
-    <h2 id="continue-title">接着学</h2>
-    <ul class="home-continue-list" data-home-progress></ul>
-    <script type="application/json" data-home-catalog>
-      {
-        "practice": [
-          {%- for topic in site.data.practice -%}
-            {"id":{{ topic.id | jsonify }},"title":{{ topic.title | jsonify }},"itemIds":{{ topic.questions | map: 'id' | jsonify }}}
-            {%- unless forloop.last -%},{%- endunless -%}
-          {%- endfor -%}
-        ],
-        "quiz": [
-          {%- for set in site.data.revision -%}
-            {"id":{{ set.id | jsonify }},"title":{{ set.title | jsonify }}}
-            {%- unless forloop.last -%},{%- endunless -%}
-          {%- endfor -%}
-        ]
-      }
-    </script>
+    data-review-url="{{ '/portfolio/?filter=due#mistake-review' | relative_url }}"
+    data-written-url="{{ '/written/' | relative_url }}" data-reading-url="{{ '/exam-reading/' | relative_url }}" hidden>
+    <div class="home-continue-head">
+      <h2 id="continue-title">接着学</h2>
+      <button type="button" aria-controls="home-progress" aria-expanded="false" data-home-more hidden>查看全部</button>
+    </div>
+    <ul class="home-continue-list" id="home-progress" data-home-progress></ul>
+    {% include route-progress-data.html %}
   </section>
 
   <section class="allen-container home-section" id="resources" aria-labelledby="resources-title">

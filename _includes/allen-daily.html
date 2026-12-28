@@ -1,0 +1,30 @@
+<div class="allen-hero-visual home-visual" id="daily">
+  <section class="daily" aria-labelledby="daily-title" data-daily data-base="{{ '/' | relative_url }}" hidden>
+    <div class="daily-head">
+      <h2 id="daily-title">{% include allen-icon.html name='spark' %}每日一题</h2>
+      <div class="daily-subjects" role="group" aria-label="选择每日一题科目">
+        <button type="button" data-subject="math" aria-pressed="true">数学</button>
+        <button type="button" data-subject="physics" aria-pressed="false">物理</button>
+        <button type="button" data-subject="stats" aria-pressed="false">统计学</button>
+      </div>
+    </div>
+    <h3 id="daily-prompt" tabindex="-1" aria-live="polite"></h3>
+    <svg class="daily-plot" viewBox="0 0 400 160" role="img"></svg>
+    <div class="daily-choices" role="group" aria-labelledby="daily-prompt">
+      <button type="button"><span>A</span><strong></strong></button>
+      <button type="button"><span>B</span><strong></strong></button>
+      <button type="button"><span>C</span><strong></strong></button>
+    </div>
+    <div class="daily-actions">
+      <button type="button" data-daily-help>看提示</button>
+      <a data-daily-link hidden></a>
+      <button type="button" data-daily-today hidden>回到今日</button>
+      <button type="button" data-daily-next>换一题<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9a6.5 6.5 0 0 0-11-3L3 8m0-5v5h5M4 11a6.5 6.5 0 0 0 11 3l2-2m0 5v-5h-5"/></svg></button>
+    </div>
+    <div class="daily-message" role="status" aria-atomic="true"></div>
+  </section>
+  <div data-daily-fallback>
+    <a href="{{ '/practice/' | relative_url }}">从专题练习开始 →</a>
+    <noscript><img src="{{ '/images/discussys.png' | relative_url }}" alt="学生围坐在黑板旁讨论数学问题" width="1024" height="546"></noscript>
+  </div>
+</div>

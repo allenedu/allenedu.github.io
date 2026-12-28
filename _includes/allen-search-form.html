@@ -5,8 +5,10 @@
     maxlength="120" enterkeyhint="search" autocomplete="off" spellcheck="false">
   <button class="allen-button" type="submit">搜索</button>
 </form>
+{% unless page.home_opening %}
 <div class="allen-search-suggestions" aria-label="搜索示例">
   {% for example in site.data.learning.search_examples %}
     <a href="{{ '/search/' | relative_url }}?q={{ example | url_encode }}">{{ example | escape }}</a>
   {% endfor %}
 </div>
+{% endunless %}

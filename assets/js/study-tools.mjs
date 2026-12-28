@@ -385,6 +385,7 @@ function startReviews(root) {
   document.addEventListener("visibilitychange", () => {if (!document.hidden && dateKey() !== today) render();});
   window.setInterval(() => {if (dateKey() !== today) render();}, 60000);
   loadEntries();
+  if (new URLSearchParams(location.search).get("filter") === "due") setFilter("due");
   render();
 }
 

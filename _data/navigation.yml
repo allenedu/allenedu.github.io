@@ -1,32 +1,37 @@
 main:
-  - title: "课程大纲"
-    en: "Course outlines"
+  - title: 课程学习
     url: /teaching/
-  - title: "专题练习"
-    en: "Topic practice"
+    children:
+      - {title: 课程大纲, url: /teaching/}
+      - {title: 学习路线, url: /routes/}
+      - {title: 数学词汇与发音, url: /talks/}
+  - title: 练习与自测
     url: /practice/
-  - title: "学习任务"
-    en: "Learning tasks"
-    url: /tasks/
-  - title: "考前复习"
-    en: "Exam revision"
-    url: /revision/
-  - title: "历年真题"
-    en: "Past papers"
+    children:
+      - {title: 每日一题, url: "/#daily"}
+      - {title: 专题练习, url: /practice/}
+      - {title: 英文审题训练, url: /exam-reading/}
+      - {title: 解题训练, url: /written/}
+      - {title: 考前自测, url: /quiz/}
+  - title: 真题与复习
     url: /publications/
-  - title: "数学词汇"
-    en: "Mathematics vocabulary"
-    url: /talks/
-  - title: "学习工具"
-    en: "Study tools"
-    url: /portfolio/
-  - title: "数学实验室"
-    en: "Interactive mathematics"
+    children:
+      - {title: 历年真题, url: /publications/}
+      - {title: 真题复盘台, url: /paper-review/}
+      - {title: 考点与公式速查, url: /revision/}
+      - {title: 错题本, url: "/portfolio/#mistake-review"}
+  - title: 实验室
     url: /year-archive/
-  - title: "物理实验室"
-    en: "Interactive physics"
-    url: /physics-lab/
-  - title: "讲师介绍"
-    en: "Meet Allen"
+    children:
+      - {title: 数学实验室, url: /year-archive/}
+      - {title: 物理实验室, url: /physics-lab/}
+      - {title: 数据实验台, url: /data-lab/}
+  - title: 学习工具
+    url: /portfolio/
+    children:
+      - {title: 学习任务与组题, url: /tasks/}
+      - {title: 计时与错题复习, url: /portfolio/}
+      - {title: 搜索学习资源, url: /search/}
+      - {title: 全部栏目, url: /sitemap/}
+  - title: 讲师介绍
     url: /cv-json/
-

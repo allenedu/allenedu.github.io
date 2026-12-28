@@ -67,10 +67,53 @@ body.allen-site {
 .allen-brand-text strong { font-size: 1.35rem; color: var(--allen-ink); letter-spacing: -.03em; }
 .allen-brand-text strong span { padding-left: 5px; font-size: 1.15rem; }
 .allen-brand-text small { margin-top: 7px; font-size: .625rem; font-weight: 600; color: var(--allen-muted); letter-spacing: .11em; }
-.allen-nav { display: flex; align-items: center; gap: clamp(12px, 1.25vw, 20px); margin-left: auto; }
-.allen-nav a { white-space: nowrap; text-decoration: none; font-size: .9rem; color: var(--allen-muted); padding: 31px 0; line-height: 25px; position: relative; transition: color .18s; }
-.allen-nav a:hover, .allen-nav a[aria-current="page"] { color: var(--allen-primary); }
-.allen-nav a[aria-current="page"]::after { content: ""; position: absolute; bottom: 17px; left: 20%; right: 20%; height: 2px; background: var(--allen-primary); border-radius: 3px; }
+.allen-nav { display: flex; align-items: center; gap: clamp(18px, 2.1vw, 32px); margin-left: auto; }
+.allen-nav-group { position: relative; }
+.allen-nav a, .allen-nav summary {
+  display: block;
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 550;
+  color: var(--allen-ink);
+  padding: 16px 0;
+  line-height: 25px;
+  cursor: pointer;
+}
+.allen-nav summary { display: flex; gap: 9px; align-items: center; list-style: none; }
+.allen-nav summary::-webkit-details-marker { display: none; }
+.allen-nav summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.allen-nav [open] summary::after { transform: translateY(2px) rotate(225deg); }
+.allen-nav a:hover, .allen-nav a[aria-current], .allen-nav summary:hover,
+.allen-nav-group[open] summary, .allen-nav-group:has([aria-current]) summary { color: var(--allen-primary); }
+.allen-nav summary:focus-visible { outline: 3px solid var(--allen-primary); outline-offset: 3px; }
+.allen-nav-links {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: -18px;
+  min-width: 185px;
+  background: var(--allen-surface);
+  padding: 7px;
+  border-radius: 13px;
+  border: 1px solid var(--allen-line);
+  box-shadow: 0 15px 40px -10px rgb(8 38 41 / 20%);
+}
+.allen-nav-links a {
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: .92rem;
+  font-weight: 500;
+}
+.allen-nav-links a:hover, .allen-nav-links a[aria-current] { background: var(--allen-hero); }
+.allen-nav-links a:focus-visible { outline-offset: -2px; }
 .allen-header-actions { display: flex; align-items: center; gap: 12px; }
 .allen-menu-toggle { display: none !important; }
 .allen-icon-button { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--allen-muted); background: transparent; border: 1px solid transparent; border-radius: 50%; padding: 9px; cursor: pointer; }
@@ -332,8 +375,7 @@ body.allen-site {
 .allen-site:not(.allen-modern) .author__avatar img { border-radius: 50%; padding: 0; border: 4px solid var(--allen-page); }
 @media (max-width: 1150px) {
   .allen-header-inner { gap: 16px; padding-inline: 24px; }
-  .allen-nav { gap: 12px; }
-  .allen-nav a { font-size: .85rem; }
+  .allen-nav { gap: 18px; }
   .allen-hero-grid { gap: 35px; }
   .allen-resource-card { padding: 24px 20px; }
   .allen-course-layout { gap: 45px; }
@@ -344,9 +386,34 @@ body.allen-site {
 @media (max-width: 1040px) {
   .allen-header-inner { flex-wrap: wrap; gap: 0; }
   .allen-header-actions { margin-left: auto; }
-  .allen-nav { order: 3; width: 100%; margin: 0; padding: 6px 0 18px; flex-wrap: wrap; gap: 0; }
-  .allen-nav a { padding: 10px 15px 10px 0; flex: 0 0 33.333%; font-size: .95rem; }
-  .allen-nav a[aria-current="page"]::after { display: none; }
+  .allen-nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 5px 0 12px;
+    display: block;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .allen-js .allen-header-inner:has(.is-open) { padding-top: 14px; }
+  .allen-nav > a, .allen-nav summary {
+    padding: 10px 6px;
+    justify-content: space-between;
+    border-top: 1px solid var(--allen-line);
+    outline-offset: -3px;
+  }
+  .allen-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+    border: 0;
+    padding: 3px;
+    box-shadow: none;
+    background: var(--allen-soft);
+    margin-bottom: 6px;
+  }
+  .allen-nav-links a { white-space: normal; padding: 10px 7px; font-size: .89rem; }
   .allen-js .allen-menu-toggle { display: flex !important; }
   .allen-js .allen-nav:not(.is-open) { display: none; }
 }

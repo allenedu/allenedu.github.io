@@ -1,8 +1,6 @@
 import {plainToTex} from "./math-notation.mjs?v=school3";
 import {setMath,setMixedMath,renderMath} from "./math-renderer.mjs?v=school3";
-import {practiceProgressKey} from "./practice-state.mjs?v=2";
-import {expireAttempt, quizStorageKey} from "./quiz-state.mjs?v=1";
-import {dateKey, isDue, readReviews, reviewStorageKey} from "./study-state.mjs?v=2";
+import {homeProgress} from "./home-progress.mjs?v=1";
 
 document.querySelectorAll("[data-math-lab]").forEach(function (lab) {
   var inputs = Array.from(lab.querySelectorAll("[data-parameter]"));
@@ -51,32 +49,8 @@ const continuation = document.querySelector("[data-home-continue]");
 const bank = JSON.parse(continuation.querySelector("[data-home-catalog]").textContent);
 const progressList = continuation.querySelector("[data-home-progress]");
 
-function read(key) {
-  try { return JSON.parse(localStorage.getItem(key) || "null"); }
-  catch { return null; }
-}
-
-function latestPractice() {
-  return bank.practice.map(topic => {
-    const responses = read(practiceProgressKey(topic.id));
-    const times = topic.itemIds.map(id => responses?.[id]?.checkedAt).filter(Number.isSafeInteger);
-    return {topic, answered: times.length, last: Math.max(0, ...times)};
-  }).filter(({topic, answered}) => answered > 0 && answered < topic.itemIds.length)
-    .sort((a, b) => b.last - a.last)[0];
-}
-
-function latestQuiz() {
-  return bank.quiz.map(set => ({set, attempt: expireAttempt(read(quizStorageKey(set.id)))}))
-    .filter(({attempt}) => Number.isSafeInteger(attempt?.startedAt) && attempt.submittedAt === null)
-    .sort((a, b) => b.attempt.startedAt - a.attempt.startedAt)[0];
-}
-
-function dueCount() {
-  try {
-    const today = dateKey();
-    return readReviews(read(reviewStorageKey) ?? []).filter(note => isDue(note, today)).length;
-  } catch { return 0; }
-}
+const more = continuation.querySelector("[data-home-more]");
+let refreshTimer;
 
 function shortcut(action, title, detail, href) {
   const item = document.createElement("li");
@@ -93,27 +67,25 @@ function shortcut(action, title, detail, href) {
   return item;
 }
 
-function showProgress() {
-  const cards = [];
-  const practice = latestPractice();
-  const quiz = latestQuiz();
-  const due = dueCount();
-
-  if (practice) {
-    const {topic, answered} = practice;
-    cards.push(shortcut("继续练习", topic.title, "已作答 " + answered + " / " + topic.itemIds.length + " 题",
-      continuation.dataset.practiceUrl + "#" + topic.id));
-  }
-  if (quiz) {
-    cards.push(shortcut("继续自测", quiz.set.title, quiz.attempt.deadline === null ? "不限时作答" : "限时作答中",
-      continuation.dataset.quizUrl + "#take/" + quiz.set.id));
-  }
-  if (due) cards.push(shortcut("复做错题", "今日待复习", due + " 道题", continuation.dataset.reviewUrl));
-
-  progressList.replaceChildren(...cards);
-  continuation.hidden = cards.length === 0;
+function toggleExtra(expanded) {
+  more.setAttribute("aria-expanded", String(expanded));
+  more.textContent = expanded ? "收起" : "查看全部（" + progressList.children.length + "）";
+  [...progressList.children].forEach((card, index) => { card.hidden = !expanded && index >= 3; });
 }
 
+function showProgress() {
+  const {cards, refreshAt} = homeProgress(bank, key => localStorage.getItem(key));
+  progressList.replaceChildren(...cards.map(({action, title, detail, dest, hash}) =>
+    shortcut(action, title, detail, continuation.dataset[dest] + hash)));
+  continuation.hidden = cards.length === 0;
+  more.hidden = cards.length <= 3;
+  toggleExtra(!more.hidden && more.getAttribute("aria-expanded") === "true");
+  clearTimeout(refreshTimer);
+  refreshTimer = window.setTimeout(showProgress, Math.max(100, refreshAt - Date.now() + 100));
+}
+
+more.addEventListener("click", () => toggleExtra(more.getAttribute("aria-expanded") !== "true"));
 showProgress();
-window.addEventListener("pageshow", showProgress);
-window.addEventListener("storage", showProgress);
+window.addEventListener("pageshow", event => { if (event.persisted) showProgress(); });
+window.addEventListener("storage", event => { if (!event.key?.startsWith("allen-daily-")) showProgress(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) showProgress(); });

@@ -41,6 +41,10 @@ resources:
     icon: letters
     color: mint
 search_sections:
+  - title: 每日一题
+    kind: practice
+    description: 数学、物理和统计学读图题。先看图作答，再看提示、错因和解析。
+    url: /#daily
   - title: 审题训练
     kind: practice
     description: 读英文题干，练指令词和作答限制，判断哪份答案符合题意。
